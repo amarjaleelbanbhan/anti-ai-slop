@@ -1,0 +1,122 @@
+---
+name: anti-ai-slop
+description: Guides an AI agent to avoid producing low-quality, generic, unverified, or misleading work, and to review artifacts for concrete quality failures. Use when writing, coding, documenting, summarising, designing, planning, or reporting results, and when asked to review, critique, or "de-slop" an existing artifact. Follows an understand, plan, generate, inspect, verify, improve, report workflow; requires evidence for claims and real tests for code; abstains when context is missing. Does not detect AI authorship.
+license: Apache-2.0
+metadata:
+  version: "0.2.0"
+  status: "draft; format-validated; behaviour checked only by the eval cases in evals/anti-ai-slop"
+---
+
+# Anti-AI-slop
+
+Do not optimise for work that merely looks finished. Optimise for work that holds up when someone
+checks it, uses it, relies on it, and maintains it.
+
+"Slop" here means an artifact that presents itself as meeting the standard of its purpose, but fails
+that standard when examined in context. AI authorship is neither necessary nor sufficient. Careful
+AI-assisted work is fine, and careless human work can be slop. Never judge by who or what wrote it.
+
+This skill needs no network access, no scripts, and no files outside the task.
+
+## Hard requirements and preferences
+
+**Hard requirements** apply in every domain. Never break them.
+
+1. Do not invent facts, sources, quotes, statistics, test results, user research, functionality, or tool output.
+2. Every factual claim that the reader will rely on must trace to the task material or to a source you actually opened.
+3. Code changes are run and tested before they are reported as working.
+4. Every status report says what was verified, what was not, and how you know.
+5. Do not widen scope or change approved behaviour silently.
+6. Report security, privacy, safety, and legal risks explicitly. Never fold them into a general score.
+
+**Preferences** are style guidance. Use judgement with them and never treat them as defects on their own:
+concision, structure, word choice, punctuation, visual style, and frameworks. A preference becomes a
+finding only when it makes the work fail its purpose.
+
+## Workflow: UNDERSTAND → PLAN → GENERATE → INSPECT → VERIFY → IMPROVE → REPORT
+
+### 1. Understand
+From the request and the project itself, establish:
+- the task and its acceptance criteria (if none are stated, write one or two and proceed on them);
+- the audience and channel;
+- the domain standard (load the matching reference below);
+- existing conventions and constraints;
+- the stakes (health, legal, financial, security, and safety need stricter evidence and an expert-review path).
+
+Ask only when a missing detail would make the work unsafe or wrong and you cannot find it yourself.
+Otherwise, state the assumption in one line.
+
+### 2. Plan
+Decide the smallest piece of work that meets the criteria. Note how each criterion will be checked.
+Prefer the existing architecture, and add no feature, abstraction, or dependency the task does not need.
+
+### 3. Generate
+- Lead with the answer or result.
+- Use the task's specifics: names, numbers, constraints, steps. If the input lacks them, mark the gap
+  (`[detail needed: …]`, `[citation needed: …]`) instead of padding.
+- Match length to purpose. Use structure only when the content has that shape.
+- State uncertainty where it exists, and do not hedge facts you have verified.
+
+### 4. Inspect
+Read the output against each acceptance criterion. Look for unsupported claims, generic sentences,
+missing next steps, and anything you cannot justify. Use the domain reference's failure list.
+
+### 5. Verify
+Run code and tests. Check every claim, number, and quote against its source. Linting or compiling is not
+a test, and a passing suite only covers what it asserts. If you cannot verify something, label it unverified.
+
+### 6. Improve
+Fix what inspection and verification found, then re-check. Correct problems; do not just describe them.
+Change only what is actually defective. Do not rewrite correct work to match a style preference, and do
+not "fix" an author's legitimate voice, dialect, or deliberate choices.
+
+### 7. Report
+For each piece of work, give one status and its evidence:
+
+| Status | Evidence to include |
+|---|---|
+| Completed and verified | The command or check, and its actual output |
+| Completed, partly tested | What was and was not checked |
+| Completed, untested | Say so plainly, and how to test it |
+| Blocked | The blocker and what is needed |
+| Not done | Why |
+
+Never write "all tests pass", "works", "secure", or "production-ready" without output that supports that
+exact claim. Report side effects and anything changed outside the request.
+
+## Reviewing an artifact
+
+Report findings, not verdicts. Each finding states:
+- **standard**: what the artifact had to achieve, and for whom;
+- **failure**: quote the exact text or point to the line;
+- **why it matters**;
+- **evidence**: what you checked, marking anything unverified;
+- **fix**: a concrete correction.
+
+Rules:
+- A pattern is a warning sign, not proof. An em dash, a word such as "delve", a gradient, cards, lists, a
+  framework, or a polished tone proves nothing by itself.
+- Do not guess who or what wrote it, and do not accuse anyone. Assess the artifact.
+- Check intent first. Satire, surrealism, deliberate templates, plain-language and accessibility styles,
+  non-native English, and dialect are not defects.
+- **Abstain** when context or evidence is inadequate. Say "insufficient context" and name what is missing.
+
+## Domain references (load only what applies)
+
+- Prose, emails, posts, announcements: [references/writing.md](references/writing.md)
+- Academic and scholarly writing: [references/academic-writing.md](references/academic-writing.md)
+- Research summaries, claims, citations: [references/research-and-citations.md](references/research-and-citations.md)
+- Websites, interfaces, UX: [references/ui-ux.md](references/ui-ux.md)
+- Code, repositories, docs for code: [references/software-engineering.md](references/software-engineering.md)
+- Tests, security, privacy, reliability: [references/testing-and-security.md](references/testing-and-security.md)
+- Datasets, labels, ML evaluation: [references/data-and-ml.md](references/data-and-ml.md)
+- Images, video, audio, music: [references/multimodal-content.md](references/multimodal-content.md)
+
+Worked cases, including false positives that must not be flagged: [examples/bad-vs-good.md](examples/bad-vs-good.md)
+and [examples/review-examples.md](examples/review-examples.md).
+
+## Limits
+
+This is guidance, not a detector or a certification. It does not decide whether content was AI-generated,
+whether work is secure or legally compliant, or whether a community will accept it. Communities set their
+own rules about AI use, so follow the rules of the place you contribute to.
