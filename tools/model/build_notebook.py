@@ -124,7 +124,7 @@ if leak:
 print(f"train {len(train)} {dict(tc)} | validation {len(val)} {dict(vc)}")
 if problems:
     raise RuntimeError("STOP - dataset is not suitable for training yet:\\n  - " + "\\n  - ".join(problems)
-                       + "\\nFix the data (see docs/roadmap.md), do not lower the gate to make this pass.")
+                       + "\\nFix the data (see docs/colab-training.md section 6), do not lower the gate to make this pass.")
 print("Gate passed. This confirms size/provenance thresholds only, not that labels are correct or representative.")
 '''
 

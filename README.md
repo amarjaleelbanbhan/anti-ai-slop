@@ -29,6 +29,7 @@ Every finding must state the standard, what failed, why it matters, and the evid
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
 | Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
 | Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared, not run; a data gate stops it on the pilot data |
+| Academic-writing plugin (separate, Apache-2.0, by the same author) | [`academic-writing-toolkit/`](academic-writing-toolkit/README.md) | Published unchanged plus `LICENSE`; `claude plugin validate` passes |
 | Detection design and output contract | [`docs/DETECTION-ENGINE.md`](docs/DETECTION-ENGINE.md), `tools/model/validate_prediction.py` | Design plus contract validator; no engine yet |
 
 ## Quick start
@@ -41,6 +42,9 @@ python tools/dataset/validate_dataset.py data/processed/aislop-text-v0.1.jsonl -
 python tools/skill/validate_skill.py skills/anti-ai-slop
 python tools/kb/kb.py validate
 ```
+
+Run the training notebook on Colab: see [docs/colab-training.md](docs/colab-training.md). On today's pilot data it
+stops at its data gate by design.
 
 Install the skill: see [docs/installation.md](docs/installation.md). Claude Code reads skills from
 `~/.claude/skills/<name>/` (personal) or `.claude/skills/<name>/` (project). This repository is also a
