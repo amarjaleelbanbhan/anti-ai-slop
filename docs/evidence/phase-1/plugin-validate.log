@@ -1,0 +1,5 @@
+$ claude plugin validate .
+# exit code: 0
+Validating plugin manifest: D:\Ai Slop\.claude-plugin\plugin.json
+
+✔ Validation passed
