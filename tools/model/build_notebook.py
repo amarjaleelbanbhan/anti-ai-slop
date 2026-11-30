@@ -148,7 +148,9 @@ Two models, both evaluated on validation only:
 3. **Linear SVM** on the same features, for comparison. A small pretrained encoder (for example a distilled BERT-size model) is the next step
    only if both linear models are clearly inadequate on a dataset that passed the gate; it is not included here.
 
-Input is `content` only. Task context is not used in v0.1, so context-dependent judgements are out of reach."""
+Input is the record's `context`, `task_spec` and `content`, joined with field markers, because the label is defined
+relative to the task. A bag-of-words model still cannot reason about whether the content meets the task; it can only
+use words from all three fields. Treat any score as a triage signal, and check the per-domain and false-positive results."""
 
 CODE_TRAIN = '''from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -156,8 +158,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.pipeline import FeatureUnion, Pipeline
 
-X_tr, y_tr = [r["content"] for r in train], [r["labels"]["overall"] for r in train]
-X_va, y_va = [r["content"] for r in val], [r["labels"]["overall"] for r in val]
+def model_input(r):
+    """Context and task are included because labels are judged relative to them (audit D2)."""
+    return f"[CONTEXT] {r['context']} [TASK] {r.get('task_spec') or ''} [CONTENT] {r['content']}"
+
+X_tr, y_tr = [model_input(r) for r in train], [r["labels"]["overall"] for r in train]
+X_va, y_va = [model_input(r) for r in val], [r["labels"]["overall"] for r in val]
 
 def make_pipe(C):
     feats = FeatureUnion([
@@ -294,13 +300,15 @@ CODE_PREDICT = '''# Output shaped by the contract in docs/DETECTION-ENGINE.md (v
 # the score, quoted as exact substrings. They are NOT findings and NOT evidence of AI authorship.
 import re
 
-def predict_contract(text, top_k=5):
-    p = final.predict_proba([text])[0]
+def predict_contract(record, top_k=5):
+    text = record["content"]  # evidence must quote the content itself
+    features_in = model_input(record)
+    p = final.predict_proba([features_in])[0]
     conf_val = float(p.max())
     label = classes[int(p.argmax())]
     lr = pipe.named_steps["clf"]
     names = pipe.named_steps["features"].get_feature_names_out()
-    row = pipe.named_steps["features"].transform([text]).tocoo()
+    row = pipe.named_steps["features"].transform([features_in]).tocoo()
     k = list(lr.classes_).index("slop")
     contrib = sorted(((row.data[i] * lr.coef_[k][row.col[i]], names[row.col[i]]) for i in range(row.nnz)), reverse=True)
     signals = []
@@ -317,7 +325,7 @@ def predict_contract(text, top_k=5):
             "limitations": ["Baseline model: no tag-level findings; content only, task context not used."],
             "abstain": True, "disclaimer": "This is a quality-risk estimate, not proof of AI authorship."}
 
-print(json.dumps(predict_contract(X_va[0]), indent=2))
+print(json.dumps(predict_contract(val[0]), indent=2))
 '''
 
 CODE_LOCKED_TEST = '''# 8. LOCKED TEST EVALUATION - run once, only after model, threshold and config are frozen and saved.
@@ -326,7 +334,7 @@ RUN_LOCKED_TEST_EVALUATION = False
 if RUN_LOCKED_TEST_EVALUATION:
     test_rows = [r for r in load_split("test.jsonl") if r["labels"]["overall"] in TARGET_CLASSES]
     y_te = [r["labels"]["overall"] for r in test_rows]
-    p_te = final.predict([r["content"] for r in test_rows])
+    p_te = final.predict([model_input(r) for r in test_rows])
     print("LOCKED TEST macro-F1:", round(f1_score(y_te, p_te, average="macro"), 3), "n =", len(test_rows))
     print(classification_report(y_te, p_te, labels=TARGET_CLASSES, zero_division=0))
     print(confusion_matrix(y_te, p_te, labels=TARGET_CLASSES))
