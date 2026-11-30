@@ -7,8 +7,10 @@ Notebook: `notebooks/colab_train_text_baseline.ipynb`. It is free to run: it nee
 > to make it pass: a model trained on that data would only learn one LLM's idea of slop, and its scores would mean
 > nothing. Section 6 below says what the data needs first.
 >
-> The training cells have **never been executed**. They are syntax-checked, and the gate is unit-tested. The first
-> real run may expose bugs; please report them as issues.
+> **Run history.** On 2026-11-30 the maintainer ran the notebook on Colab. Sections 0 (setup) and 1 (data gate) executed,
+> and the gate stopped with exactly the 11 reasons shown in section 3. That is the intended result. The training cells
+> (sections 2 to 9) have **never been executed**: they are only syntax-checked. The first real training run may expose
+> bugs; please report them as issues.
 
 ## 1. Open the notebook
 Open this link in a browser while signed in to Google:

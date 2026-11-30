@@ -29,7 +29,7 @@ It was not a Git repository and had no code or tests. Everything else was create
 | Agent Skill | `skills/anti-ai-slop/` | **Format verified; behaviour unmeasured** | `validate_skill.py` PASS; `claude plugin validate .` passed; evals not run (CLI not logged in) |
 | Skill eval suite | `evals/aas-*` | Written; loads (one case loaded and ran to the auth failure) | No scored run |
 | Plugin manifest | `.claude-plugin/plugin.json` | Validated | `claude plugin validate .` |
-| Colab notebook | `notebooks/…ipynb`, `tools/model/build_notebook.py` | **Gate tested; training cells untested** | `tests/test_notebook.py`: gate stops on the pilot and passes only on a threshold-meeting fixture; other cells syntax-checked only |
+| Colab notebook | `notebooks/…ipynb`, `tools/model/build_notebook.py` | **Gate tested, and run on Colab by the maintainer (2026-11-30, stopped as designed); training cells untested** | `tests/test_notebook.py`: gate stops on the pilot and passes only on a threshold-meeting fixture; other cells syntax-checked only |
 | Detection engine | `docs/DETECTION-ENGINE.md` | **Documented, not implemented** | Only the output-contract validator exists and is tested |
 | Protected plugin integrity | `tests/test_protected_plugin.py` | Tested | Hashes match the baseline |
 | CI | `.github/workflows/ci.yml` | Written; status after publishing is in the final report | Not yet run before the first push |
