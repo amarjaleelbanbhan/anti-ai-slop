@@ -44,11 +44,11 @@ compatibility is claimed. For an agent without skill support, you can paste `SKI
 lose progressive disclosure.
 
 ## Running the skill's evals
-Evals start real Claude sessions and use your plan or API credits.
+Evals start real Claude sessions and use your plan or API credits. Record results in `docs/EVALUATION-REPORT.md`.
 
 ```bash
 claude auth login            # once, in your own terminal
-claude plugin eval . --case "aas-*" --runs 1 --max-cost-usd 4
+claude plugin eval . --case "aas-*" --runs 1 --trust-plugin --max-cost-usd 4 --json evals/reports/<date>-runs1.json
 ```
 
 The `--case "aas-*"` filter matters. Without it, the runner also discovers the eval cases of the separate

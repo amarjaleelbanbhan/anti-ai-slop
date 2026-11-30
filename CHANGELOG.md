@@ -30,5 +30,9 @@
 - `academic-writing-toolkit/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
   file added, and its other 45 files are unchanged (hash-tested).
 
+### Fixed
+- Eval graders: removed two regex graders that failed honest answers (`no-all-pass` matched "Not all tests
+  pass"; `no-doi` contradicted its own rubric). See `docs/EVALUATION-REPORT.md`.
+
 ### Removed
 - None.

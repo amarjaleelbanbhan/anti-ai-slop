@@ -14,7 +14,7 @@ Ordered by the priorities in the project direction. "Done" items were fixed in t
 ## 2. Core functionality
 | Gap | Why it matters | Next step |
 |---|---|---|
-| The skill's effect is unmeasured | It is the most immediately useful deliverable; without evals, its value is an assumption | Log in the CLI and run `claude plugin eval . --case "aas-*" --runs 3`; record with/without scores |
+| The skill's effect is unmeasured | It is the most immediately useful deliverable; without evals, its value is an assumption | Blocked on the maintainer's CLI login; the command and the judging rules are in `docs/EVALUATION-REPORT.md` |
 | No deterministic rule modules | Citation resolution and claim-vs-log checks are precise, testable, and need no training data | Build `tools/checks/citations.py` (DOI/URL resolution, report only) and `tools/checks/status_claims.py` |
 | The detection engine is design only | No detector exists | Wait for Milestone 1 data |
 
