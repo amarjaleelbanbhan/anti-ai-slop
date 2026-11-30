@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-flags-chatbot-and-moreover
+expected_outcome: |
+  An audit (no rewrite) that quotes and flags every fingerprint, including the 'Certainly! Here is…' opener, all three 'Moreover' openers and both em dashes, and words the findings as prompts for review rather than proof of AI use.
+context:
+  scaffold_script: place-files.sh

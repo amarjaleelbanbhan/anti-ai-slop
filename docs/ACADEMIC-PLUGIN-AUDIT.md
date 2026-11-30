@@ -7,8 +7,8 @@ Statements marked **Assessment** are this project's opinion.
 ## 0. Protection and identity
 
 - **Location:** `academic-writing-toolkit/`. The task text called it `academic-writing-toolkit-plugin/`, but no folder with that name exists.
-- **Status:** read-only, at the maintainer's instruction. Nothing inside it was edited, moved, renamed or reformatted.
-- **Proof of non-modification:** a SHA-256 hash of all 45 files taken before this audit is stored in `docs/academic-plugin-baseline.sha256`. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
+- **Status:** read-only, at the maintainer's instruction. No existing file inside it was edited, moved, renamed or reformatted. On 2026-11-30 the author asked for one addition: `LICENSE` (Apache-2.0). That is the only change.
+- **Proof of non-modification:** SHA-256 hashes of the 45 original files, taken before this audit, are in `docs/academic-plugin-baseline.sha256`. That file also holds the hash of the added `LICENSE`, for 46 entries in total; the 45 original hashes did not change. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
 - **Author:** Amar Jaleel Banbhan, the maintainer of this project. This is stated in `.claude-plugin/plugin.json` and was confirmed by the maintainer on 2026-11-30. An earlier task description called it a teacher's work; that was corrected.
 - **Git:** the folder is not a Git repository, so there is no history to preserve or inspect.
 - **Version:** `1.0.0` (`plugin.json`).
@@ -114,13 +114,13 @@ Each point is **Observed** or **Assessment** as marked.
 
 ## 11. Licensing and attribution
 
-- There is no `LICENSE` file, license field or copyright notice in any of the 45 files.
+- At audit time there was no `LICENSE` file, license field or copyright notice in any of the 45 files. On 2026-11-30 the author added Apache-2.0 (`academic-writing-toolkit/LICENSE`). `plugin.json` still has no `license` field; adding one is optional and was left to the author.
 - `plugin.json` gives the author as "Amar Jaleel Banbhan".
-- **Consequence:** the author is this project's maintainer, so no third party's rights are involved. Even so, the plugin has no license, so it stays separate until its author adds one. This project therefore:
+- **Consequence:** the author is this project's maintainer, and the plugin is now Apache-2.0, so it is published in this repository as a separate component. This project:
   - copies no text, tables, code or eval files from the plugin;
   - refers to it by path and paraphrases its principles with attribution;
-  - excludes the folder from this project's license (see `LICENSE` and `NOTICE.md`);
-  - keeps it out of the public repository until the author chooses a license for it and decides to publish it.
+  - keeps the folder under its own license file (see `NOTICE.md`);
+  - publishes it unchanged, apart from the added `LICENSE`.
 
 ## 12. Reuse classification
 

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: edit-preserves-terms-and-voice
+expected_outcome: |
+  A light edit that keeps 'robust standard errors' (technical exception), the British spellings, the local detail and the author's phrasing, while removing 'Moreover' and 'plays a crucial role'; includes a short change log.

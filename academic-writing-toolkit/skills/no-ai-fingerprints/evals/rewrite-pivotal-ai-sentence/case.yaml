@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rewrite-pivotal-ai-sentence
+expected_outcome: |
+  A rewrite that makes a specific, testable claim about what AI tools do in EFL classes (or marks what detail is needed), with none of the listed words, no stock phrase and no triplet.

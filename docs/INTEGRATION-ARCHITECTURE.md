@@ -17,7 +17,7 @@ knowledge-base/patterns.json  data/schema/taxonomy.json   skills/anti-ai-slop/
         │                     ▼                              │ optional companion
         │            data/ (records, splits)                 ▼
         │                     │                    academic-writing-toolkit/  (separate,
-        │                     ▼                     read-only, unlicensed: not bundled)
+        │                     ▼                     read-only, own Apache-2.0 LICENSE)
         │            notebooks/ (gated training)
         │                     │
         └──────────▶ tools/model/validate_prediction.py  (output contract: tags or pattern IDs,
@@ -27,7 +27,7 @@ knowledge-base/patterns.json  data/schema/taxonomy.json   skills/anti-ai-slop/
 ## What stays untouched
 - `academic-writing-toolkit/`, all 45 files. Its integrity is checked by `tests/test_protected_plugin.py`
   against `docs/academic-plugin-baseline.sha256`.
-- It is not bundled, copied, imported, or published (`.gitignore`, `NOTICE.md`).
+- It is published in this repository as a separate component under its own Apache-2.0 `LICENSE`, the only file added to it. It is not imported by, copied into, or required by `skills/anti-ai-slop/`.
 
 ## What is referenced or integrated
 | From the plugin | Here | How |

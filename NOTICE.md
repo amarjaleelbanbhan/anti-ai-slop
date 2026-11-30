@@ -6,14 +6,16 @@
 | Agent Skill: `skills/anti-ai-slop/`, eval cases in `evals/` | Apache-2.0 (`LICENSE`) |
 | Dataset and schema: `data/` | CC BY 4.0 (`LICENSE-DATA.md`) |
 | Knowledge base and documentation: `knowledge-base/`, `docs/`, `*.md` | CC BY 4.0 (`LICENSE-DATA.md`) |
+| `academic-writing-toolkit/` (separate plugin, all files) | Apache-2.0 (its own `academic-writing-toolkit/LICENSE`) |
+
+## The separate academic-writing plugin
+
+`academic-writing-toolkit/` is a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer. It was
+licensed under Apache-2.0 by its author on 2026-11-30 and is published here unchanged apart from its added `LICENSE`. It
+remains an independent component: `skills/anti-ai-slop/` does not depend on it. See `docs/ACADEMIC-PLUGIN-AUDIT.md`.
 
 ## Not covered, and not published in this repository
 
-- **`academic-writing-toolkit/`**: a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer.
-  It has no license file yet, so it is not part of this repository or its licenses. It is listed in `.gitignore` and
-  kept local and read-only until its author chooses a license and decides to publish it. This
-  project paraphrases some of its principles, with credit, in `skills/anti-ai-slop/references/academic-writing.md`,
-  and copies none of its text or code. See `docs/ACADEMIC-PLUGIN-AUDIT.md`.
 - **Local research compilations** (`AI-Slop-Investigation.md`, `gemini reserch.html`, `Ai slop small data.md`): these
   have unknown provenance and contain third-party material. They were used only as leads and are excluded from
   publication.

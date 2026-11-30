@@ -1,3 +1,5 @@
 # Keep data files byte-identical across platforms so split hashes in MANIFEST.json stay valid
 *.jsonl -text
 data/splits/MANIFEST.json -text
+# Keep the separate plugin byte-identical to its hash baseline
+academic-writing-toolkit/** -text

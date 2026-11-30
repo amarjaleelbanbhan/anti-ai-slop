@@ -27,7 +27,8 @@
 - Source register (21 entries with verification status), audit documents, and contributor and governance files.
 
 ### Changed
-- None (first release).
+- `academic-writing-toolkit/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
+  file added, and its other 45 files are unchanged (hash-tested).
 
 ### Removed
 - None.

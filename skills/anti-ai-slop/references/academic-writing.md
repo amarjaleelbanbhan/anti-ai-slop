@@ -4,8 +4,8 @@ Applies to articles, abstracts, literature reviews, theses, proposals, methods a
 reviewer responses, statements of purpose, and teaching materials.
 
 Credit: several principles here are paraphrased from the `academic-voice` and `no-ai-fingerprints` skills in
-the separate `academic-writing-toolkit` plugin. That plugin is a different work that is not covered by this
-project's license. No text from it is copied here. If that plugin is installed, it can be used alongside this
+the separate `academic-writing-toolkit` plugin (Apache-2.0, by the same author, published alongside this skill).
+No text from it is copied here. If that plugin is installed, it can be used alongside this
 skill for academic prose. Where the two differ, accuracy and the author's meaning come first.
 
 ## Contents

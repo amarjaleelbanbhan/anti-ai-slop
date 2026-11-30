@@ -1,5 +1,6 @@
-"""The protected academic-writing-toolkit folder must stay byte-for-byte identical to the baseline
-recorded before any integration work (docs/academic-plugin-baseline.sha256)."""
+"""The academic-writing-toolkit folder must stay byte-for-byte identical to docs/academic-plugin-baseline.sha256.
+The 45 original files are unchanged since the first audit; LICENSE (Apache-2.0) was added at the author's request
+on 2026-11-30, making 46."""
 import hashlib
 
 import pytest
@@ -27,4 +28,4 @@ def test_protected_plugin_unchanged():
                                            "removed": sorted(set(baseline) - set(current))}
     changed = sorted(p for p in baseline if current[p] != baseline[p])
     assert changed == [], f"modified: {changed}"
-    assert len(baseline) == 45
+    assert len(baseline) == 46

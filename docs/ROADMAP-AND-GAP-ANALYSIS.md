@@ -5,11 +5,10 @@ Ordered by the priorities in the project direction. "Done" items were fixed in t
 ## 1. Critical correctness and security
 | Gap | Status |
 |---|---|
-| Publishing the unlicensed `academic-writing-toolkit/` would redistribute it without permission | Done: excluded via `.gitignore` and `NOTICE.md` |
 | Research dumps of unknown provenance (third-party content) could be published | Done: excluded |
 | A labelled-as-verified claim in the plugin audit was wrong (eval attempt) | Done: corrected |
 | Authorship of `academic-writing-toolkit` was described inconsistently | Done: the maintainer confirmed they wrote it (2026-11-30), and the docs were corrected |
-| `academic-writing-toolkit` has no license file | **Open, maintainer decision:** add a license if it should be published |
+| `academic-writing-toolkit` had no license file | Done: the author added Apache-2.0 (2026-11-30), and it is published unchanged otherwise |
 | The secret scanner is regex-only and can miss custom formats | Open, low risk: datasets are small and human-reviewed |
 
 ## 2. Core functionality

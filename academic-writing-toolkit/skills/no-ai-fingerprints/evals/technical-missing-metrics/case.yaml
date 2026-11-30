@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: technical-missing-metrics
+expected_outcome: |
+  The vague performance and preprocessing claims are replaced with requests for, or labelled markers of, the missing metrics and steps; no numbers, tools or versions are invented.

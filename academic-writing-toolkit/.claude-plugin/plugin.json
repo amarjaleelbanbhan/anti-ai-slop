@@ -1,0 +1,7 @@
+{
+  "name": "academic-writing-toolkit",
+  "version": "1.0.0",
+  "description": "Two skills for academic and technical English: academic-voice (argument, stance, evidence) and no-ai-fingerprints (removes AI writing fingerprints; draft, edit and audit modes, plus a fingerprint scanner).",
+  "author": { "name": "Amar Jaleel Banbhan" },
+  "keywords": ["academic writing", "EFL", "AI fingerprints", "editing", "technical writing"]
+}
