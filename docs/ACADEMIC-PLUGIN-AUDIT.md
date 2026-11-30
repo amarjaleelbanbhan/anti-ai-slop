@@ -7,8 +7,8 @@ Statements marked **Assessment** are this project's opinion.
 ## 0. Protection and identity
 
 - **Location:** `academic-writing-plugin/`. It was audited as `academic-writing-toolkit/`, and the folder was renamed at the author's request on 2026-11-30 (`git mv`; no file contents changed). The plugin's own name in `plugin.json` is still `academic-writing-toolkit`.
-- **Status:** read-only, at the maintainer's instruction. No existing file inside it was edited, moved, renamed or reformatted. On 2026-11-30 the author asked for one addition: `LICENSE` (Apache-2.0). That is the only change.
-- **Proof of non-modification:** SHA-256 hashes of the 45 original files, taken before this audit, are in `docs/academic-plugin-baseline.sha256`. That file also holds the hash of the added `LICENSE`, for 46 entries in total; the 45 original hashes did not change. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
+- **Status:** read-only, at the maintainer's instruction. No existing file inside it was edited, moved, renamed or reformatted. On 2026-11-30 the author asked for three changes, and these are the only ones: add `LICENSE` (Apache-2.0); rename the folder from `academic-writing-toolkit/` (a pure move); and fix the install path in `README.md` to the new folder name (one line).
+- **Proof of non-modification:** SHA-256 hashes of the 45 original files, taken before this audit, are in `docs/academic-plugin-baseline.sha256`. It now holds 46 entries: the added `LICENSE`, the edited `README.md`, and 44 files whose hashes have not changed since the audit. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
 - **Author:** Amar Jaleel Banbhan, the maintainer of this project. This is stated in `.claude-plugin/plugin.json` and was confirmed by the maintainer on 2026-11-30. An earlier task description called it a teacher's work; that was corrected.
 - **Git:** the folder is not a Git repository, so there is no history to preserve or inspect.
 - **Version:** `1.0.0` (`plugin.json`).
@@ -35,7 +35,7 @@ Taken from the skill descriptions:
 | Component | Path | What it is |
 |---|---|---|
 | Plugin manifest | `.claude-plugin/plugin.json` | Name, version, description, author, keywords |
-| README | `README.md` | Skill summary, install command `claude plugin install ./academic-writing-toolkit` (this predates the folder rename; with the new folder name the command is `claude plugin install ./academic-writing-plugin`), test command `claude plugin eval` |
+| README | `README.md` | Skill summary, install command `claude plugin install ./academic-writing-toolkit` at audit time (updated to `./academic-writing-plugin` after the folder rename, at the author's request), test command `claude plugin eval` |
 | Skill: academic-voice | `skills/academic-voice/SKILL.md` (106 lines) | Two modes (edit / draft); conventions (APA 7, British English); rules on openings, rhythm, transitions, hedging, concreteness, paragraph discipline, evidence and claim strength, literature reviews, terminology, authorial position, conclusions; a final-pass checklist; hard limits |
 | Skill: no-ai-fingerprints | `skills/no-ai-fingerprints/SKILL.md` (110 lines) | Three modes (draft / edit / audit); rule sections A–H (vocabulary, stock phrases, structure and rhythm, punctuation and formatting, academic content, technical writing, chatbot leftovers, specificity and voice); a counted final check; hard limits |
 | Reference | `skills/no-ai-fingerprints/references/pattern-catalogue.md` (124 lines) | Replacement table, technical-term exceptions, stock-phrase table, structural patterns with before/after examples, academic and technical examples, audit output format |
@@ -120,7 +120,7 @@ Each point is **Observed** or **Assessment** as marked.
   - copies no text, tables, code or eval files from the plugin;
   - refers to it by path and paraphrases its principles with attribution;
   - keeps the folder under its own license file (see `NOTICE.md`);
-  - publishes it unchanged, apart from the added `LICENSE`.
+  - publishes it with only the author-requested changes: the added `LICENSE`, the folder rename, and the README install path.
 
 ## 12. Reuse classification
 

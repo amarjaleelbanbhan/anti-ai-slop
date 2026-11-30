@@ -31,8 +31,8 @@
   file added, and its other 45 files are unchanged (hash-tested).
 
 ### Changed (folder)
-- The plugin folder was renamed from `academic-writing-toolkit/` to `academic-writing-plugin/`. The plugin's name, and all
-  file contents, are unchanged.
+- The plugin folder was renamed from `academic-writing-toolkit/` to `academic-writing-plugin/`, and its README's install
+  command now uses the new path (a one-line change, at the author's request). The plugin's name is unchanged.
 
 ### Fixed
 - Eval graders: removed two regex graders that failed honest answers (`no-all-pass` matched "Not all tests

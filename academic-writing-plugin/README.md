@@ -6,4 +6,4 @@ Skills:
 
 The two skills are built to work together. Neither one fabricates sources or plants deliberate errors, and neither claims to guarantee any AI-detector result.
 
-Install in Claude Code: `claude plugin install ./academic-writing-toolkit` (or add it through a marketplace). Run the tests with `claude plugin eval`.
+Install in Claude Code: `claude plugin install ./academic-writing-plugin` (or add it through a marketplace). Run the tests with `claude plugin eval`.

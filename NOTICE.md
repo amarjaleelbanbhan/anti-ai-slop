@@ -11,7 +11,7 @@
 ## The separate academic-writing plugin
 
 `academic-writing-plugin/` is a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer. It was
-licensed under Apache-2.0 by its author on 2026-11-30 and is published here unchanged apart from its added `LICENSE`. It
+licensed under Apache-2.0 by its author on 2026-11-30 and is published here with only its added `LICENSE` and a one-line install-path fix in its README. It
 remains an independent component: `skills/anti-ai-slop/` does not depend on it. See `docs/ACADEMIC-PLUGIN-AUDIT.md`.
 
 ## Not covered, and not published in this repository

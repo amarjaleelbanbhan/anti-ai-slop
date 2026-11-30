@@ -1,6 +1,6 @@
 """The academic-writing-plugin folder (plugin name: academic-writing-toolkit) must stay byte-for-byte identical to docs/academic-plugin-baseline.sha256.
-The 45 original files are unchanged since the first audit; LICENSE (Apache-2.0) was added at the author's request
-on 2026-11-30, making 46."""
+44 files are unchanged since the first audit. At the author's request on 2026-11-30, LICENSE (Apache-2.0) was added and
+one line of README.md (the install path) was updated after the folder rename, making 46."""
 import hashlib
 
 import pytest

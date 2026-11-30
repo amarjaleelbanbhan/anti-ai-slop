@@ -29,7 +29,7 @@ Every finding must state the standard, what failed, why it matters, and the evid
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
 | Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
 | Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared, not run; a data gate stops it on the pilot data |
-| Academic-writing plugin (separate, Apache-2.0, by the same author) | [`academic-writing-plugin/`](academic-writing-plugin/README.md) | Published unchanged plus `LICENSE`; `claude plugin validate` passes |
+| Academic-writing plugin (separate, Apache-2.0, by the same author) | [`academic-writing-plugin/`](academic-writing-plugin/README.md) | Published with an added `LICENSE` and a one-line README path fix; `claude plugin validate` passes |
 | Detection design and output contract | [`docs/DETECTION-ENGINE.md`](docs/DETECTION-ENGINE.md), `tools/model/validate_prediction.py` | Design plus contract validator; no engine yet |
 
 ## Quick start

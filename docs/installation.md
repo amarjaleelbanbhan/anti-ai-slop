@@ -56,5 +56,4 @@ The `--case "aas-*"` filter matters. Without it, the runner also discovers the e
 
 ## Installing the academic-writing plugin
 The separate `academic-writing-plugin/` plugin installs on its own, as its README describes:
-`claude plugin install ./academic-writing-plugin` from a clone (its own README still shows the folder's old name,
-`./academic-writing-toolkit`). This is not tested here.
+`claude plugin install ./academic-writing-plugin` from a clone. This is not tested here.
