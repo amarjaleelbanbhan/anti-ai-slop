@@ -130,7 +130,7 @@ Each point is **Observed** or **Assessment** as marked.
 | Principles in sections 4 and 5 | **Integrate by paraphrase, with attribution** | `skills/anti-ai-slop/references/academic-writing.md` restates the compatible principles in our own words and credits the plugin |
 | `[citation needed: …]` and labelled-gap markers | **Integrate (idea)** | Adopted as the convention in our skill. Markers are a common editorial practice, credited here |
 | Audit format (quote, pattern, fix, plus signal strength and "not proof") | **Integrate (idea)** | Matches our review format. Credited |
-| Eval format (`case.yaml`, `prompt.md`, `graders/*.md`) | **Extend** | Our skill's evals follow the same Claude Code eval format in `evals/anti-ai-slop/`. Only the format is reused; cases are new |
+| Eval format (`case.yaml`, `prompt.md`, `graders/*.md`) | **Extend** | Our skill's evals follow the same Claude Code eval format in `evals/aas-*/`. Only the format is reused; cases are new |
 | Vocabulary and phrase lists, em-dash limit | **Do not integrate as rules** | Kept as a review prompt only. Never a finding, label, or model feature (false-positive policy) |
 | `scan_fingerprints.py` | **Reference only** | Not copied or imported (no license). Its counts may be shown to a human reviewer as prompts, never as dataset labels |
 
