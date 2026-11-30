@@ -90,6 +90,13 @@ python tools/dataset/annotation_sheets.py merge data/interim/candidates-b1.jsonl
 - `b1-agreement.json` reports percent agreement, Krippendorff's alpha, and (for two annotators) Cohen's kappa on the
   overall label. Publish these numbers with the release. A low alpha means the guide or the label definitions need
   work before more data is collected.
+- The same report has two quality-control signals. They never change the merge.
+  - `identical_rationale_items`: records where two annotators wrote the same rationale. Ask whether they worked
+    independently; if not, re-annotate those records.
+  - `label_counts_by_annotator`: one annotator labelling nearly everything the same way suggests careless work.
+    Review it with that annotator, not by discarding their labels.
+- Disagreement is preserved, not averaged: pending records keep every individual label, and adjudicated records keep
+  them too. Annotators are never scored by how often they agree with the majority.
 
 ## 5. Build the release
 1. Append the merged records to a new file, `data/processed/aislop-text-v0.2.jsonl`. Never change the published

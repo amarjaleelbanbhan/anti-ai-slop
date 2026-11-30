@@ -111,6 +111,9 @@ def test_merge_agreement_disagreement_and_adjudication(tmp_path, cand_file):
     assert pend["aislop-text-100003"]["reason"] == "only 0 annotation(s)"
     rep = json.loads(report.read_text())
     assert rep["merged"] == 1 and rep["pending"] == 2
+    # QC signals: 100001 has the same rationale from both annotators (possible copying); 100002 does not
+    assert rep["identical_rationale_items"] == ["aislop-text-100001"]
+    assert rep["label_counts_by_annotator"] == {"ann-a1": {"not_slop": 1, "slop": 1}, "ann-b2": {"slop": 2}}
 
     # adjudication resolves the disagreement; the record keeps both original labels
     adj = make(tmp_path, cand_file, "ann-adj", {"aislop-text-100002": NOT_SLOP})
