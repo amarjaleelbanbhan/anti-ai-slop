@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pytest==8.3.4 jsonschema==4.23.0
+      - name: Tests
+        run: python -m pytest -q
+      - name: Dataset validation (with split leakage checks)
+        run: python tools/dataset/validate_dataset.py data/processed/aislop-text-v0.1.jsonl --splits-dir data/splits
+      - name: Split manifest unchanged
+        run: python tools/dataset/build_splits.py data/processed/aislop-text-v0.1.jsonl --out data/splits --verify
+      - name: Skill format
+        run: python tools/skill/validate_skill.py skills/anti-ai-slop
+      - name: Knowledge base
+        run: |
+          python tools/kb/kb.py validate
+          python tools/kb/kb.py render --check
+      - name: Generated files are current
+        run: python tools/dataset/render_taxonomy.py --check
