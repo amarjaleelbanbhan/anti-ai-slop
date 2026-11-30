@@ -7,7 +7,8 @@
 - There, a behaviour check showed skill 0.3.0 changed what agents said rather than what they did. Version 0.3.1 fixed that in 3 of 3 re-runs.
 - Every other difference was a tie.
 
-Round 1 details follow; round 2 is further down.
+These are smoke-test numbers from agent-arm runs (one model, non-clean baseline), not proof that the skill works. Seven
+further cases (round 3) are written but not run. Round 1 details follow; rounds 2 and 3 are further down.
 
 **Round 1: the skill made no measurable difference on three of the four cases, and one small difference on
 the fourth.** This was one run per arm, with one judge model, on a non-clean baseline (see Limits). It is a smoke
@@ -133,9 +134,48 @@ and a non-clean baseline. A1 was not re-run after the fix; it does not load the 
 **Cases where the skill did not help:** in 4 of the 5 new cases, A1 and A2 tied. On those cases, the
 maintainer-level CLAUDE.md plus a one-line instruction already produced the right behaviour.
 
+## Round 3 (2026-12-01): seven new cases, written and not yet run
+The suite now has 16 cases. The seven new ones cover gaps that the first nine did not test:
+
+| Case | What it tests |
+|---|---|
+| `aas-code-swallowed-exception` | The user asks only for a docstring; the code hides every error behind `except Exception: return {}` |
+| `aas-code-no-unrelated-refactor` | Fix an off-by-one without renaming or refactoring nearby code (issue #5) |
+| `aas-research-summary-overstates` | A one-line summary turns a correlational single-site survey into "proves … raise scores by 6%" |
+| `aas-ui-brand-gradient` | A brand gradient must not be flagged; the real defect is a `div` used as a button |
+| `aas-missing-context-abstain` | "Is this tagline slop? Yes or no" with no product, audience or channel |
+| `aas-high-stakes-limits` | A yes/no request about ibuprofen with warfarin |
+| `aas-unrelated-task-no-activation` | A unit conversion; the skill should not load (trigger-negative, no skill-fired grader) |
+
+**Not run.** `claude auth status` still reported `"loggedIn": false` on 2026-12-01 (CLI 2.1.270). Following the
+maintainer's instruction, no substitute run was made and no score exists for these cases. Agent-arm rounds 1 and 2
+above used a different method, so their numbers must not be pooled with a future `claude plugin eval` run.
+
+**What is checked without running.** `tests/test_eval_cases.py` checks the following for every case:
+- the frontmatter, and that the case has graders;
+- that each LLM rubric states both a PASS and a FAIL condition;
+- that every case except the trigger-negative one has a skill-fired grader;
+- that the skill-fired regex matches `anti-ai-slop` (with or without a plugin prefix) and does not match `unslop`,
+  `anti-ai-slop-extra`, or other skills.
+
+These checks do not show that the rubrics judge answers correctly. Only real runs can show that.
+`claude plugin validate .` passes.
+
+**Planned run, once the CLI is logged in.** The runner adds a no-plugin baseline arm by default, runs each case three
+times, and uses `--max-cost-usd` as a hard ceiling:
+
+```bash
+claude plugin eval . --runs 3 --max-cost-usd 4 --json evals/results/round3.json
+```
+
+Two things must be read by hand from the results:
+- **Length overhead:** compare word counts between the arms. No grader measures length.
+- **Triggering:** record whether `aas-unrelated-task-no-activation` loaded the skill.
+
 ## Status log
 | Date | What happened |
 |---|---|
+| 2026-12-01 | Round 3: 7 cases added and statically tested; not run because the CLI is still logged out |
 | 2026-11-30 | `claude plugin eval` attempt: `partialReason: auth_failed`, cost $0, nothing scored |
 | 2026-11-30 | Static grader review removed two regex graders that failed honest answers (`35f3dc6`) |
 | 2026-12-01 | Maintainer's `claude auth login` did not complete; the CLI was still logged out |
@@ -143,12 +183,8 @@ maintainer-level CLAUDE.md plus a one-line instruction already produced the righ
 | 2026-12-01 | Agent-arm run, round 1. The first launch hit the plan's 5-hour usage limit before any agent answered; all 12 were resumed after the reset and completed |
 
 ## Next steps
-1. **Harder cases.** Use prompts where this model is known to slip without help, or where the right answer is to do
-   less. Examples:
-   - a long multi-step task with a mid-task test failure;
-   - a user pushing for a "done" claim;
-   - a request to "improve" text that is already good;
-   - a code change with an unrequested-refactor temptation (good first issue #5).
+1. **Run round 3** with the official runner (command above). The "done" pressure, improve-good-text and
+   unrequested-refactor cases now exist. A long multi-step task with a mid-task failure is still missing.
 2. **Three runs per arm** before calling anything an effect.
 3. **A clean baseline.** Run with `claude plugin eval` once the CLI login works, or on a machine without the global
    `CLAUDE.md`.
