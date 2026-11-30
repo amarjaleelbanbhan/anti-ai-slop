@@ -1,0 +1,30 @@
+"""The protected academic-writing-toolkit folder must stay byte-for-byte identical to the baseline
+recorded before any integration work (docs/teacher-plugin-baseline.sha256)."""
+import hashlib
+
+import pytest
+
+from conftest import ROOT
+
+PLUGIN = ROOT / "academic-writing-toolkit"
+BASELINE = ROOT / "docs" / "teacher-plugin-baseline.sha256"
+
+
+def load_baseline():
+    out = {}
+    for line in BASELINE.read_text(encoding="utf-8").splitlines():
+        digest, path = line.split(None, 1)
+        out[path.lstrip("*").strip()] = digest
+    return out
+
+
+@pytest.mark.skipif(not PLUGIN.exists(), reason="protected plugin folder not present in this checkout")
+def test_protected_plugin_unchanged():
+    baseline = load_baseline()
+    current = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+               for p in PLUGIN.rglob("*") if p.is_file()}
+    assert set(current) == set(baseline), {"added": sorted(set(current) - set(baseline)),
+                                           "removed": sorted(set(baseline) - set(current))}
+    changed = sorted(p for p in baseline if current[p] != baseline[p])
+    assert changed == [], f"modified: {changed}"
+    assert len(baseline) == 45
