@@ -89,6 +89,12 @@ only the `verified_ai` row.
 - Fields for independent human labels and disagreement exist (schema 0.2.0) but are unused in this pilot.
 
 ## Known biases and limitations
+- **Measured surface shortcut (independent audit, `docs/INDEPENDENT-TECHNICAL-AUDIT.md` §D1; re-checked):**
+  - slop records average 41.6 words against 59.2 for not_slop;
+  - 6 of 18 slop records contain a digit against 12 of 18;
+  - words such as "seamless" and "unlock" appear only in slop records.
+
+  A model trained here would learn style, not quality. **Use these records only as test fixtures and guide examples.**
 - **Circularity:** the same model wrote the text and suggested the labels. Any classifier trained on this would
   learn that model's idea of slop.
 - **Easy contrasts:**
