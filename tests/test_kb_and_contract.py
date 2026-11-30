@@ -113,3 +113,25 @@ def test_record_ids_cited_in_docs_exist():
             continue
         for cited in re.findall(r"aislop-text-\d{6}", md.read_text(encoding="utf-8")):
             assert cited in ids, f"{md}: {cited} does not exist"
+
+
+# ---- category coverage matrix ------------------------------------------------------------
+def test_categories_valid_and_cover_every_pattern():
+    assert kb.validate_categories(kb.load(), kb.load_categories()) == []
+
+
+@pytest.mark.parametrize("mutate,fragment", [
+    (lambda c: c["categories"][0].update(kb_patterns=["ZZZ-999"]), "unknown pattern"),
+    (lambda c: c["categories"][0].update(skill_references=["nope.md"]), "does not exist"),
+    (lambda c: c["categories"][0].update(detection="production"), "unknown detection status"),
+    (lambda c: c["categories"][0].update(dataset_track="hologram"), "unknown dataset_track"),
+    (lambda c: c["categories"].pop(), "not assigned to any category"),
+])
+def test_category_validation_catches_errors(mutate, fragment):
+    cats = copy.deepcopy(kb.load_categories())
+    mutate(cats)
+    assert any(fragment in e for e in kb.validate_categories(kb.load(), cats))
+
+
+def test_no_category_claims_detection():
+    assert {c["detection"] for c in kb.load_categories()["categories"]} == {"none"}

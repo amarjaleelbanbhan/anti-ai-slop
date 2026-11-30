@@ -108,26 +108,99 @@ def render(kb: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+CATEGORIES = ROOT / "knowledge-base" / "categories.json"
+COVERAGE_OUT = ROOT / "knowledge-base" / "COVERAGE.md"
+SKILL_REFS = ROOT / "skills" / "anti-ai-slop" / "references"
+TRACKS = {"text", "academic", "code", "ui", "image", "video", "audio", "agent", "none"}
+CAT_REQUIRED = ["id", "name", "origin", "scope", "kb_patterns", "skill_references", "dataset_track", "dataset_status", "detection"]
+
+
+def load_categories() -> dict:
+    return json.loads(CATEGORIES.read_text(encoding="utf-8"))
+
+
+def validate_categories(kb: dict, cats: dict) -> list[str]:
+    """Every category links to existing patterns and skill references; every pattern belongs to a category;
+    statuses come from the declared enums; KB IDs cited in skill references exist."""
+    errs: list[str] = []
+    pattern_ids = {p["id"] for p in kb["patterns"]}
+    covered: set[str] = set()
+    seen: set[str] = set()
+    for c in cats.get("categories", []):
+        cid = c.get("id", "?")
+        for key in CAT_REQUIRED:
+            if key not in c or c[key] in ("", None, []):
+                errs.append(f"category {cid}: missing or empty '{key}'")
+        if set(c) - set(CAT_REQUIRED):
+            errs.append(f"category {cid}: unexpected fields {sorted(set(c) - set(CAT_REQUIRED))}")
+        if cid in seen:
+            errs.append(f"category {cid}: duplicate id")
+        seen.add(cid)
+        for pid in c.get("kb_patterns", []):
+            if pid not in pattern_ids:
+                errs.append(f"category {cid}: unknown pattern {pid}")
+            covered.add(pid)
+        for ref in c.get("skill_references", []):
+            if not (SKILL_REFS / ref).is_file():
+                errs.append(f"category {cid}: skill reference {ref} does not exist")
+        if c.get("dataset_track") not in TRACKS:
+            errs.append(f"category {cid}: unknown dataset_track {c.get('dataset_track')!r}")
+        if c.get("dataset_status") not in cats["dataset_statuses"]:
+            errs.append(f"category {cid}: unknown dataset_status {c.get('dataset_status')!r}")
+        if c.get("detection") not in cats["detection_statuses"]:
+            errs.append(f"category {cid}: unknown detection status {c.get('detection')!r}")
+    for pid in sorted(pattern_ids - covered):
+        errs.append(f"pattern {pid} is not assigned to any category in categories.json")
+    for ref in sorted(SKILL_REFS.glob("*.md")):
+        for cited in sorted(set(re.findall(r"`([A-Z]{3}-\d{3})`", ref.read_text(encoding="utf-8")))):
+            if cited not in pattern_ids:
+                errs.append(f"{ref.name} cites unknown pattern {cited}")
+    return errs
+
+
+def render_coverage(kb: dict, cats: dict) -> str:
+    sev = {p["id"]: p["severity"] for p in kb["patterns"]}
+    out = ["# Coverage matrix", "",
+           f"Generated from `knowledge-base/categories.json` (categories_version {cats['categories_version']}) by `tools/kb/kb.py render`. Do not edit by hand.", "",
+           cats["note"], "",
+           "| ID | Category | KB patterns | Skill guidance | Dataset track | Dataset status | Detection | Origin |",
+           "|---|---|---|---|---|---|---|---|"]
+    for c in cats["categories"]:
+        refs = ", ".join(f"`{r}`" for r in c["skill_references"])
+        out.append(f"| {c['id']} | {c['name']} | {len(c['kb_patterns'])} | {refs} | {c['dataset_track']} | {c['dataset_status']} | {c['detection']} | {c['origin']} |")
+    out += ["", "Status meanings:", ""]
+    out += [f"- dataset `{k}`: {v}" for k, v in cats["dataset_statuses"].items()]
+    out += [f"- detection `{k}`: {v}" for k, v in cats["detection_statuses"].items()]
+    out += ["", "## Categories", ""]
+    for c in cats["categories"]:
+        thin = " **(thin: fewer than 3 patterns)**" if len(c["kb_patterns"]) < 3 else ""
+        out += [f"### {c['id']}. {c['name']}{thin}", "", c["scope"], "",
+                "- Patterns: " + ", ".join(f"[{p}](PATTERNS.md#{p.lower()}) ({sev[p]})" for p in c["kb_patterns"]), ""]
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["validate", "render"])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     kb = load()
-    errs = validate(kb)
+    cats = load_categories()
+    errs = validate(kb) + validate_categories(kb, cats)
     if args.command == "validate" or errs:
         for e in errs:
             print("ERROR:", e)
-        print(f"{len(kb['patterns'])} patterns; {len(errs)} error(s) -> {'FAIL' if errs else 'PASS'}")
+        print(f"{len(kb['patterns'])} patterns, {len(cats['categories'])} categories; {len(errs)} error(s) -> {'FAIL' if errs else 'PASS'}")
         if errs or args.command == "validate":
             return 1 if errs else 0
-    text = render(kb)
+    outputs = {OUT: render(kb), COVERAGE_OUT: render_coverage(kb, cats)}
     if args.check:
-        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
-        print("PATTERNS.md is up to date" if ok else "PATTERNS.md is out of date; run tools/kb/kb.py render")
-        return 0 if ok else 1
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"wrote {OUT}")
+        stale = [p.name for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+        print("PATTERNS.md and COVERAGE.md are up to date" if not stale else f"out of date: {stale}; run tools/kb/kb.py render")
+        return 1 if stale else 0
+    for path, text in outputs.items():
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {path}")
     return 0
 
 

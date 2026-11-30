@@ -1,0 +1,282 @@
+{
+  "categories_version": "0.1.0",
+  "note": "Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.",
+  "dataset_statuses": {
+    "pilot_synthetic": "Records exist only in the 42-record synthetic, unreviewed text pilot. Not usable for training.",
+    "none": "No dataset records."
+  },
+  "detection_statuses": {
+    "none": "No detector, rule module or model exists."
+  },
+  "categories": [
+    {
+      "id": "A",
+      "name": "Writing and language",
+      "origin": "initial_scope",
+      "scope": "Generic, padded, repetitive or tone-mismatched prose; fake personalisation; content that does not answer the question; translation and terminology problems.",
+      "kb_patterns": [
+        "WRT-001",
+        "WRT-002",
+        "WRT-003",
+        "WRT-004",
+        "ACA-005"
+      ],
+      "skill_references": [
+        "writing.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "B",
+      "name": "Academic and research",
+      "origin": "initial_scope",
+      "scope": "Fabricated or misattributed citations, inflated findings, chain-of-summary reviews, paper-mill phrasing, generic peer review, stale claims.",
+      "kb_patterns": [
+        "ACA-001",
+        "ACA-002",
+        "ACA-003",
+        "ACA-004",
+        "RES-001",
+        "RES-002",
+        "RES-003",
+        "RES-004"
+      ],
+      "skill_references": [
+        "academic-writing.md",
+        "research-and-citations.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "C",
+      "name": "Software engineering and code",
+      "origin": "initial_scope",
+      "scope": "Placeholder or fake functionality, hallucinated APIs and packages, swallowed errors, scope creep, weak tests, secrets, broken authorisation.",
+      "kb_patterns": [
+        "COD-001",
+        "COD-002",
+        "COD-003",
+        "COD-004",
+        "TST-001",
+        "TST-002",
+        "SEC-001",
+        "SEC-002"
+      ],
+      "skill_references": [
+        "software-engineering.md",
+        "testing-and-security.md"
+      ],
+      "dataset_track": "code",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "D",
+      "name": "UI/UX and product design",
+      "origin": "initial_scope",
+      "scope": "Non-functional controls, missing states, inaccessible interaction, template layouts that displace task information.",
+      "kb_patterns": [
+        "UIX-001",
+        "UIX-002",
+        "UIX-003"
+      ],
+      "skill_references": [
+        "ui-ux.md"
+      ],
+      "dataset_track": "ui",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "E",
+      "name": "Image and graphic design",
+      "origin": "initial_scope",
+      "scope": "Synthetic images presented as documentary evidence, unintended inconsistencies, engagement-bait imagery.",
+      "kb_patterns": [
+        "MED-001",
+        "MED-002",
+        "SOC-001"
+      ],
+      "skill_references": [
+        "multimodal-content.md"
+      ],
+      "dataset_track": "image",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "F",
+      "name": "Video and animation",
+      "origin": "initial_scope",
+      "scope": "Temporal inconsistency, fake footage presented as real, mass-produced low-value video.",
+      "kb_patterns": [
+        "MED-001",
+        "MED-002"
+      ],
+      "skill_references": [
+        "multimodal-content.md"
+      ],
+      "dataset_track": "video",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "G",
+      "name": "Audio, voice and music",
+      "origin": "initial_scope",
+      "scope": "Voice cloning without consent, synthetic recordings presented as real, mass-produced low-value audio.",
+      "kb_patterns": [
+        "MED-003",
+        "MED-001"
+      ],
+      "skill_references": [
+        "multimodal-content.md"
+      ],
+      "dataset_track": "audio",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "H",
+      "name": "Documentation and technical writing",
+      "origin": "initial_scope",
+      "scope": "Docs for features that do not exist, unsupported benchmarks, outdated instructions, unverified status reports.",
+      "kb_patterns": [
+        "DOC-001",
+        "DOC-002",
+        "TST-001"
+      ],
+      "skill_references": [
+        "technical-documentation.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "I",
+      "name": "Business, marketing and workplace",
+      "origin": "initial_scope",
+      "scope": "Fabricated social proof and projections, generic copy and proposals, plans without owners, deliverables that shift work to the recipient.",
+      "kb_patterns": [
+        "MKT-001",
+        "MKT-002",
+        "WRK-001",
+        "WRK-002",
+        "WRK-003"
+      ],
+      "skill_references": [
+        "business-and-marketing.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "J",
+      "name": "Education and learning",
+      "origin": "initial_scope",
+      "scope": "Wrong answer keys, explanations without worked examples, submitted work the author cannot explain.",
+      "kb_patterns": [
+        "EDU-001",
+        "EDU-002"
+      ],
+      "skill_references": [
+        "education.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "K",
+      "name": "Social media, publishing and knowledge commons",
+      "origin": "initial_scope",
+      "scope": "Engagement bait, unreviewed LLM text in wikis and Q&A, SEO pages that do not answer, bulk translated content.",
+      "kb_patterns": [
+        "SOC-001",
+        "SOC-002",
+        "WRT-004"
+      ],
+      "skill_references": [
+        "publishing-and-social.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "L",
+      "name": "AI agents and automation",
+      "origin": "initial_scope",
+      "scope": "Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation.",
+      "kb_patterns": [
+        "AGT-001",
+        "AGT-002",
+        "AGT-003",
+        "AGT-004"
+      ],
+      "skill_references": [
+        "agents-and-automation.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "M",
+      "name": "Data and machine learning",
+      "origin": "initial_scope",
+      "scope": "Model labels as ground truth, leakage, recursive training on generated data.",
+      "kb_patterns": [
+        "DAT-001",
+        "DAT-002",
+        "DAT-003"
+      ],
+      "skill_references": [
+        "data-and-ml.md"
+      ],
+      "dataset_track": "none",
+      "dataset_status": "none",
+      "detection": "none"
+    },
+    {
+      "id": "N",
+      "name": "Legal, health, financial and safety information",
+      "origin": "initial_scope",
+      "scope": "Fabricated legal authority, assistants contradicting policy, directive advice without limits.",
+      "kb_patterns": [
+        "HSK-001",
+        "HSK-002",
+        "HSK-003"
+      ],
+      "skill_references": [
+        "high-stakes.md"
+      ],
+      "dataset_track": "text",
+      "dataset_status": "pilot_synthetic",
+      "detection": "none"
+    },
+    {
+      "id": "O",
+      "name": "Open-source maintenance and contribution",
+      "origin": "discovered_2026-11-30",
+      "scope": "Unverified AI-assisted bug and vulnerability reports, unreviewed contributions that shift work to maintainers, hallucinated dependencies.",
+      "kb_patterns": [
+        "OSS-001",
+        "OSS-002",
+        "COD-002"
+      ],
+      "skill_references": [
+        "open-source-contributions.md"
+      ],
+      "dataset_track": "code",
+      "dataset_status": "none",
+      "detection": "none"
+    }
+  ]
+}
