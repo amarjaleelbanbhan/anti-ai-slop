@@ -51,6 +51,10 @@ Smaller gaps:
 - Separate data tracks and schemas for code, UI, and media, only once licensed assets and annotators exist.
 - Non-English tracks, only with native-speaker annotators.
 
+## Phase 2 (deferred)
+- **Community Lab** (submit, label, dataset explorer, consensus engine): designed in
+  `docs/COMMUNITY-LAB-ARCHITECTURE.md`; not to be built until the core milestones above are complete and released.
+
 ## Deliberately not planned
 - AI-authorship detection as a product feature.
 - Bulk synthetic data generation to inflate counts.

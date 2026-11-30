@@ -1,7 +1,11 @@
-# Community Lab: architecture (proposal, Phase 1)
+# Community Lab: architecture (Phase 2, deferred)
 
-**Status: design only. No Community Lab code exists yet.** The stack choice below needs the maintainer's approval
-before implementation begins, because it is expensive to reverse.
+**Status: deferred by maintainer decision on 2026-11-30.** No Community Lab code will be built until the core project
+is finished, verified and released: Agent Skill validated, a trustworthy human-annotated dataset, real evaluations,
+and the first model-training milestone. This document records the future design and requirements only.
+
+When work resumes, the maintainer has asked for free resources only. The default would therefore be Django with
+SQLite, Django's built-in login, and local hosting; the stack still needs confirming then.
 
 ## 1. What exists today (audited 2026-11-30, commit `56ef285`, CI green)
 | Part | Technology | Reusable for the Lab? |
@@ -188,7 +192,7 @@ visible focus, and responsive at 320px.
    `django-allauth`. GitHub OAuth needs a free GitHub OAuth app registered by the maintainer.
 3. **Hosting:** local-only for v1, or a named host. Hosting is not chosen, and nothing will be deployed without approval.
 
-## 10. Implementation stages after approval
+## 10. Implementation stages (when Phase 2 starts)
 Each stage is its own commit, with tests:
 
 1. Django project skeleton and models, with migrations.
