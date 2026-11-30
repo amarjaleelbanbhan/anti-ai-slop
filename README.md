@@ -56,7 +56,21 @@ Patterns, counterexamples, research, annotated examples, and domain checks are a
 [CONTRIBUTING.md](CONTRIBUTING.md). Dataset contributions need provenance, a license or permission
 basis, and they go through human review ([data/ANNOTATION_GUIDE.md](data/ANNOTATION_GUIDE.md)).
 
+## Support the project
+
+Ways to help today:
+- Pick a [good first issue](https://github.com/amarjaleelbanbhan/anti-ai-slop/labels/good%20first%20issue).
+- Contribute licensed, real-world examples for annotation, or volunteer as an independent annotator. This is the
+  project's main bottleneck.
+- Run the skill evals (`docs/installation.md`) and share the results in an issue.
+
+**Financial sponsorship is not set up yet.** GitHub Sponsors does not currently pay out in the maintainer's region.
+When a sponsorship link exists, it will be added here and as a Sponsor button (`.github/FUNDING.yml`). No funding
+link elsewhere is official.
+
 ## Project documents
+
+- [docs/EVALUATION-REPORT.md](docs/EVALUATION-REPORT.md): skill evaluation status and results.
 
 - [docs/PROJECT-REALITY-AUDIT.md](docs/PROJECT-REALITY-AUDIT.md): what is verified, partial, or missing.
 - [docs/ROADMAP-AND-GAP-ANALYSIS.md](docs/ROADMAP-AND-GAP-ANALYSIS.md): prioritised gaps and the next milestone.
