@@ -133,8 +133,13 @@ def test_category_validation_catches_errors(mutate, fragment):
     assert any(fragment in e for e in kb.validate_categories(kb.load(), cats))
 
 
-def test_no_category_claims_detection():
-    assert {c["detection"] for c in kb.load_categories()["categories"]} == {"none"}
+def test_detection_claims_stay_narrow():
+    """Only the academic/research category has a rule module (citation existence). No category claims more."""
+    cats = kb.load_categories()
+    assert set(cats["detection_statuses"]) == {"none", "rule_partial"}
+    claimed = {c["id"]: c["detection"] for c in cats["categories"] if c["detection"] != "none"}
+    assert claimed == {"B": "rule_partial"}
+    assert (kb.ROOT / "tools" / "checks" / "citations.py").is_file()
 
 
 def test_high_confidence_requires_external_source():

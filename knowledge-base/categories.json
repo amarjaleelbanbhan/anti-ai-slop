@@ -1,12 +1,13 @@
 {
-  "categories_version": "0.1.0",
+  "categories_version": "0.2.0",
   "note": "Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.",
   "dataset_statuses": {
     "pilot_synthetic": "Records exist only in the 42-record synthetic, unreviewed text pilot. Not usable for training.",
     "none": "No dataset records."
   },
   "detection_statuses": {
-    "none": "No detector, rule module or model exists."
+    "none": "No detector, rule module or model exists.",
+    "rule_partial": "A deterministic rule module checks one narrow aspect; the rest of the category has no detection. B: tools/checks/citations.py checks that cited DOIs, arXiv IDs and URLs exist (part of ACA-001). It does not check that a source supports a claim."
   },
   "categories": [
     {
@@ -49,7 +50,7 @@
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",
-      "detection": "none"
+      "detection": "rule_partial"
     },
     {
       "id": "C",
