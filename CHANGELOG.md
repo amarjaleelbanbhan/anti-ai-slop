@@ -36,6 +36,12 @@
   percent agreement (`tools/dataset/agreement.py`); guide in `docs/ANNOTATION-WORKFLOW.md`.
 - Community Lab architecture documented as deferred Phase 2 (`docs/COMMUNITY-LAB-ARCHITECTURE.md`); not built.
 
+- Citation existence checker (`tools/checks/citations.py`).
+- First skill evaluation (agent arms, one run each, blind-judged): skill 4/4, one-line control 4/4, no skill 3/4
+  (`docs/EVALUATION-REPORT.md`).
+- Fixes from the independent audit: eval paths, KB confidence grounding (20 patterns demoted), plugin hash test
+  out of public CI, notebook input includes context and task, and the pilot shortcut documented.
+
 ### Changed
 - `academic-writing-plugin/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
   file added, and its other 45 files are unchanged (hash-tested).

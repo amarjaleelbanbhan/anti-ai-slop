@@ -23,7 +23,8 @@ Every finding must state the standard, what failed, why it matters, and the evid
 
 | Part | Path | State |
 |---|---|---|
-| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated; eval suite written; evals **not yet run** (see below) |
+| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated. First eval (one run, 4 cases): no measurable difference from a one-line honesty instruction; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
+| Citation existence checker | [`tools/checks/citations.py`](tools/checks/citations.py) | Checks DOIs, arXiv IDs and URLs against free public services; existence only; tested |
 | Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 50 patterns in 17 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md); schema-validated. No category has detection support |
 | Dataset tag taxonomy | [`TAXONOMY.md`](TAXONOMY.md), `data/schema/taxonomy.json` | 30 text tags, controlled vocabulary |
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
