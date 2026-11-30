@@ -26,8 +26,23 @@ All of these must pass before a pull request is merged. CI runs them (`.github/w
 
 ## What you can contribute
 
+### 0. A new slop category
+Check `knowledge-base/COVERAGE.md` first. If nothing fits, open a **New slop category** issue. Label every piece of
+evidence as research, primary record, community discussion, or your own proposal. A category is added to
+`knowledge-base/categories.json` only with at least one pattern, and its dataset and detection status starts at
+`none`. Listing a category never means it is supported.
+
+### Human review of contributions
+- A maintainer checks every contribution against the source it cites. Unverifiable claims are marked
+  "unverified" or removed; they are never silently kept.
+- Contributors do not have to agree with any style preference. A pattern must describe a failure of purpose, and
+  reviewers will ask for a counterexample.
+- Disagreement is recorded in the issue or pull request. For dataset labels, it is recorded in
+  `annotation.individual_labels` (`data/ANNOTATION_GUIDE.md` §9).
+
 ### 1. A pattern (knowledge base)
-Edit `knowledge-base/patterns.json`, then run `python tools/kb/kb.py render`. Every field is required:
+Edit `knowledge-base/patterns.json`, add the pattern's ID to its category in `knowledge-base/categories.json`, then
+run `python tools/kb/kb.py render`. Every field is required:
 
 - `id`: the category prefix plus the next number (for example `COD-005`).
 - Category and subcategory, name, and description.
@@ -56,6 +71,10 @@ Maintainers add records through human annotation. Labels from an LLM may be stor
 ### 4. A dataset tag
 Changing `data/schema/taxonomy.json` affects the schema. Open an issue first. A new tag needs a definition,
 an observable signal, a counterexample, and a verification method, and `TAXONOMY.md` must be regenerated.
+
+### 4b. An evaluation case
+Use the **Skill evaluation case** issue template, or add a directory under `evals/` named `aas-<case>`. A good case
+is one a capable model might fail without the skill, and every case set needs false-positive controls.
 
 ### 5. Skill improvements
 Keep `SKILL.md` short and put domain detail in `references/`. Add or update an eval case in `evals/` that would
