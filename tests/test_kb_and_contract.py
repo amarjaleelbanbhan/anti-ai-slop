@@ -141,4 +141,60 @@ def test_high_confidence_requires_external_source():
     data = copy.deepcopy(kb.load())
     target = next(p for p in data["patterns"] if p["references"] == ["PR"])
     target["confidence"] = "high"
-    assert any("requires an external source" in e for e in kb.validate(data))
+    assert any("'high' requires a verified" in e for e in kb.validate(data))
+
+
+def _pattern(data, pid):
+    return next(p for p in data["patterns"] if p["id"] == pid)
+
+
+def test_unverified_or_secondary_sources_do_not_count_as_external_evidence():
+    data = copy.deepcopy(kb.load())
+    target = _pattern(data, "ACA-001")
+    # S06 is 'Not checked' and S19 is a secondary compilation: neither may carry 'high' confidence.
+    target["references"] = ["S06", "S19", "PR"]
+    errs = kb.validate(data)
+    assert any("ACA-001: confidence 'high' requires a verified" in e for e in errs)
+    assert any("ACA-001: evidence_basis 'external_evidence' requires" in e for e in errs)
+
+
+def test_verified_external_source_satisfies_high_confidence():
+    data = copy.deepcopy(kb.load())
+    target = _pattern(data, "TST-001")
+    target.update(confidence="high", references=["S34", "PR"])
+    assert not [e for e in kb.validate(data) if e.startswith("TST-001")]
+
+
+@pytest.mark.parametrize("basis,confidence,refs,fragment", [
+    ("project_recommendation", "high", ["S22", "PR"], "project recommendation must cite PR and cannot"),
+    ("project_recommendation", "medium", ["S22"], "project recommendation must cite PR"),
+    ("hypothesis", "medium", ["PR"], "hypothesis must have 'low'"),
+    ("anecdote", "low", ["PR"], "evidence_basis 'anecdote' not in"),
+])
+def test_evidence_basis_rules(basis, confidence, refs, fragment):
+    data = copy.deepcopy(kb.load())
+    _pattern(data, "WRT-003").update(evidence_basis=basis, confidence=confidence, references=refs)
+    assert any(fragment in e for e in kb.validate(data))
+
+
+def test_every_pattern_states_an_evidence_basis():
+    assert {p["evidence_basis"] for p in kb.load()["patterns"]} <= set(kb.load()["evidence_bases"])
+
+
+@pytest.mark.parametrize("mutate,fragment", [
+    (lambda c: c.update(related_patterns=["ZZZ-999"]), "unknown related pattern"),
+    (lambda c: c.pop("becomes_a_finding_when"), "missing or empty 'becomes_a_finding_when'"),
+    (lambda c: c.update(id="FP-1"), "unique FPC-NNN"),
+])
+def test_false_positive_control_validation(mutate, fragment):
+    data = copy.deepcopy(kb.load())
+    mutate(data["false_positive_controls"][0])
+    assert any(fragment in e for e in kb.validate(data))
+
+
+def test_required_false_positive_controls_present():
+    """The features the project promises never to flag on their own must stay listed."""
+    text = " ".join(c["feature"].lower() for c in kb.load()["false_positive_controls"])
+    for feature in ["em dash", "vocabulary", "formal", "non-native", "dialect", "accessibility", "repetition",
+                    "template", "gradient", "rounded corners", "cards", "glassmorphism", "artistic", "ai assistance"]:
+        assert feature in text, feature

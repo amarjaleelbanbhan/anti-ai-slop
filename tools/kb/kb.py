@@ -7,7 +7,11 @@ Usage:
 
 Validation checks structure, unique IDs, enums, that dataset_tags exist in the dataset taxonomy,
 and that references exist in sources/source-register.csv (or are 'PR' = project recommendation).
-It cannot check whether a pattern is correct; that is a human review question.
+It also enforces the evidence rules: 'high' confidence and the 'external_evidence' basis need at least one
+external source whose register entry is Verified or Partial (local files and secondary compilations do not
+count); a 'project_recommendation' must cite PR and cannot be 'high'; a 'hypothesis' must be 'low'.
+False-positive controls must reference existing patterns.
+It cannot check whether a pattern is correct, or whether a source supports it; that is a human review question.
 """
 from __future__ import annotations
 
@@ -26,7 +30,10 @@ REGISTER = ROOT / "sources" / "source-register.csv"
 
 REQUIRED = ["id", "category", "subcategory", "name", "description", "symptoms", "why_problematic", "bad_example",
             "improved_example", "detection", "correction", "severity", "domains", "dataset_tags", "references",
-            "confidence", "limitations"]
+            "confidence", "evidence_basis", "limitations"]
+FPC_REQUIRED = ["id", "feature", "not_a_defect_because", "becomes_a_finding_when", "detection", "related_patterns"]
+# Local files and secondary compilations in the register never count as external evidence.
+NON_EXTERNAL = {"S18", "S19", "S20", "S21"}
 CATEGORY_PREFIX = {"writing": "WRT", "academic": "ACA", "research": "RES", "software": "COD", "testing": "TST",
                    "security": "SEC", "ui_ux": "UIX", "media": "MED", "agent": "AGT", "data_ml": "DAT",
                    "marketing": "MKT", "workplace": "WRK", "education": "EDU",
@@ -38,16 +45,27 @@ def load() -> dict:
     return json.loads(KB.read_text(encoding="utf-8"))
 
 
-def source_ids() -> set[str]:
+def source_register() -> dict[str, dict]:
     with REGISTER.open(encoding="utf-8", newline="") as fh:
-        return {row["id"] for row in csv.DictReader(fh)}
+        return {row["id"]: row for row in csv.DictReader(fh)}
+
+
+def source_ids() -> set[str]:
+    return set(source_register())
+
+
+def qualifying_external(refs: list[str], register: dict[str, dict]) -> list[str]:
+    """External sources that were at least partly verified (register 'verification' starts Verified or Partial)."""
+    return [r for r in refs if r in register and r not in NON_EXTERNAL
+            and register[r]["verification"].startswith(("Verified", "Partial"))]
 
 
 def validate(kb: dict) -> list[str]:
     errs: list[str] = []
     tax = json.loads(TAXONOMY.read_text(encoding="utf-8"))
     domains = set(tax["domains"]) | EXTRA_DOMAINS
-    sources = source_ids() | {"PR"}
+    register = source_register()
+    sources = set(register) | {"PR"}
     seen: set[str] = set()
     for i, p in enumerate(kb.get("patterns", [])):
         pid = p.get("id", f"#{i}")
@@ -78,11 +96,43 @@ def validate(kb: dict) -> list[str]:
         for r in p.get("references", []):
             if r not in sources:
                 errs.append(f"{pid}: reference {r!r} not in sources/source-register.csv")
-        external = [r for r in p.get("references", []) if re.fullmatch(r"S\d+", r) and r != "S18"]
+        external = qualifying_external(p.get("references", []), register)
+        basis = p.get("evidence_basis")
+        if basis not in kb.get("evidence_bases", {}):
+            errs.append(f"{pid}: evidence_basis {basis!r} not in {list(kb.get('evidence_bases', {}))}")
         if p.get("confidence") == "high" and not external:
-            errs.append(f"{pid}: confidence 'high' requires an external source (not PR or S18)")
+            errs.append(f"{pid}: confidence 'high' requires a verified or partly verified external source")
+        if basis == "external_evidence" and not external:
+            errs.append(f"{pid}: evidence_basis 'external_evidence' requires a verified or partly verified external source")
+        if basis == "project_recommendation" and (p.get("confidence") == "high" or "PR" not in p.get("references", [])):
+            errs.append(f"{pid}: a project recommendation must cite PR and cannot have 'high' confidence")
+        if basis == "hypothesis" and p.get("confidence") != "low":
+            errs.append(f"{pid}: a hypothesis must have 'low' confidence")
         if not isinstance(p.get("symptoms"), list):
             errs.append(f"{pid}: symptoms must be a list")
+    return errs + validate_controls(kb, seen)
+
+
+def validate_controls(kb: dict, pattern_ids: set[str]) -> list[str]:
+    """False-positive controls: features that are not defects on their own."""
+    controls = kb.get("false_positive_controls")
+    if not controls:
+        return ["false_positive_controls: missing or empty"]
+    errs: list[str] = []
+    seen: set[str] = set()
+    for i, c in enumerate(controls):
+        cid = c.get("id", f"control #{i}")
+        for key in FPC_REQUIRED:
+            if key not in c or c[key] in ("", None, []):
+                errs.append(f"{cid}: missing or empty '{key}'")
+        if set(c) - set(FPC_REQUIRED):
+            errs.append(f"{cid}: unexpected fields {sorted(set(c) - set(FPC_REQUIRED))}")
+        if not re.fullmatch(r"FPC-\d{3}", str(cid)) or cid in seen:
+            errs.append(f"{cid}: id must be a unique FPC-NNN")
+        seen.add(cid)
+        for pid in c.get("related_patterns", []):
+            if pid not in pattern_ids:
+                errs.append(f"{cid}: unknown related pattern {pid}")
     return errs
 
 
@@ -91,12 +141,23 @@ def render(kb: dict) -> str:
            f"Generated from `knowledge-base/patterns.json` (kb_version {kb['kb_version']}) by `tools/kb/kb.py render`. Do not edit by hand.", "",
            kb["note"], "",
            "Severity: " + "; ".join(f"**{k}** = {v}" for k, v in kb["severity_levels"].items()), "",
-           "Confidence: " + "; ".join(f"**{k}** = {v}" for k, v in kb["confidence_levels"].items()), "",
-           "## Index", "", "| ID | Name | Category | Severity | Confidence |", "|---|---|---|---|---|"]
+           "Confidence (strength of evidence, not seriousness): "
+           + "; ".join(f"**{k}** = {v}" for k, v in kb["confidence_levels"].items()), "",
+           "Evidence basis: " + "; ".join(f"**{k}** = {v}" for k, v in kb["evidence_bases"].items()), "",
+           "## Not defects on their own (false-positive controls)", "",
+           "Each feature below is a legitimate choice. A finding must name a failure of purpose, never the feature alone. "
+           "`contextual_review` means no automatic check can decide it; a person must judge it against the work's purpose.", "",
+           "| ID | Feature | Why it is not a defect | A finding only when | Detection | Related |", "|---|---|---|---|---|---|"]
+    for c in kb["false_positive_controls"]:
+        related = ", ".join(f"[{r}](#{r.lower()})" for r in c["related_patterns"])
+        out.append(f"| {c['id']} | {c['feature']} | {c['not_a_defect_because']} | {c['becomes_a_finding_when']} | {c['detection']} | {related} |")
+    out += ["", "## Index", "", "| ID | Name | Category | Severity | Confidence | Evidence basis |", "|---|---|---|---|---|---|"]
     for p in kb["patterns"]:
-        out.append(f"| [{p['id']}](#{p['id'].lower()}) | {p['name']} | {p['category']} / {p['subcategory']} | {p['severity']} | {p['confidence']} |")
+        out.append(f"| [{p['id']}](#{p['id'].lower()}) | {p['name']} | {p['category']} / {p['subcategory']} | {p['severity']} "
+                   f"| {p['confidence']} | {p['evidence_basis']} |")
     for p in kb["patterns"]:
-        out += ["", f"## {p['id']}", "", f"**{p['name']}** ({p['category']} / {p['subcategory']}; severity {p['severity']}; confidence {p['confidence']})", "",
+        out += ["", f"## {p['id']}", "", f"**{p['name']}** ({p['category']} / {p['subcategory']}; severity {p['severity']}; "
+                f"confidence {p['confidence']}; evidence basis {p['evidence_basis']})", "",
                 p["description"], "",
                 "- **Symptoms:** " + "; ".join(p["symptoms"]),
                 f"- **Why it matters:** {p['why_problematic']}",

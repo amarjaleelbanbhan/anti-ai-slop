@@ -1,6 +1,6 @@
 {
-  "kb_version": "0.3.0",
-  "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.",
+  "kb_version": "0.4.0",
+  "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.",
   "severity_levels": {
     "low": "Costs the reader time or polish; purpose still met.",
     "medium": "Purpose partly undermined; the next person must redo work.",
@@ -12,6 +12,150 @@
     "medium": "Widely agreed engineering or editorial practice, or partial external evidence; the failure usually holds but context can legitimise it.",
     "low": "Weak or style-dependent signal; useful only as a prompt to look closer."
   },
+  "evidence_bases": {
+    "external_evidence": "Supported by at least one verified or partly verified external source in the register (research, a survey, or a primary record such as a court decision or a maintainer's statement). Shows the failure occurs; does not by itself show how often.",
+    "established_practice": "Widely agreed engineering, editorial or professional practice. May cite only PR; it is not an empirical finding.",
+    "project_recommendation": "This project's own judgement. Useful guidance, not evidence; confidence can be at most medium.",
+    "hypothesis": "Plausible but not established; needs research before anyone relies on it. Confidence must be low."
+  },
+  "false_positive_controls": [
+    {
+      "id": "FPC-001",
+      "feature": "Em dashes",
+      "not_a_defect_because": "A standard punctuation mark used by careful human writers and style guides.",
+      "becomes_a_finding_when": "Never on its own. Only if a specific sentence is unclear to its intended reader, and then the finding is the unclear sentence.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "ACA-005"
+      ]
+    },
+    {
+      "id": "FPC-002",
+      "feature": "Individual vocabulary choices (for example 'delve', 'robust', 'leverage')",
+      "not_a_defect_because": "Any single word is used legitimately by many writers; detectors misclassify non-native writers (S16).",
+      "becomes_a_finding_when": "The word stands in for a missing specific the task required (WRT-001), or a technical term is used wrongly.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "ACA-005",
+        "WRT-001"
+      ]
+    },
+    {
+      "id": "FPC-003",
+      "feature": "Formal or very simple language",
+      "not_a_defect_because": "Register is chosen for the audience: legal, academic and plain-language writing each have a correct level.",
+      "becomes_a_finding_when": "The register fails the stated audience (for example jargon in patient instructions).",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "WRT-003"
+      ]
+    },
+    {
+      "id": "FPC-004",
+      "feature": "Non-native English and dialects",
+      "not_a_defect_because": "Grammar and idiom that differ from one standard variety do not stop text doing its job; detectors are biased against non-native writers (S16).",
+      "becomes_a_finding_when": "A specific sentence is ambiguous in a way that changes the meaning for the intended reader.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "ACA-005",
+        "EDU-002"
+      ]
+    },
+    {
+      "id": "FPC-005",
+      "feature": "Accessibility-oriented writing (short sentences, repeated key terms, explicit structure)",
+      "not_a_defect_because": "Deliberate choices that help readers with cognitive, visual or language needs.",
+      "becomes_a_finding_when": "Never on its own; the content can still be wrong or incomplete like any other text.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "WRT-002"
+      ]
+    },
+    {
+      "id": "FPC-006",
+      "feature": "Deliberate repetition in teaching material",
+      "not_a_defect_because": "Repetition and recap are standard teaching techniques.",
+      "becomes_a_finding_when": "Repetition replaces content the lesson's learning objective requires.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "WRT-002"
+      ]
+    },
+    {
+      "id": "FPC-007",
+      "feature": "Templates and boilerplate where the genre requires them",
+      "not_a_defect_because": "Legal notices, changelogs, issue forms, API references and scientific section structure are expected to follow a template.",
+      "becomes_a_finding_when": "The template is filled with text that fits any subject and omits the specifics the reader needs.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "WRT-001",
+        "UIX-003"
+      ]
+    },
+    {
+      "id": "FPC-008",
+      "feature": "Gradients",
+      "not_a_defect_because": "A common visual technique, often part of an approved brand identity.",
+      "becomes_a_finding_when": "Text on it fails contrast requirements, or it hides the hierarchy the user needs to act.",
+      "detection": "contrast is measurable with a tool; everything else needs contextual_review",
+      "related_patterns": [
+        "UIX-002",
+        "UIX-003"
+      ]
+    },
+    {
+      "id": "FPC-009",
+      "feature": "Rounded corners and cards",
+      "not_a_defect_because": "Standard layout components in most design systems.",
+      "becomes_a_finding_when": "Cards hide content the user needs, or the card layout has no relation to the information structure.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "UIX-003"
+      ]
+    },
+    {
+      "id": "FPC-010",
+      "feature": "Glassmorphism and other visual trends",
+      "not_a_defect_because": "A style choice; following a trend is not a failure.",
+      "becomes_a_finding_when": "Translucency makes text unreadable or controls hard to find.",
+      "detection": "contrast is measurable with a tool; everything else needs contextual_review",
+      "related_patterns": [
+        "UIX-002"
+      ]
+    },
+    {
+      "id": "FPC-011",
+      "feature": "Intentional artistic style (surreal, stylised, low-fi, or generated on purpose)",
+      "not_a_defect_because": "Art is judged against its intent, not against realism.",
+      "becomes_a_finding_when": "The work is presented as documentary evidence (MED-001), or an inconsistency is unintended and undermines the stated purpose (MED-002).",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "MED-001",
+        "MED-002"
+      ]
+    },
+    {
+      "id": "FPC-012",
+      "feature": "Polished, fluent or confident tone",
+      "not_a_defect_because": "Fluency is a goal of good writing, not evidence of AI use or of empty content.",
+      "becomes_a_finding_when": "Confidence exceeds the evidence (ACA-002), or a claim cannot be traced to a source.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "ACA-002"
+      ]
+    },
+    {
+      "id": "FPC-013",
+      "feature": "Known or suspected AI assistance",
+      "not_a_defect_because": "Authorship and quality are separate variables; careful AI-assisted work can meet its standard.",
+      "becomes_a_finding_when": "Never on its own. A community's disclosure rule may still apply; that is a policy question, not a quality finding.",
+      "detection": "not_applicable: this project does not detect authorship",
+      "related_patterns": [
+        "SOC-002",
+        "OSS-002"
+      ]
+    }
+  ],
   "patterns": [
     {
       "id": "WRT-001",
@@ -44,6 +188,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "Boilerplate is the correct standard in some genres (legal notices, disclaimers). Judge against the genre."
     },
     {
@@ -79,6 +224,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "Executive summaries and teaching repetition are deliberate. Long documents may need orientation."
     },
     {
@@ -111,6 +257,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "project_recommendation",
       "limitations": "Warmth is appropriate in many channels; informal register is correct in informal communities."
     },
     {
@@ -142,11 +289,13 @@
       ],
       "references": [
         "S06",
+        "S28",
         "S18",
         "S19",
         "PR"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Absence from one index is not proof of fabrication; check more than one. If you cannot check, say 'unverified', not 'fake'."
     },
     {
@@ -180,6 +329,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Requires reading the source; without it, mark the claim unverified rather than inflated."
     },
     {
@@ -212,6 +362,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Annotated bibliographies legitimately list summaries."
     },
     {
@@ -240,6 +391,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Widely known facts in the audience's field may not need a citation."
     },
     {
@@ -271,6 +423,7 @@
         "S18"
       ],
       "confidence": "low",
+      "evidence_basis": "external_evidence",
       "limitations": "These words and the em dash are common in human writing; population trends (S09) say nothing about one document, and detectors misfire on non-native writers (S16, S17). Never use as evidence of AI use or as a quality label."
     },
     {
@@ -299,6 +452,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Stable facts do not need dates."
     },
     {
@@ -333,6 +487,7 @@
         "S20"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Prevalence figures in S20 are unverified by this project and come from different detectors."
     },
     {
@@ -362,6 +517,7 @@
         "PR"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Clearly labelled stubs in a scaffold are fine."
     },
     {
@@ -390,6 +546,7 @@
         "PR"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Private or internal packages may legitimately not appear in public registries."
     },
     {
@@ -419,6 +576,7 @@
         "PR"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Deliberate best-effort cleanup paths may ignore errors with a comment explaining why."
     },
     {
@@ -449,6 +607,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Some fixes legitimately require refactoring; disclose and justify it."
     },
     {
@@ -480,6 +639,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "None when the log is available; without logs, mark the claim unverified."
     },
     {
@@ -507,6 +667,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Smoke tests that only check 'runs without error' are legitimate when labelled as such."
     },
     {
@@ -535,6 +696,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Pattern checks miss custom formats and flag test fixtures; human review required."
     },
     {
@@ -561,6 +723,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Report as a security finding; recommend expert review."
     },
     {
@@ -588,6 +751,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Requires running the interface; a screenshot cannot show it."
     },
     {
@@ -615,6 +779,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Automated checkers catch only part of accessibility issues."
     },
     {
@@ -641,6 +806,7 @@
         "PR"
       ],
       "confidence": "low",
+      "evidence_basis": "project_recommendation",
       "limitations": "Gradients, cards, Tailwind and familiar layouts are not defects; conventions often help users."
     },
     {
@@ -672,6 +838,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "project_recommendation",
       "limitations": "No data or evaluation in this project; incident leads in S19/S20 are unverified here."
     },
     {
@@ -700,6 +867,7 @@
         "PR"
       ],
       "confidence": "low",
+      "evidence_basis": "project_recommendation",
       "limitations": "Surreal, stylised or experimental work may intend distortion. No data in this project."
     },
     {
@@ -729,6 +897,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Requires access to the tool log."
     },
     {
@@ -757,6 +926,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "project_recommendation",
       "limitations": "Agreement is correct when the user is right; explain why."
     },
     {
@@ -783,6 +953,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Weak labels can be useful for pre-training if clearly separated."
     },
     {
@@ -807,9 +978,11 @@
       "dataset_tags": [],
       "references": [
         "S10",
+        "S34",
         "PR"
       ],
       "confidence": "high",
+      "evidence_basis": "established_practice",
       "limitations": "Lexical near-duplicate checks miss paraphrases; human review needed."
     },
     {
@@ -840,6 +1013,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Legal requirements vary by jurisdiction; this is not legal advice."
     },
     {
@@ -868,6 +1042,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Requires the source record."
     },
     {
@@ -896,6 +1071,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Brainstorming outlines are legitimately incomplete when labelled."
     },
     {
@@ -925,6 +1101,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Open-ended items should be labelled as such."
     },
     {
@@ -957,6 +1134,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Docs for an unreleased version may legitimately run ahead of the code if clearly labelled."
     },
     {
@@ -989,6 +1167,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "The figures in the improved example are illustrative and synthetic."
     },
     {
@@ -1020,6 +1199,7 @@
         "S22"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Evidence is one project's primary account; AI-assisted reports can be excellent when verified. The improved example is synthetic."
     },
     {
@@ -1052,6 +1232,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "Contribution policies differ by project; the policy changes listed in S19 are unverified leads. Large PRs can be legitimate when agreed."
     },
     {
@@ -1080,6 +1261,7 @@
         "S31"
       ],
       "confidence": "high",
+      "evidence_basis": "established_practice",
       "limitations": "Report as a security finding; S31 states that no mitigation is complete."
     },
     {
@@ -1109,6 +1291,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "Polling an external process (CI, a deploy) legitimately repeats calls; judge by the information each call gains."
     },
     {
@@ -1139,6 +1322,7 @@
         "S33"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "One odd phrase can be an honest error or translation issue; it is a prompt for integrity review, not proof of fraud."
     },
     {
@@ -1170,6 +1354,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "S24 is a corpus-level estimate and cannot identify individual LLM-written reviews; a short human review can also be generic."
     },
     {
@@ -1202,6 +1387,7 @@
         "S25"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "Machine translation reviewed by a fluent speaker can be excellent; non-native writing is not translation slop."
     },
     {
@@ -1230,6 +1416,7 @@
         "S25"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "S26 shows the effect in experimental settings; real mixed-data pipelines can behave differently."
     },
     {
@@ -1259,6 +1446,7 @@
         "S28"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Not legal advice. Verification duties vary by jurisdiction."
     },
     {
@@ -1288,6 +1476,7 @@
         "S29"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "One small-claims decision, not binding precedent; legal effect varies by jurisdiction."
     },
     {
@@ -1318,6 +1507,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "General information with clear limits is appropriate; this pattern is not professional advice."
     },
     {
@@ -1349,6 +1539,7 @@
         "S27"
       ],
       "confidence": "high",
+      "evidence_basis": "external_evidence",
       "limitations": "Identification in S27 was manual and English-only; synthetic art posted honestly is not engagement bait."
     },
     {
@@ -1381,6 +1572,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "Community rules differ; G15 targets pages with the specific signs listed on the policy page, not all AI-assisted edits."
     },
     {
@@ -1411,6 +1603,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "external_evidence",
       "limitations": "S32 is a vendor-sponsored, self-reported survey; drafts shared for early feedback are legitimately incomplete when labelled."
     },
     {
@@ -1441,6 +1634,7 @@
         "PR"
       ],
       "confidence": "low",
+      "evidence_basis": "hypothesis",
       "limitations": "Anxiety, language and disability affect oral explanation, and detectors misclassify non-native writers (S16). Use it to start a conversation, not as an accusation."
     },
     {
@@ -1472,6 +1666,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "The improved example is synthetic."
     },
     {
@@ -1498,6 +1693,7 @@
         "PR"
       ],
       "confidence": "medium",
+      "evidence_basis": "established_practice",
       "limitations": "No data or evaluation in this project; the incident leads in S19 and S20 are unverified here."
     }
   ]

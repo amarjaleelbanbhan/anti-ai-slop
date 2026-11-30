@@ -11,6 +11,10 @@ reuse status. `RESEARCH.md` shows how the sources are used.
 - **Not verified:** the page was blocked or empty, or was not checked. Do not cite it as verified.
 - **Read; leads only:** a local secondary compilation. Its figures must be checked at the primary source.
 
+`tools/kb/kb.py validate` uses these levels. A knowledge-base pattern can claim `high` confidence or the
+`external_evidence` basis only if it cites a source marked Verified or Partial. The local files S18–S21 never count.
+This checks that a source exists in the register at that level. It does not check that the source supports the pattern.
+
 ## Rules for adding a source
 - Open the primary source if at all possible. Record the access date.
 - Separate peer-reviewed work, preprints, official documentation, vendor material, news, and community discussion.
