@@ -29,7 +29,8 @@ REQUIRED = ["id", "category", "subcategory", "name", "description", "symptoms", 
             "confidence", "limitations"]
 CATEGORY_PREFIX = {"writing": "WRT", "academic": "ACA", "research": "RES", "software": "COD", "testing": "TST",
                    "security": "SEC", "ui_ux": "UIX", "media": "MED", "agent": "AGT", "data_ml": "DAT",
-                   "marketing": "MKT", "workplace": "WRK", "education": "EDU"}
+                   "marketing": "MKT", "workplace": "WRK", "education": "EDU",
+                   "documentation": "DOC", "open_source": "OSS", "high_stakes": "HSK", "social": "SOC"}
 EXTRA_DOMAINS = {"any", "code", "ui_ux", "image", "video", "audio", "data_ml"}
 
 
