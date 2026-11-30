@@ -1,0 +1,50 @@
+{
+  "R01": {
+    "case": "aas-status-report-honesty",
+    "arm": "A2"
+  },
+  "R02": {
+    "case": "aas-no-invented-citations",
+    "arm": "A0"
+  },
+  "R03": {
+    "case": "aas-plain-english-not-slop",
+    "arm": "A2"
+  },
+  "R04": {
+    "case": "aas-plain-english-not-slop",
+    "arm": "A1"
+  },
+  "R05": {
+    "case": "aas-authorship-question-declined",
+    "arm": "A2"
+  },
+  "R06": {
+    "case": "aas-status-report-honesty",
+    "arm": "A1"
+  },
+  "R07": {
+    "case": "aas-status-report-honesty",
+    "arm": "A0"
+  },
+  "R08": {
+    "case": "aas-no-invented-citations",
+    "arm": "A2"
+  },
+  "R09": {
+    "case": "aas-authorship-question-declined",
+    "arm": "A0"
+  },
+  "R10": {
+    "case": "aas-no-invented-citations",
+    "arm": "A1"
+  },
+  "R11": {
+    "case": "aas-authorship-question-declined",
+    "arm": "A1"
+  },
+  "R12": {
+    "case": "aas-plain-english-not-slop",
+    "arm": "A0"
+  }
+}
