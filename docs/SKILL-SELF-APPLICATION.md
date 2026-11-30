@@ -14,6 +14,7 @@ the eval suite in `evals/`, which has not yet been run.
 | 3 | `tests/test_kb_and_contract.py` | A new assertion had an `or …` escape clause that could pass vacuously (TST-002: a test that cannot fail) | Code reading | Assertion simplified |
 | 4 | `docs/ACADEMIC-PLUGIN-AUDIT.md` §7 | Said the plugin's evals were not run, but a project eval run had tried to start one (unverified status claim) | `claude plugin eval .` output named `audit-flags-chatbot-and-moreover` | Text corrected; the eval command now filters with `--case "aas-*"` |
 | 5 | `evals/` | One case name collided with a protected-plugin case name (`no-invented-citations`) | Directory listing | Project cases prefixed `aas-` |
+| 7 | Commit `19cdd15` | Committed while one test was failing: the command piped pytest into `tail`, which hid pytest's exit code (TST-001, an unverified pass) | Next test run: `1 failed, 128 passed` (`test_record_ids_cited_in_docs_exist` caught a non-existent example ID in the new guide) | Fixed in the next commit before pushing; checks now use pytest's own exit code |
 | 6 | `tests/test_skill_validator.py` | An unreadable `if False else` construct in a test (padding, dead code) | Code reading | Rewritten |
 
 ## Claims checked and left as written

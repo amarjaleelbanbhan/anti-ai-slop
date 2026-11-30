@@ -32,6 +32,10 @@
 - Skill 0.3.0: covers all domains, with seven new domain references.
 - `docs/DATASET-TRACKS.md` (proposed multi-track data architecture) and `docs/MISSING-CATEGORY-ANALYSIS.md`.
 
+- Spreadsheet annotation workflow (`tools/dataset/annotation_sheets.py`) with Krippendorff's alpha, Cohen's kappa and
+  percent agreement (`tools/dataset/agreement.py`); guide in `docs/ANNOTATION-WORKFLOW.md`.
+- Community Lab architecture documented as deferred Phase 2 (`docs/COMMUNITY-LAB-ARCHITECTURE.md`); not built.
+
 ### Changed
 - `academic-writing-plugin/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
   file added, and its other 45 files are unchanged (hash-tested).

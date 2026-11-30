@@ -20,6 +20,7 @@ It was not a Git repository and had no code or tests. Everything else was create
 | Dataset validator (schema, cross-field, rights, secrets and PII, duplicates, near duplicates, split leakage, reports) | `tools/dataset/validate_dataset.py`, `common.py` | **Implemented and tested** | 50+ targeted tests in `tests/test_dataset_tools.py`; real file: `0 critical, 0 warnings -> PASS` |
 | Dedupe and near-duplicate grouping | `tools/dataset/deduplicate.py` | Implemented and tested (lexical only) | Tests; pilot found 1 group (aislop-text-000026/027, Jaccard 0.9) |
 | Group-aware reproducible splits and hash manifest | `tools/dataset/build_splits.py`, `data/splits/` | Implemented and tested | Reproducibility, seed, group, leakage, and manifest tests; `--verify` passes |
+| Human annotation workflow (spreadsheet sheets, merge, adjudication, agreement statistics) | `tools/dataset/annotation_sheets.py`, `agreement.py` | Implemented and tested; **never used with real annotators yet** | `tests/test_annotation_workflow.py` (12 tests; agreement statistics checked against hand-computed values) |
 | Coverage report | `tools/dataset/report_dataset.py`, `data/reports/` | Implemented and tested | `data/reports/dataset_report.md` |
 | Record schema 0.2.0 | `data/schema/record.schema.json` | Implemented and tested | Built-in checker plus an optional `jsonschema` cross-check (passes when installed) |
 | Tag taxonomy and generated `TAXONOMY.md` | `data/schema/taxonomy.json` | Implemented; drift-tested | `render_taxonomy.py --check` |

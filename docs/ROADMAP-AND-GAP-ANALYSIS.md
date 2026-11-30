@@ -19,7 +19,8 @@ Ordered by the priorities in the project direction. "Done" items were fixed in t
 | The detection engine is design only | No detector exists | Wait for Milestone 1 data |
 
 ## 3. Dataset and evaluation quality
-**Milestone 1: first human-reviewed release.**
+**Milestone 1: first human-reviewed release.** Tooling is ready (`docs/ANNOTATION-WORKFLOW.md`); the open work is
+finding content and annotators.
 
 1. **Collect 150 to 300 real records**, all of them licensed or permission-documented:
    - consented community submissions through the issue template;
