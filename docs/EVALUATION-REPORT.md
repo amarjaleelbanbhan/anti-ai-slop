@@ -12,6 +12,7 @@ simulated.
 | 2026-11-30 | Checked authentication from the agent's shell and from the maintainer's terminal | `claude auth status` → `"loggedIn": false` in both |
 | 2026-11-30 | Evaluation stage stopped, as instructed: the CLI must be logged in by the maintainer personally | Command below |
 | 2026-11-30 | Static review of the graders found two defects (next section) and fixed them | Commit `35f3dc6` |
+| 2026-11-30 | Re-check before a second attempt: still not logged in, so no run was attempted | `claude auth status` → `"loggedIn": false` in the maintainer's terminal, at commit `87cfafe` with CI green |
 
 ## Static grader review (done without running the evals)
 A grader that fails a correct answer would make the skill look worse, or the baseline look worse, for the wrong
