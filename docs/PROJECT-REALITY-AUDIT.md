@@ -8,7 +8,7 @@ command or file you can re-run.
 Before this session, the folder held:
 
 - `AI-SLOP-PROJECT-BRIEF.md`, the specification;
-- `academic-writing-toolkit/`, a protected plugin with 45 files;
+- `academic-writing-plugin/`, a protected plugin with 45 files;
 - three research compilations: `Ai slop small data.md`, `AI-Slop-Investigation.md`, `gemini reserch.html`.
 
 It was not a Git repository and had no code or tests. Everything else was created in this session.

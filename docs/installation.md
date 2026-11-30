@@ -52,8 +52,9 @@ claude plugin eval . --case "aas-*" --runs 1 --trust-plugin --max-cost-usd 4 --j
 ```
 
 The `--case "aas-*"` filter matters. Without it, the runner also discovers the eval cases of the separate
-`academic-writing-toolkit/` plugin. To run those, see that plugin's `README.md`.
+`academic-writing-plugin/` plugin. To run those, see that plugin's `README.md`.
 
 ## Installing the academic-writing plugin
-The separate `academic-writing-toolkit/` plugin installs on its own, as its README describes:
-`claude plugin install ./academic-writing-toolkit` from a clone. This is not tested here.
+The separate `academic-writing-plugin/` plugin installs on its own, as its README describes:
+`claude plugin install ./academic-writing-plugin` from a clone (its own README still shows the folder's old name,
+`./academic-writing-toolkit`). This is not tested here.

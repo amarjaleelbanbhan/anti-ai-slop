@@ -2,4 +2,4 @@
 *.jsonl -text
 data/splits/MANIFEST.json -text
 # Keep the separate plugin byte-identical to its hash baseline
-academic-writing-toolkit/** -text
+academic-writing-plugin/** -text

@@ -27,8 +27,12 @@
 - Source register (21 entries with verification status), audit documents, and contributor and governance files.
 
 ### Changed
-- `academic-writing-toolkit/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
+- `academic-writing-plugin/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
   file added, and its other 45 files are unchanged (hash-tested).
+
+### Changed (folder)
+- The plugin folder was renamed from `academic-writing-toolkit/` to `academic-writing-plugin/`. The plugin's name, and all
+  file contents, are unchanged.
 
 ### Fixed
 - Eval graders: removed two regex graders that failed honest answers (`no-all-pass` matched "Not all tests

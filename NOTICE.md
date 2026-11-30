@@ -6,11 +6,11 @@
 | Agent Skill: `skills/anti-ai-slop/`, eval cases in `evals/` | Apache-2.0 (`LICENSE`) |
 | Dataset and schema: `data/` | CC BY 4.0 (`LICENSE-DATA.md`) |
 | Knowledge base and documentation: `knowledge-base/`, `docs/`, `*.md` | CC BY 4.0 (`LICENSE-DATA.md`) |
-| `academic-writing-toolkit/` (separate plugin, all files) | Apache-2.0 (its own `academic-writing-toolkit/LICENSE`) |
+| `academic-writing-plugin/` (separate plugin, all files) | Apache-2.0 (its own `academic-writing-plugin/LICENSE`) |
 
 ## The separate academic-writing plugin
 
-`academic-writing-toolkit/` is a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer. It was
+`academic-writing-plugin/` is a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer. It was
 licensed under Apache-2.0 by its author on 2026-11-30 and is published here unchanged apart from its added `LICENSE`. It
 remains an independent component: `skills/anti-ai-slop/` does not depend on it. See `docs/ACADEMIC-PLUGIN-AUDIT.md`.
 

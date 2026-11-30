@@ -6,7 +6,7 @@ Statements marked **Assessment** are this project's opinion.
 
 ## 0. Protection and identity
 
-- **Location:** `academic-writing-toolkit/`. The task text called it `academic-writing-toolkit-plugin/`, but no folder with that name exists.
+- **Location:** `academic-writing-plugin/`. It was audited as `academic-writing-toolkit/`, and the folder was renamed at the author's request on 2026-11-30 (`git mv`; no file contents changed). The plugin's own name in `plugin.json` is still `academic-writing-toolkit`.
 - **Status:** read-only, at the maintainer's instruction. No existing file inside it was edited, moved, renamed or reformatted. On 2026-11-30 the author asked for one addition: `LICENSE` (Apache-2.0). That is the only change.
 - **Proof of non-modification:** SHA-256 hashes of the 45 original files, taken before this audit, are in `docs/academic-plugin-baseline.sha256`. That file also holds the hash of the added `LICENSE`, for 46 entries in total; the 45 original hashes did not change. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
 - **Author:** Amar Jaleel Banbhan, the maintainer of this project. This is stated in `.claude-plugin/plugin.json` and was confirmed by the maintainer on 2026-11-30. An earlier task description called it a teacher's work; that was corrected.
@@ -35,7 +35,7 @@ Taken from the skill descriptions:
 | Component | Path | What it is |
 |---|---|---|
 | Plugin manifest | `.claude-plugin/plugin.json` | Name, version, description, author, keywords |
-| README | `README.md` | Skill summary, install command `claude plugin install ./academic-writing-toolkit`, test command `claude plugin eval` |
+| README | `README.md` | Skill summary, install command `claude plugin install ./academic-writing-toolkit` (this predates the folder rename; with the new folder name the command is `claude plugin install ./academic-writing-plugin`), test command `claude plugin eval` |
 | Skill: academic-voice | `skills/academic-voice/SKILL.md` (106 lines) | Two modes (edit / draft); conventions (APA 7, British English); rules on openings, rhythm, transitions, hedging, concreteness, paragraph discipline, evidence and claim strength, literature reviews, terminology, authorial position, conclusions; a final-pass checklist; hard limits |
 | Skill: no-ai-fingerprints | `skills/no-ai-fingerprints/SKILL.md` (110 lines) | Three modes (draft / edit / audit); rule sections A–H (vocabulary, stock phrases, structure and rhythm, punctuation and formatting, academic content, technical writing, chatbot leftovers, specificity and voice); a counted final check; hard limits |
 | Reference | `skills/no-ai-fingerprints/references/pattern-catalogue.md` (124 lines) | Replacement table, technical-term exceptions, stock-phrase table, structural patterns with before/after examples, academic and technical examples, audit output format |
@@ -114,7 +114,7 @@ Each point is **Observed** or **Assessment** as marked.
 
 ## 11. Licensing and attribution
 
-- At audit time there was no `LICENSE` file, license field or copyright notice in any of the 45 files. On 2026-11-30 the author added Apache-2.0 (`academic-writing-toolkit/LICENSE`). `plugin.json` still has no `license` field; adding one is optional and was left to the author.
+- At audit time there was no `LICENSE` file, license field or copyright notice in any of the 45 files. On 2026-11-30 the author added Apache-2.0 (`academic-writing-plugin/LICENSE`). `plugin.json` still has no `license` field; adding one is optional and was left to the author.
 - `plugin.json` gives the author as "Amar Jaleel Banbhan".
 - **Consequence:** the author is this project's maintainer, and the plugin is now Apache-2.0, so it is published in this repository as a separate component. This project:
   - copies no text, tables, code or eval files from the plugin;

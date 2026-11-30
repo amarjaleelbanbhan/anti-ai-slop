@@ -107,7 +107,7 @@ def test_contract_cli(tmp_path):
 def test_record_ids_cited_in_docs_exist():
     import re
     ids = {json.loads(l)["id"] for l in (ROOT / "data" / "processed" / "aislop-text-v0.1.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
-    skip = {"academic-writing-toolkit", ".tmp_js", "evals"}
+    skip = {"academic-writing-plugin", ".tmp_js", "evals"}
     for md in ROOT.rglob("*.md"):
         if skip & set(md.relative_to(ROOT).parts):
             continue
