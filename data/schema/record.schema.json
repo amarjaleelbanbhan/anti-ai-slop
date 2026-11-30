@@ -1,0 +1,444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aislop/record.schema.json",
+  "title": "AI Slop text record",
+  "description": "Structural schema for one JSONL record, schema_version 0.2.0 (0.2.0 added annotation.individual_labels, annotation.disagreement, labels.suggested_fix, dataset.dataset_version). Cross-field rules (severity vs label, span offsets, quote substrings, rights gating) are enforced by tools/dataset/validate_dataset.py, not by this file. Enum values mirror data/schema/taxonomy.json; tools/dataset tests check that they stay in sync.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "modality",
+    "domain",
+    "language",
+    "content",
+    "context",
+    "origin",
+    "source",
+    "labels",
+    "annotation",
+    "dataset"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^aislop-text-[0-9]{6}$"
+    },
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "modality": {
+      "const": "text"
+    },
+    "domain": {
+      "enum": [
+        "general_writing",
+        "technical_documentation",
+        "educational_content",
+        "research_summary",
+        "marketing_copy",
+        "assistant_response",
+        "workplace_deliverable"
+      ]
+    },
+    "subdomain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_spec": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "verified_human",
+            "verified_ai",
+            "hybrid",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "license",
+        "permission_basis",
+        "collected_at"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "original_example",
+            "llm_generated_example",
+            "community_submission",
+            "licensed_dataset",
+            "public_domain_text",
+            "pointer_only"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "enum": [
+            "project_owned",
+            "CC0-1.0",
+            "CC-BY-4.0",
+            "CC-BY-SA-4.0",
+            "MIT",
+            "Apache-2.0",
+            "public_domain",
+            "pointer_only_no_redistribution"
+          ]
+        },
+        "permission_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collected_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "severity",
+        "dimensions",
+        "issue_tags",
+        "rationale",
+        "evidence",
+        "span_annotations",
+        "suggested_fix"
+      ],
+      "properties": {
+        "overall": {
+          "enum": [
+            "not_slop",
+            "slop",
+            "borderline",
+            "insufficient_context",
+            "out_of_scope"
+          ]
+        },
+        "severity": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            null
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "factuality",
+            "relevance",
+            "information_density",
+            "coherence",
+            "specificity",
+            "task_fulfilment",
+            "tone_fit",
+            "originality",
+            "evidence_quality"
+          ],
+          "patternProperties": {
+            "^.+$": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                null
+              ]
+            }
+          }
+        },
+        "issue_tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "text"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "quote",
+                  "observation",
+                  "external_check"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "span_annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end",
+              "text",
+              "tag"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tag": {
+                "type": "string"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "suggested_fix": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Recommended correction. Required (non-empty) for slop and borderline; null otherwise."
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label_source",
+        "annotator_count",
+        "adjudication_status",
+        "confidence",
+        "individual_labels",
+        "disagreement"
+      ],
+      "properties": {
+        "label_source": {
+          "enum": [
+            "llm_suggested_unreviewed",
+            "human_single",
+            "human_double",
+            "human_adjudicated"
+          ]
+        },
+        "annotator_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of independent HUMAN annotators. LLM suggestions do not count."
+        },
+        "adjudication_status": {
+          "enum": [
+            "provisional",
+            "double_annotated",
+            "adjudicated"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "individual_labels": {
+          "type": "array",
+          "description": "One entry per independent HUMAN annotator, recorded before adjudication. Pseudonymous IDs only.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "annotator",
+              "overall",
+              "severity",
+              "issue_tags"
+            ],
+            "properties": {
+              "annotator": {
+                "type": "string",
+                "pattern": "^ann-[a-z0-9]{2,16}$"
+              },
+              "overall": {
+                "enum": [
+                  "not_slop",
+                  "slop",
+                  "borderline",
+                  "insufficient_context",
+                  "out_of_scope"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  null
+                ]
+              },
+              "issue_tags": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "disagreement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "none",
+            "overall_label",
+            "severity_only",
+            "tags_only"
+          ],
+          "description": "null when fewer than two human labels exist; otherwise the highest level at which annotators differed."
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split",
+        "synthetic_example",
+        "leakage_group",
+        "near_duplicate_group",
+        "dataset_version"
+      ],
+      "properties": {
+        "split": {
+          "enum": [
+            "unassigned",
+            "train",
+            "validation",
+            "test"
+          ]
+        },
+        "synthetic_example": {
+          "type": "boolean"
+        },
+        "leakage_group": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Records sharing a source, creator, template, topic, or generation session share a group. Whole groups go to one split."
+        },
+        "near_duplicate_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dataset_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "Dataset release the record first appeared in."
+        }
+      }
+    }
+  }
+}

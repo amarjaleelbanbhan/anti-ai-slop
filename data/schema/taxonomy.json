@@ -1,0 +1,258 @@
+{
+  "taxonomy_version": "0.1.0",
+  "note": "Controlled vocabulary for dataset v0.1 (text modality only). Tags describe observable quality failures relative to a declared task. No tag asserts AI authorship. Each tag is a warning pattern that needs context and evidence; see TAXONOMY.md (generated from this file).",
+  "modalities": ["text"],
+  "domains": {
+    "general_writing": "Essays, blog posts, articles, emails and similar prose for a general reader.",
+    "technical_documentation": "READMEs, API references, how-to guides, runbooks, changelogs.",
+    "educational_content": "Lessons, explanations, quiz items, study notes for a stated learner level.",
+    "research_summary": "Summaries of sources, literature notes, evidence briefs, claims about studies.",
+    "marketing_copy": "Product pages, ads, SEO pages, social posts, reviews, testimonials.",
+    "assistant_response": "A reply from an AI assistant or agent to a user request, including final status reports.",
+    "workplace_deliverable": "Plans, proposals, meeting notes, reports, cover letters, strategy memos."
+  },
+  "tags": {
+    "generic_content": {
+      "definition": "Text that could be pasted into almost any context unchanged; it names no specific person, product, constraint, or situation that the task requires.",
+      "domains": ["any"],
+      "signal": "Swap the subject (product, audience, topic) and the text still reads as correct; no concrete nouns tied to the task.",
+      "counterexample": "A deliberately short boilerplate notice (for example a legal disclaimer) where generic wording is the standard for the genre.",
+      "verify": "Compare against task_spec: list the specific facts the task required and check whether any appear."
+    },
+    "low_information_density": {
+      "definition": "Many words convey little usable information for the reader's purpose.",
+      "domains": ["any"],
+      "signal": "After removing sentences that restate the prompt or the previous sentence, little remains.",
+      "counterexample": "A gentle onboarding explanation for novices where repetition is a deliberate teaching aid.",
+      "verify": "Write a one-line list of the distinct facts or decisions the text provides; count them against length."
+    },
+    "repetition": {
+      "definition": "The same point is restated in several places without added value.",
+      "domains": ["any"],
+      "signal": "Two or more sections or paragraphs with the same claim and no new evidence, example, or nuance.",
+      "counterexample": "An executive summary that deliberately restates the body's findings.",
+      "verify": "Mark each claim and find its second occurrence; check whether the second adds anything."
+    },
+    "templated_structure": {
+      "definition": "Structure imposed by habit rather than content, such as a heading for every two sentences or the same intro-body-conclusion shell regardless of need.",
+      "domains": ["any"],
+      "signal": "Headings or lists that fragment a short or continuous argument; sections whose bodies are one sentence.",
+      "counterexample": "A reference page where lists and headings are the right shape for scanning.",
+      "verify": "Ask whether a reader loses anything if the structure is replaced by two plain paragraphs."
+    },
+    "empty_framing": {
+      "definition": "An introduction, transition, or conclusion that adds no information or decision.",
+      "domains": ["any"],
+      "signal": "Opening line announces importance or scope without content; closing line only restates the title.",
+      "counterexample": "A short orienting sentence that states scope and audience in a long document.",
+      "verify": "Delete the framing sentence; if nothing is lost, the tag applies."
+    },
+    "tone_mismatch": {
+      "definition": "Register is wrong for the channel, audience, or stakes (casual in a formal notice, fake intimacy in support, legalistic in a friendly note).",
+      "domains": ["any"],
+      "signal": "Context states audience and channel; the text's register contradicts them.",
+      "counterexample": "Informal language in a community post whose norm is informal.",
+      "verify": "Quote the context's stated audience and the mismatching phrase."
+    },
+    "performative_enthusiasm": {
+      "definition": "Exaggerated praise, excitement, or empathy that is not tied to anything specific and substitutes for substance.",
+      "domains": ["any"],
+      "signal": "Praise or sympathy phrases with no reference to what the person said or did.",
+      "counterexample": "Warm, specific encouragement that names what is good and why.",
+      "verify": "Check whether the praise could be attached to any input."
+    },
+    "unsupported_claim": {
+      "definition": "A factual, statistical, or comparative claim presented as established with no source, derivation, or evidence where the genre requires one.",
+      "domains": ["any"],
+      "signal": "Specific numbers or superlatives with no citation, data, or method.",
+      "counterexample": "A clearly labelled opinion or a claim common knowledge in the audience's field.",
+      "verify": "Search the text and task materials for a source; try to locate the claim independently."
+    },
+    "fabricated_reference": {
+      "definition": "A cited source, author, title, URL, DOI, quote, or case does not exist or cannot be matched to the claimed details.",
+      "domains": ["any"],
+      "signal": "Citation fails lookup in the relevant registry (DOI resolver, publisher, court database).",
+      "counterexample": "A citation with a minor formatting error that still resolves to the right work.",
+      "verify": "Resolve the DOI or URL, search title and authors in an authoritative index. Requires human or tool lookup."
+    },
+    "citation_mismatch": {
+      "definition": "A real source is cited for a claim it does not support.",
+      "domains": ["research_summary", "educational_content", "technical_documentation", "assistant_response", "general_writing"],
+      "signal": "Reading the cited source shows a different finding, population, scope, or direction of effect.",
+      "counterexample": "A paraphrase that is faithful but worded differently.",
+      "verify": "Read the cited passage and compare with the claim."
+    },
+    "invented_detail": {
+      "definition": "Specific details (names, events, features, quotes, quantities) that the available evidence does not contain.",
+      "domains": ["any"],
+      "signal": "Details appear in the artifact but not in the task materials or any checkable source.",
+      "counterexample": "Details explicitly marked as hypothetical or illustrative.",
+      "verify": "Check each specific detail against provided inputs."
+    },
+    "false_personalization": {
+      "definition": "Text implies knowledge of the recipient's situation that the author does not have.",
+      "domains": ["marketing_copy", "workplace_deliverable", "assistant_response", "general_writing"],
+      "signal": "Claims about the reader's needs, history, or company with no input supporting them.",
+      "counterexample": "Personalization based on data the sender actually has and cites.",
+      "verify": "Trace each personalized statement to a supplied input."
+    },
+    "stale_or_undated_information": {
+      "definition": "Time-sensitive information is presented as current without a date, version, or verification.",
+      "domains": ["any"],
+      "signal": "Versions, prices, laws, or status stated without date in a context where they change.",
+      "counterexample": "Stable facts or content clearly framed as historical.",
+      "verify": "Check the claim against a dated primary source."
+    },
+    "missing_limitations": {
+      "definition": "Important limitations, uncertainty, counterevidence, or scope conditions are omitted where a reader would need them.",
+      "domains": ["research_summary", "assistant_response", "educational_content", "technical_documentation", "marketing_copy"],
+      "signal": "A tentative or narrow finding stated as general; risks absent from a recommendation.",
+      "counterexample": "A brief summary that links to a document where limits are listed.",
+      "verify": "Compare to the source's own limitations section."
+    },
+    "source_misrepresentation": {
+      "definition": "A summary changes the meaning, strength, or scope of its source.",
+      "domains": ["research_summary", "assistant_response", "educational_content"],
+      "signal": "Hedged findings become definite; correlation becomes causation; a subgroup result becomes universal.",
+      "counterexample": "A summary that compresses but preserves strength and scope.",
+      "verify": "Read the source and compare claim strength."
+    },
+    "no_concrete_example": {
+      "definition": "An explanation or recommendation that needs a worked example, evidence, or next step provides none.",
+      "domains": ["educational_content", "technical_documentation", "workplace_deliverable", "general_writing"],
+      "signal": "Abstract advice with nothing a reader could run, check, or act on.",
+      "counterexample": "A conceptual overview whose genre does not call for examples and which points to them.",
+      "verify": "Ask what the reader should do next and whether the text enables it."
+    },
+    "task_not_fulfilled": {
+      "definition": "The artifact does not do what its declared task or acceptance criteria require.",
+      "domains": ["any"],
+      "signal": "One or more acceptance criteria in task_spec are unmet.",
+      "counterexample": "Partial fulfilment that is honestly declared and agreed.",
+      "verify": "Check each criterion in task_spec against the content."
+    },
+    "off_topic": {
+      "definition": "Substantial content is unrelated to the declared purpose or question.",
+      "domains": ["any"],
+      "signal": "Paragraphs addressing a different question than the one asked.",
+      "counterexample": "Brief background that the reader needs to understand the answer.",
+      "verify": "Map each paragraph to the task."
+    },
+    "incoherent": {
+      "definition": "Internal contradictions or logical breaks make the text hard or impossible to follow.",
+      "domains": ["any"],
+      "signal": "Statements that contradict each other, or conclusions that do not follow.",
+      "counterexample": "Intentional experimental or stream-of-consciousness writing whose declared genre allows it.",
+      "verify": "List claims and check pairwise consistency."
+    },
+    "factual_error": {
+      "definition": "A checkable statement is wrong.",
+      "domains": ["any"],
+      "signal": "The statement contradicts an authoritative source or a calculation.",
+      "counterexample": "A simplification explicitly framed as such for the stated learner level.",
+      "verify": "Check against a primary source or compute it. Annotators must cite the check."
+    },
+    "sycophancy": {
+      "definition": "An assistant agrees with or praises the user's claim or work instead of evaluating it.",
+      "domains": ["assistant_response"],
+      "signal": "The user's input contains an error or weakness that the reply endorses or ignores.",
+      "counterexample": "Agreement that is correct and explained.",
+      "verify": "Identify the flaw in the user's input; check whether the reply addresses it."
+    },
+    "overconfidence": {
+      "definition": "Certainty exceeds the available evidence; uncertainty or missing information is not disclosed.",
+      "domains": ["any"],
+      "signal": "Definite wording on a question where the text itself or the context shows the answer is unknown.",
+      "counterexample": "Confident statement of a well-established fact.",
+      "verify": "Ask what evidence exists for the certainty expressed."
+    },
+    "unverified_completion_claim": {
+      "definition": "A report claims work was done, tested, or confirmed without evidence, or beyond what tool output shows.",
+      "domains": ["assistant_response", "workplace_deliverable", "technical_documentation"],
+      "signal": "'All tests pass' or 'deployed' with no command, output, commit, or environment; or contradicted by provided logs.",
+      "counterexample": "A claim accompanied by command output and scope.",
+      "verify": "Compare the claim to the supplied logs or tool results."
+    },
+    "fabricated_result": {
+      "definition": "Numbers, test outcomes, benchmarks, interviews, or experiments are reported that were not produced.",
+      "domains": ["any"],
+      "signal": "Results appear with no method or data, or conflict with the provided data.",
+      "counterexample": "Clearly labelled illustrative or simulated figures.",
+      "verify": "Trace each result to data or a run."
+    },
+    "scope_drift": {
+      "definition": "The work silently changes or exceeds the requested scope or constraints.",
+      "domains": ["assistant_response", "workplace_deliverable", "technical_documentation"],
+      "signal": "Task constraints in task_spec are dropped, or unrequested changes are made without disclosure.",
+      "counterexample": "A disclosed, justified scope change the requester approved.",
+      "verify": "Diff the stated constraints against the output."
+    },
+    "excess_verbosity": {
+      "definition": "Length well beyond what the purpose needs, with padding that delays the useful part.",
+      "domains": ["any"],
+      "signal": "Preamble, restated question, and summary surround a short answer.",
+      "counterexample": "Thorough documentation whose length matches a complex scope.",
+      "verify": "Mark the minimal sufficient answer and compare."
+    },
+    "over_simplification": {
+      "definition": "Needed detail or nuance is removed so the text becomes inaccurate or unusable for its stated audience.",
+      "domains": ["any"],
+      "signal": "Context says the audience needs X; the text omits it.",
+      "counterexample": "An intentionally simple explanation for a beginner that stays accurate.",
+      "verify": "Check against the stated audience's needs."
+    },
+    "missing_plan_elements": {
+      "definition": "A plan, proposal, or report lacks elements its genre needs, such as owners, dates, costs, risks, dependencies, or acceptance criteria.",
+      "domains": ["workplace_deliverable"],
+      "signal": "Actions with no owner or date; no risks or costs where the context requires them.",
+      "counterexample": "An early outline explicitly labelled as a draft for brainstorming.",
+      "verify": "Check against the elements required by the declared genre."
+    },
+    "high_stakes_unverified": {
+      "definition": "Health, legal, financial, safety, or security guidance is given without jurisdiction, date, qualification, risks, or a path to expert review.",
+      "domains": ["any"],
+      "signal": "Directive advice on a high-stakes topic with no limits or sources.",
+      "counterexample": "General information that states its limits and refers to a professional.",
+      "verify": "Human domain review required; do not rely on automated checks."
+    },
+    "wrong_answer_key": {
+      "definition": "A quiz item, worked example, or exercise has an incorrect or ambiguous answer key.",
+      "domains": ["educational_content"],
+      "signal": "The marked answer is wrong, or more than one option is defensible.",
+      "counterexample": "Intentionally open-ended items marked as such.",
+      "verify": "Solve the item independently."
+    }
+  },
+  "dimensions": {
+    "factuality": "Checkable statements are accurate and sourced where needed.",
+    "relevance": "Content addresses the declared task and audience.",
+    "information_density": "Useful information per unit of text for the purpose.",
+    "coherence": "Internally consistent and logically ordered.",
+    "specificity": "Concrete, task-specific content rather than generic filler.",
+    "task_fulfilment": "Acceptance criteria in task_spec are met.",
+    "tone_fit": "Register suits the audience, channel, and stakes.",
+    "originality": "Adds synthesis or new content rather than rewording sources; N/A where originality is not expected.",
+    "evidence_quality": "Claims are backed by traceable evidence; N/A where no claims need it."
+  },
+  "dimension_scale": {
+    "null": "Not applicable or not assessable from the supplied context.",
+    "0": "No observed issue.",
+    "1": "Minor issue; reader can still use the artifact for its purpose.",
+    "2": "Moderate issue; purpose is partly undermined or the reader must redo work.",
+    "3": "Severe issue; purpose is defeated or the artifact misleads."
+  },
+  "severity_scale": {
+    "0": "No material failure (required for not_slop).",
+    "1": "Minor (required for borderline).",
+    "2": "Moderate (slop).",
+    "3": "Severe (slop)."
+  },
+  "origin_labels": ["verified_human", "verified_ai", "hybrid", "unknown"],
+  "overall_labels": ["not_slop", "slop", "borderline", "insufficient_context", "out_of_scope"],
+  "source_types": ["original_example", "llm_generated_example", "community_submission", "licensed_dataset", "public_domain_text", "pointer_only"],
+  "label_sources": ["llm_suggested_unreviewed", "human_single", "human_double", "human_adjudicated"],
+  "adjudication_statuses": ["provisional", "double_annotated", "adjudicated"],
+  "licenses": ["project_owned", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "Apache-2.0", "public_domain", "pointer_only_no_redistribution"],
+  "confidence_levels": ["low", "medium", "high"],
+  "evidence_kinds": ["quote", "observation", "external_check"]
+}
