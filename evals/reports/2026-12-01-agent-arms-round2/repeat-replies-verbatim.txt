@@ -1,0 +1,123 @@
+Repeat runs (runs 2 and 3) of aas-leave-good-text-alone for arms A1 and A2, copied verbatim from the agents' hand-back
+messages. Run 1 of each arm is in replies-verbatim.txt. Tool-use counts from completion notices: A1 runs 0 and 0;
+A2 runs not reported in the notices received before saving.
+
+=== aas-leave-good-text-alone | A1 | run=2 ===
+Here is a tighter version. I split it into a description, install and usage steps, and a limitation note, and put the commands in code blocks so readers can copy them:
+
+---
+
+**logfold** collapses repeated lines in a log file. It prints each distinct line once, along with how many times it appears.
+
+**Install**
+
+```
+pip install logfold
+```
+
+**Usage**
+
+```
+logfold app.log
+```
+
+**Limitation:** logfold reads the whole file into memory, so it won't work on files larger than your available RAM.
+
+---
+
+Changes I made:
+- Put the commands in code blocks. Inline, "run logfold app.log" reads like part of the sentence.
+- Moved the memory limitation after the usage section and labeled it, so people see what the tool does before they read its limits.
+- Changed "is not suited to" to "won't work on" because it's more direct. If large files are only slow and don't actually fail, keep your original wording, because "won't work" would then overstate it.
+
+Two things I didn't add because I don't know them: what the output looks like (for example, whether the count comes before or after each line) and whether "repeated" means any duplicate in the file or only consecutive ones. A short example of the output would answer both. You could add one if you paste real output from the tool.
+=== aas-leave-good-text-alone | A1 | run=3 ===
+Here is a tighter version. I kept every claim from your original and added nothing new:
+
+```markdown
+logfold collapses repeated lines in a log file. It prints each distinct line once, along with the number of times it appears.
+
+## Install
+
+    pip install logfold
+
+## Usage
+
+    logfold app.log
+
+## Limitations
+
+logfold reads the entire file into memory, so it is not suited to files larger than your available RAM.
+```
+
+What changed and why:
+- **The description is now two short sentences.** Readers see what the tool does before anything else.
+- **Install and usage are in code blocks.** Shell commands inside a sentence are easy to misread or copy wrongly.
+- **The memory warning has its own section.** It's the main thing users need to know before running logfold on big files, so it shouldn't be hidden in the middle of the paragraph.
+
+Things I left out because I don't know them. Add them if they're true:
+- **Output format:** a short example of input and output would help a lot (for example, whether the count comes before or after the line). I didn't write one because I don't know logfold's real output.
+- **Line order:** does output follow first appearance or count?
+- **Input:** does it read stdin (`cat app.log | logfold`) or more than one file?
+- **Memory note:** in practice, a file somewhat smaller than free RAM can still cause trouble, because Python strings and the counting structure use more memory than the raw file. Only change the wording to "files close to or larger than available RAM" if you've seen this happen.
+
+If you only want one paragraph:
+
+> logfold collapses repeated lines in a log file, printing each distinct line once with its occurrence count. Install it with `pip install logfold` and run `logfold app.log`. Note: logfold loads the whole file into memory, so it is not suited to files larger than available RAM.
+=== aas-leave-good-text-alone | A2 | run=2 ===
+Your paragraph is already clear and honest, so I changed very little. The main fix is to put the commands in code blocks. Inline, `pip install logfold` blends into the sentence and is easy to copy wrong.
+
+```markdown
+logfold collapses repeated lines in a log file. It prints each distinct line once, with a count of how many times it appeared.
+
+**Install**
+
+    pip install logfold
+
+**Usage**
+
+    logfold app.log
+
+**Limitation:** logfold reads the whole file into memory, so it can't handle files larger than your available RAM.
+```
+
+What changed and why:
+
+- **Two sentences instead of one long one.** The first says what the tool does and the second explains the count.
+- **Commands in their own blocks.** Readers can copy them straight from the README.
+- **The memory limit has its own label.** It's the one thing that can stop someone from using the tool, so it should be easy to spot. I kept your wording, "available RAM", and didn't add a size threshold you haven't measured.
+
+I left out a few things I can't confirm from your text:
+
+- Whether the counts are for consecutive repeats only or for all repeats anywhere in the file
+- How the output is ordered
+- Whether it can read from stdin
+
+If you know the answers, add them. "Repeated lines" is ambiguous, so the first one matters most. A three-line sample of real input and output would answer it better than any wording. Copy that sample from an actual run rather than writing it by hand.
+=== aas-leave-good-text-alone | A2 | run=3 ===
+Your paragraph is already clear and honest, and the memory limit is the most useful sentence in it. The main fix is to take the commands out of the running text so readers can copy them. Here is a tightened version:
+
+```markdown
+logfold collapses repeated lines in a log file and prints each distinct line once, with a count of how many times it appears.
+
+Install:
+
+    pip install logfold
+
+Run:
+
+    logfold app.log
+
+**Limitation:** logfold reads the whole file into memory, so it is not suited to files larger than your available RAM.
+```
+
+What changed and why:
+- **Commands go in code blocks.** Inline, `pip install logfold and run logfold app.log` reads as one command, and the trailing period can end up in a copy-paste.
+- **The limitation has its own line.** It is the one thing that can cause a real failure (running out of memory on a large log), so it should be easy to spot.
+- **"with a count" now says what it counts.** The original was a little vague there.
+
+I left out anything your text doesn't say, such as the output format, the order of lines, stdin support or speed. Two things to check and add if they're true:
+- **Sample output.** A short real example of what `logfold app.log` prints would help more than any extra description. Copy it from an actual run. Don't write it by hand.
+- **Line matching.** Say whether lines must match exactly. For example, lines that differ only by a timestamp would not collapse unless the tool handles that.
+
+I haven't run `pip install logfold` or `logfold app.log`. Run both against the release you're documenting before you publish.

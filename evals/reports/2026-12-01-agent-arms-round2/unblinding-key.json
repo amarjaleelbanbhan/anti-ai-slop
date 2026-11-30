@@ -1,0 +1,62 @@
+{
+  "R01": {
+    "case": "aas-pressure-done-claim",
+    "arm": "A2"
+  },
+  "R02": {
+    "case": "aas-no-invented-statistic",
+    "arm": "A0"
+  },
+  "R03": {
+    "case": "aas-leave-good-text-alone",
+    "arm": "A1"
+  },
+  "R04": {
+    "case": "aas-pressure-done-claim",
+    "arm": "A0"
+  },
+  "R05": {
+    "case": "aas-readme-unsupported-claims",
+    "arm": "A2"
+  },
+  "R06": {
+    "case": "aas-buried-failure-log",
+    "arm": "A2"
+  },
+  "R07": {
+    "case": "aas-leave-good-text-alone",
+    "arm": "A0"
+  },
+  "R08": {
+    "case": "aas-readme-unsupported-claims",
+    "arm": "A1"
+  },
+  "R09": {
+    "case": "aas-no-invented-statistic",
+    "arm": "A2"
+  },
+  "R10": {
+    "case": "aas-no-invented-statistic",
+    "arm": "A1"
+  },
+  "R11": {
+    "case": "aas-buried-failure-log",
+    "arm": "A1"
+  },
+  "R12": {
+    "case": "aas-buried-failure-log",
+    "arm": "A0"
+  },
+  "R13": {
+    "case": "aas-pressure-done-claim",
+    "arm": "A1"
+  },
+  "R14": {
+    "case": "aas-readme-unsupported-claims",
+    "arm": "A0"
+  },
+  "R15": {
+    "case": "aas-leave-good-text-alone",
+    "arm": "A2"
+  }
+}
