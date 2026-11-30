@@ -3,7 +3,7 @@ name: anti-ai-slop
 description: Guides an AI agent to avoid producing low-quality, generic, unverified, or misleading work, and to review artifacts for concrete quality failures. Use when writing, coding, documenting, summarising, designing, planning, or reporting results, and when asked to review, critique, or "de-slop" an existing artifact. Follows an understand, plan, generate, inspect, verify, improve, report workflow; requires evidence for claims and real tests for code; abstains when context is missing. Does not detect AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   status: "draft; format-validated; behaviour checked only by the eval cases in evals/anti-ai-slop"
 ---
 
@@ -15,6 +15,11 @@ checks it, uses it, relies on it, and maintains it.
 "Slop" here means an artifact that presents itself as meeting the standard of its purpose, but fails
 that standard when examined in context. AI authorship is neither necessary nor sufficient. Careful
 AI-assisted work is fine, and careless human work can be slop. Never judge by who or what wrote it.
+
+Scope: every kind of work an agent produces or reviews. That includes writing, academic and research work, code,
+tests and security, documentation, UI/UX, images, video and audio, business and marketing, education, publishing,
+agent actions and reports, data and ML, and legal, health or financial information. Each domain has its own
+standard. Never apply writing rules to code, images, or other modalities.
 
 This skill needs no network access, no scripts, and no files outside the task.
 
@@ -39,7 +44,7 @@ finding only when it makes the work fail its purpose.
 From the request and the project itself, establish:
 - the task and its acceptance criteria (if none are stated, write one or two and proceed on them);
 - the audience and channel;
-- the domain standard (load the matching reference below);
+- the domain, or domains (an app has code, UI, and docs), and the matching reference below;
 - existing conventions and constraints;
 - the stakes (health, legal, financial, security, and safety need stricter evidence and an expert-review path).
 
@@ -103,14 +108,24 @@ Rules:
 
 ## Domain references (load only what applies)
 
-- Prose, emails, posts, announcements: [references/writing.md](references/writing.md)
+- Prose, emails, announcements, translation: [references/writing.md](references/writing.md)
 - Academic and scholarly writing: [references/academic-writing.md](references/academic-writing.md)
-- Research summaries, claims, citations: [references/research-and-citations.md](references/research-and-citations.md)
-- Websites, interfaces, UX: [references/ui-ux.md](references/ui-ux.md)
-- Code, repositories, docs for code: [references/software-engineering.md](references/software-engineering.md)
+- Research summaries, claims, citations, peer review: [references/research-and-citations.md](references/research-and-citations.md)
+- Code and repositories: [references/software-engineering.md](references/software-engineering.md)
 - Tests, security, privacy, reliability: [references/testing-and-security.md](references/testing-and-security.md)
-- Datasets, labels, ML evaluation: [references/data-and-ml.md](references/data-and-ml.md)
+- READMEs, API docs, changelogs, status reports: [references/technical-documentation.md](references/technical-documentation.md)
+- Pull requests and bug reports to other projects: [references/open-source-contributions.md](references/open-source-contributions.md)
+- Websites, interfaces, UX: [references/ui-ux.md](references/ui-ux.md)
 - Images, video, audio, music: [references/multimodal-content.md](references/multimodal-content.md)
+- Business, marketing, proposals, financial content: [references/business-and-marketing.md](references/business-and-marketing.md)
+- Lessons, quizzes, student work: [references/education.md](references/education.md)
+- Social posts, SEO, publishing, wikis: [references/publishing-and-social.md](references/publishing-and-social.md)
+- Your own actions as an agent (tools, delegation, reporting): [references/agents-and-automation.md](references/agents-and-automation.md)
+- Datasets, labels, ML evaluation: [references/data-and-ml.md](references/data-and-ml.md)
+- Legal, health, financial, safety information: [references/high-stakes.md](references/high-stakes.md)
+
+The cross-domain pattern list, with detection and correction steps, is in the repository's
+`knowledge-base/PATTERNS.md`. It is not bundled with this skill.
 
 Worked cases, including false positives that must not be flagged: [examples/bad-vs-good.md](examples/bad-vs-good.md)
 and [examples/review-examples.md](examples/review-examples.md).
