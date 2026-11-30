@@ -33,7 +33,7 @@ a model will learn "everything is slop".
 Write one JSON object per line in `data/interim/candidates-<batch>.jsonl`. Example:
 
 ```json
-{"id": "aislop-text-000043", "domain": "technical_documentation", "subdomain": "readme", "language": "en",
+{"id": "aislop-text-000NNN", "domain": "technical_documentation", "subdomain": "readme", "language": "en",
  "content": "…", "context": "Who it is for and what it must do.", "task_spec": "Acceptance criteria if known.",
  "origin": {"label": "unknown", "evidence": null},
  "source": {"type": "community_submission", "url": null, "title": null, "creator": null, "license": "CC-BY-4.0",
@@ -41,7 +41,7 @@ Write one JSON object per line in `data/interim/candidates-<batch>.jsonl`. Examp
  "dataset": {"synthetic_example": false, "leakage_group": "author-k", "dataset_version": "0.2.0"}}
 ```
 
-- IDs continue after the last used ID (the pilot ends at `aislop-text-000042`) and must never be reused.
+- Replace `000NNN` with the next unused number. The pilot ends at `aislop-text-000042`, and IDs are never reused.
 - `leakage_group` groups records from the same author, source, or template, so they are never split across train and test.
 - Set `origin` to `verified_human`, `verified_ai`, or `hybrid` only with evidence. Otherwise use `unknown`.
 
