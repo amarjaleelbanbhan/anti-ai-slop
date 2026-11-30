@@ -12,7 +12,7 @@ the eval suite in `evals/`, which has not yet been run.
 | 1 | `tools/dataset/pilot_source.py` | Spans tagged `empty_framing` on 2 records whose `issue_tags` lacked it (internal inconsistency) | `validate_dataset.py`: `CRITICAL span_tag` on aislop-text-000001 and 000008 | Tags added; the validator now blocks this |
 | 2 | `data/ANNOTATION_GUIDE.md` §12 | Three calibration record IDs pointed to the wrong records (invented detail, from writing IDs without checking) | A lookup showed 000033 = plain English, 000034 = list-heavy, 000040 = hedged brief, not the described cases | IDs corrected to 000032, 000033, 000036; `test_record_ids_cited_in_docs_exist` added |
 | 3 | `tests/test_kb_and_contract.py` | A new assertion had an `or …` escape clause that could pass vacuously (TST-002: a test that cannot fail) | Code reading | Assertion simplified |
-| 4 | `docs/TEACHER-PLUGIN-AUDIT.md` §7 | Said the plugin's evals were not run, but a project eval run had tried to start one (unverified status claim) | `claude plugin eval .` output named `audit-flags-chatbot-and-moreover` | Text corrected; the eval command now filters with `--case "aas-*"` |
+| 4 | `docs/ACADEMIC-PLUGIN-AUDIT.md` §7 | Said the plugin's evals were not run, but a project eval run had tried to start one (unverified status claim) | `claude plugin eval .` output named `audit-flags-chatbot-and-moreover` | Text corrected; the eval command now filters with `--case "aas-*"` |
 | 5 | `evals/` | One case name collided with a protected-plugin case name (`no-invented-citations`) | Directory listing | Project cases prefixed `aas-` |
 | 6 | `tests/test_skill_validator.py` | An unreadable `if False else` construct in a test (padding, dead code) | Code reading | Rewritten |
 

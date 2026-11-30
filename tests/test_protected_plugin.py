@@ -1,5 +1,5 @@
 """The protected academic-writing-toolkit folder must stay byte-for-byte identical to the baseline
-recorded before any integration work (docs/teacher-plugin-baseline.sha256)."""
+recorded before any integration work (docs/academic-plugin-baseline.sha256)."""
 import hashlib
 
 import pytest
@@ -7,7 +7,7 @@ import pytest
 from conftest import ROOT
 
 PLUGIN = ROOT / "academic-writing-toolkit"
-BASELINE = ROOT / "docs" / "teacher-plugin-baseline.sha256"
+BASELINE = ROOT / "docs" / "academic-plugin-baseline.sha256"
 
 
 def load_baseline():

@@ -7,9 +7,9 @@ Statements marked **Assessment** are this project's opinion.
 ## 0. Protection and identity
 
 - **Location:** `academic-writing-toolkit/`. The task text called it `academic-writing-toolkit-plugin/`, but no folder with that name exists.
-- **Status:** read-only. Nothing inside it was edited, moved, renamed or reformatted.
-- **Proof of non-modification:** a SHA-256 hash of all 45 files taken before this audit is stored in `docs/teacher-plugin-baseline.sha256`. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
-- **Author field:** `.claude-plugin/plugin.json` says `"author": { "name": "Amar Jaleel Banbhan" }`, which is the maintainer's own name. The task describes the plugin as the teacher's work. This audit does not decide who wrote it. Please confirm authorship and the correct attribution string.
+- **Status:** read-only, at the maintainer's instruction. Nothing inside it was edited, moved, renamed or reformatted.
+- **Proof of non-modification:** a SHA-256 hash of all 45 files taken before this audit is stored in `docs/academic-plugin-baseline.sha256`. `tests/test_protected_plugin.py` re-hashes the folder and fails if any file changed, was added, or was removed.
+- **Author:** Amar Jaleel Banbhan, the maintainer of this project. This is stated in `.claude-plugin/plugin.json` and was confirmed by the maintainer on 2026-11-30. An earlier task description called it a teacher's work; that was corrected.
 - **Git:** the folder is not a Git repository, so there is no history to preserve or inspect.
 - **Version:** `1.0.0` (`plugin.json`).
 
@@ -116,11 +116,11 @@ Each point is **Observed** or **Assessment** as marked.
 
 - There is no `LICENSE` file, license field or copyright notice in any of the 45 files.
 - `plugin.json` gives the author as "Amar Jaleel Banbhan".
-- **Consequence:** with no license, default copyright applies, and no permission to copy, modify or redistribute can be assumed. This project therefore:
+- **Consequence:** the author is this project's maintainer, so no third party's rights are involved. Even so, the plugin has no license, so it stays separate until its author adds one. This project therefore:
   - copies no text, tables, code or eval files from the plugin;
   - refers to it by path and paraphrases its principles with attribution;
   - excludes the folder from this project's license (see `LICENSE` and `NOTICE.md`);
-  - should not publish the folder in a public repository until its author grants a license in writing.
+  - keeps it out of the public repository until the author chooses a license for it and decides to publish it.
 
 ## 12. Reuse classification
 

@@ -9,11 +9,11 @@
 
 ## Not covered, and not published in this repository
 
-- **`academic-writing-toolkit/`**: a separate Claude Code plugin. Its `plugin.json` lists "Amar Jaleel Banbhan"
-  as author, and the maintainer describes it as their teacher's work. It contains no license file, so no
-  permission to redistribute it is assumed. It is listed in `.gitignore` and kept local and read-only. This
+- **`academic-writing-toolkit/`**: a separate Claude Code plugin by Amar Jaleel Banbhan, this project's maintainer.
+  It has no license file yet, so it is not part of this repository or its licenses. It is listed in `.gitignore` and
+  kept local and read-only until its author chooses a license and decides to publish it. This
   project paraphrases some of its principles, with credit, in `skills/anti-ai-slop/references/academic-writing.md`,
-  and copies none of its text or code. See `docs/TEACHER-PLUGIN-AUDIT.md`.
+  and copies none of its text or code. See `docs/ACADEMIC-PLUGIN-AUDIT.md`.
 - **Local research compilations** (`AI-Slop-Investigation.md`, `gemini reserch.html`, `Ai slop small data.md`): these
   have unknown provenance and contain third-party material. They were used only as leads and are excluded from
   publication.

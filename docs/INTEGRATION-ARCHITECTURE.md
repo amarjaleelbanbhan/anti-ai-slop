@@ -26,7 +26,7 @@ knowledge-base/patterns.json  data/schema/taxonomy.json   skills/anti-ai-slop/
 
 ## What stays untouched
 - `academic-writing-toolkit/`, all 45 files. Its integrity is checked by `tests/test_protected_plugin.py`
-  against `docs/teacher-plugin-baseline.sha256`.
+  against `docs/academic-plugin-baseline.sha256`.
 - It is not bundled, copied, imported, or published (`.gitignore`, `NOTICE.md`).
 
 ## What is referenced or integrated
