@@ -1,0 +1,60 @@
+{
+  "seed": 20261130,
+  "ratios": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "source_file": "aislop-text-v0.1.jsonl",
+  "files": {
+    "train.jsonl": "da6c280c380ab62e1c78a2de3b0faae40e4cc8493608614aed9dd3c1440df659",
+    "validation.jsonl": "d2459afce773406963744cd561c7f0f575ce4698141c067541c8a6dcd758a539",
+    "test.jsonl": "1a080b1e04e282014495d929620ff9454ab36efe9981b3a0a13c77dfc67dbe57"
+  },
+  "counts": {
+    "train": {
+      "records": 26,
+      "by_label": {
+        "borderline": 2,
+        "not_slop": 11,
+        "out_of_scope": 2,
+        "slop": 11
+      },
+      "by_domain": {
+        "assistant_response": 7,
+        "educational_content": 4,
+        "general_writing": 3,
+        "marketing_copy": 2,
+        "research_summary": 4,
+        "technical_documentation": 6
+      }
+    },
+    "validation": {
+      "records": 8,
+      "by_label": {
+        "insufficient_context": 1,
+        "not_slop": 4,
+        "slop": 3
+      },
+      "by_domain": {
+        "general_writing": 4,
+        "marketing_copy": 2,
+        "workplace_deliverable": 2
+      }
+    },
+    "test": {
+      "records": 8,
+      "by_label": {
+        "borderline": 1,
+        "not_slop": 3,
+        "slop": 4
+      },
+      "by_domain": {
+        "assistant_response": 3,
+        "general_writing": 1,
+        "workplace_deliverable": 4
+      }
+    }
+  },
+  "note": "PILOT splits over LLM-drafted, human-unreviewed records. Not a valid benchmark. Test set is locked: do not tune on it."
+}

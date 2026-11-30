@@ -1,0 +1,80 @@
+{
+  "file": "aislop-text-v0.1.jsonl",
+  "passed": true,
+  "critical_count": 0,
+  "warning_count": 0,
+  "stats": {
+    "record_count": 42,
+    "by_overall_label": {
+      "borderline": 3,
+      "insufficient_context": 1,
+      "not_slop": 18,
+      "out_of_scope": 2,
+      "slop": 18
+    },
+    "by_domain": {
+      "assistant_response": 10,
+      "educational_content": 4,
+      "general_writing": 8,
+      "marketing_copy": 4,
+      "research_summary": 4,
+      "technical_documentation": 6,
+      "workplace_deliverable": 6
+    },
+    "by_language": {
+      "en": 42
+    },
+    "by_origin": {
+      "verified_ai": 42
+    },
+    "by_source_type": {
+      "llm_generated_example": 42
+    },
+    "by_synthetic": {
+      "True": 42
+    },
+    "by_label_source": {
+      "llm_suggested_unreviewed": 42
+    },
+    "by_adjudication_status": {
+      "provisional": 42
+    },
+    "by_split_field": {
+      "test": 8,
+      "train": 26,
+      "validation": 8
+    },
+    "by_leakage_group": {
+      "syn-agent-tests": 2,
+      "syn-api-rate-limit": 2,
+      "syn-cover-letter": 2,
+      "syn-emdash-delve": 1,
+      "syn-fake-citation": 1,
+      "syn-fake-review": 1,
+      "syn-hedged-brief": 1,
+      "syn-howto-borderline": 1,
+      "syn-list-heavy": 1,
+      "syn-meeting-notes": 2,
+      "syn-no-context": 1,
+      "syn-notes-app": 2,
+      "syn-out-of-scope-code": 1,
+      "syn-out-of-scope-poem": 1,
+      "syn-password-managers": 2,
+      "syn-plain-english": 1,
+      "syn-project-plan": 2,
+      "syn-quiz-photosynthesis": 2,
+      "syn-readme-install": 2,
+      "syn-recursion-lesson": 2,
+      "syn-savings-advice": 2,
+      "syn-seo-page": 1,
+      "syn-sleep-study": 2,
+      "syn-support-reply": 2,
+      "syn-sycophancy": 2,
+      "syn-tone-mismatch": 1,
+      "syn-tool-claim": 1,
+      "syn-verbose-answer": 1
+    },
+    "near_duplicate_pairs_found": 1
+  },
+  "issues": []
+}

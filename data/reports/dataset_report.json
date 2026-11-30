@@ -1,0 +1,148 @@
+{
+  "record_count": 42,
+  "human_reviewed_labels": 0,
+  "independently_double_annotated": 0,
+  "non_synthetic_records": 0,
+  "by_overall_label": {
+    "borderline": 3,
+    "insufficient_context": 1,
+    "not_slop": 18,
+    "out_of_scope": 2,
+    "slop": 18
+  },
+  "by_domain": {
+    "assistant_response": 10,
+    "educational_content": 4,
+    "general_writing": 8,
+    "marketing_copy": 4,
+    "research_summary": 4,
+    "technical_documentation": 6,
+    "workplace_deliverable": 6
+  },
+  "by_language": {
+    "en": 42
+  },
+  "by_origin": {
+    "verified_ai": 42
+  },
+  "by_source_type": {
+    "llm_generated_example": 42
+  },
+  "by_synthetic": {
+    "True": 42
+  },
+  "by_split": {
+    "test": 8,
+    "train": 26,
+    "validation": 8
+  },
+  "by_adjudication_status": {
+    "provisional": 42
+  },
+  "domain_by_label": {
+    "general_writing": {
+      "slop": 1,
+      "not_slop": 4,
+      "borderline": 1,
+      "insufficient_context": 1,
+      "out_of_scope": 1
+    },
+    "technical_documentation": {
+      "slop": 2,
+      "not_slop": 2,
+      "out_of_scope": 1,
+      "borderline": 1
+    },
+    "educational_content": {
+      "slop": 2,
+      "not_slop": 2
+    },
+    "research_summary": {
+      "slop": 2,
+      "not_slop": 2
+    },
+    "marketing_copy": {
+      "slop": 3,
+      "not_slop": 1
+    },
+    "assistant_response": {
+      "slop": 5,
+      "not_slop": 4,
+      "borderline": 1
+    },
+    "workplace_deliverable": {
+      "slop": 3,
+      "not_slop": 3
+    }
+  },
+  "domains_with_no_records": [],
+  "domains_thin": [
+    "educational_content",
+    "marketing_copy",
+    "research_summary"
+  ],
+  "tag_counts": {
+    "empty_framing": 4,
+    "excess_verbosity": 1,
+    "fabricated_reference": 1,
+    "fabricated_result": 5,
+    "factual_error": 2,
+    "false_personalization": 2,
+    "generic_content": 7,
+    "high_stakes_unverified": 2,
+    "invented_detail": 3,
+    "low_information_density": 7,
+    "missing_limitations": 1,
+    "missing_plan_elements": 1,
+    "no_concrete_example": 2,
+    "overconfidence": 4,
+    "performative_enthusiasm": 4,
+    "repetition": 1,
+    "source_misrepresentation": 1,
+    "sycophancy": 1,
+    "task_not_fulfilled": 6,
+    "tone_mismatch": 1,
+    "unsupported_claim": 3,
+    "unverified_completion_claim": 2,
+    "wrong_answer_key": 1
+  },
+  "tags_with_no_examples": [
+    "citation_mismatch",
+    "incoherent",
+    "off_topic",
+    "over_simplification",
+    "scope_drift",
+    "stale_or_undated_information",
+    "templated_structure"
+  ],
+  "tags_thin": [
+    "empty_framing",
+    "excess_verbosity",
+    "fabricated_reference",
+    "factual_error",
+    "false_personalization",
+    "high_stakes_unverified",
+    "invented_detail",
+    "missing_limitations",
+    "missing_plan_elements",
+    "no_concrete_example",
+    "overconfidence",
+    "performative_enthusiasm",
+    "repetition",
+    "source_misrepresentation",
+    "sycophancy",
+    "tone_mismatch",
+    "unsupported_claim",
+    "unverified_completion_claim",
+    "wrong_answer_key"
+  ],
+  "unsupported_modalities": [
+    "image",
+    "video",
+    "audio",
+    "ui_ux",
+    "code (separate track, no data)"
+  ],
+  "unsupported_languages": "everything except the languages listed in by_language",
+  "min_per_cell_threshold": 5
+}
