@@ -1,0 +1,55 @@
+# Installing the Agent Skill
+
+The skill is a folder, `skills/anti-ai-slop/`, with a `SKILL.md` and reference files. It has no scripts and no
+dependencies.
+
+## What was tested (2026-11-30, Windows 11)
+
+| Check | Result |
+|---|---|
+| `python tools/skill/validate_skill.py skills/anti-ai-slop` (rules from Anthropic's docs: name, description, portable frontmatter keys, length, link depth, no scripts) | PASS, 0 warnings |
+| `claude plugin validate .` (Claude Code 2.1.270, plugin manifest) | "Validation passed" |
+| Loading the skill in a live Claude Code session | **Not tested** |
+| `claude plugin eval . --case "aas-*"` | **Not run**: the CLI was not logged in (`claude auth status`: `loggedIn: false`) |
+| claude.ai upload, Skills API, other agents | **Not tested** |
+
+## Claude Code: personal (all projects)
+
+```bash
+git clone https://github.com/amarjaleelbanbhan/anti-ai-slop.git
+# macOS / Linux
+cp -r anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/
+```
+
+```powershell
+Copy-Item -Recurse anti-ai-slop\skills\anti-ai-slop $HOME\.claude\skills\
+```
+
+## Claude Code: one project
+Copy the folder to `<your-project>/.claude/skills/anti-ai-slop/` and commit it.
+
+## Claude Code: as a plugin
+This repository is a plugin (`.claude-plugin/plugin.json`). From a clone, run `claude plugin install <path-to-clone>`.
+This is untested here; see Anthropic's plugin docs for marketplace installs.
+
+## claude.ai (unverified)
+Anthropic's docs say custom skills are uploaded as a zip in settings on paid plans with code execution enabled.
+Zip the `anti-ai-slop` folder itself. The frontmatter uses only the keys documented as accepted outside Claude
+Code (`name`, `description`, `license`, `metadata`).
+
+## Other agents
+The skill is plain Markdown with standard Agent Skills frontmatter. Agents that support the Agent Skills format
+may load it, but **this has not been tested with any agent other than Claude Code's validator**, and no
+compatibility is claimed. For an agent without skill support, you can paste `SKILL.md` into its instructions and
+lose progressive disclosure.
+
+## Running the skill's evals
+Evals start real Claude sessions and use your plan or API credits.
+
+```bash
+claude auth login            # once, in your own terminal
+claude plugin eval . --case "aas-*" --runs 1 --max-cost-usd 4
+```
+
+The `--case "aas-*"` filter matters. Without it, the runner also discovers eval cases inside the local
+`academic-writing-toolkit/` folder, if it is present.
