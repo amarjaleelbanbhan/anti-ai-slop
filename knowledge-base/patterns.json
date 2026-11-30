@@ -1,6 +1,6 @@
 {
-  "kb_version": "0.2.0",
-  "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. Rendered to knowledge-base/PATTERNS.md by tools/kb/render_kb.py.",
+  "kb_version": "0.3.0",
+  "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.",
   "severity_levels": {
     "low": "Costs the reader time or polish; purpose still met.",
     "medium": "Purpose partly undermined; the next person must redo work.",
@@ -8,8 +8,8 @@
     "critical": "Can cause harm: security, safety, legal, financial, or health consequences."
   },
   "confidence_levels": {
-    "high": "Pattern is a clear failure whenever the symptom is confirmed against the task or evidence.",
-    "medium": "Usually a failure, but context often legitimises it; needs judgement.",
+    "high": "At least one external source in the register (not PR, not the project's own plugin S18) supports the pattern, and the failure is unambiguous once the symptom is confirmed.",
+    "medium": "Widely agreed engineering or editorial practice, or partial external evidence; the failure usually holds but context can legitimise it.",
     "low": "Weak or style-dependent signal; useful only as a prompt to look closer."
   },
   "patterns": [
@@ -179,7 +179,7 @@
         "S18",
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Requires reading the source; without it, mark the claim unverified rather than inflated."
     },
     {
@@ -239,7 +239,7 @@
         "S18",
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Widely known facts in the audience's field may not need a citation."
     },
     {
@@ -298,7 +298,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Stable facts do not need dates."
     },
     {
@@ -479,7 +479,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "None when the log is available; without logs, mark the claim unverified."
     },
     {
@@ -506,7 +506,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Smoke tests that only check 'runs without error' are legitimate when labelled as such."
     },
     {
@@ -534,7 +534,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Pattern checks miss custom formats and flag test fixtures; human review required."
     },
     {
@@ -560,7 +560,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Report as a security finding; recommend expert review."
     },
     {
@@ -587,7 +587,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Requires running the interface; a screenshot cannot show it."
     },
     {
@@ -614,7 +614,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Automated checkers catch only part of accessibility issues."
     },
     {
@@ -728,7 +728,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Requires access to the tool log."
     },
     {
@@ -756,7 +756,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Agreement is correct when the user is right; explain why."
     },
     {
@@ -782,7 +782,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Weak labels can be useful for pre-training if clearly separated."
     },
     {
@@ -839,7 +839,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Legal requirements vary by jurisdiction; this is not legal advice."
     },
     {
@@ -867,7 +867,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Requires the source record."
     },
     {
@@ -895,7 +895,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Brainstorming outlines are legitimately incomplete when labelled."
     },
     {
@@ -924,7 +924,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Open-ended items should be labelled as such."
     },
     {
@@ -956,7 +956,7 @@
         "S18",
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "Docs for an unreleased version may legitimately run ahead of the code if clearly labelled."
     },
     {
@@ -988,7 +988,7 @@
         "S18",
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "The figures in the improved example are illustrative and synthetic."
     },
     {
@@ -1317,7 +1317,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "General information with clear limits is appropriate; this pattern is not professional advice."
     },
     {
@@ -1471,7 +1471,7 @@
       "references": [
         "PR"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "limitations": "The improved example is synthetic."
     },
     {

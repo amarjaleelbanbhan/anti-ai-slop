@@ -135,3 +135,10 @@ def test_category_validation_catches_errors(mutate, fragment):
 
 def test_no_category_claims_detection():
     assert {c["detection"] for c in kb.load_categories()["categories"]} == {"none"}
+
+
+def test_high_confidence_requires_external_source():
+    data = copy.deepcopy(kb.load())
+    target = next(p for p in data["patterns"] if p["references"] == ["PR"])
+    target["confidence"] = "high"
+    assert any("requires an external source" in e for e in kb.validate(data))

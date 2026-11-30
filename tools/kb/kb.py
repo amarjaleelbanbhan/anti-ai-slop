@@ -78,6 +78,9 @@ def validate(kb: dict) -> list[str]:
         for r in p.get("references", []):
             if r not in sources:
                 errs.append(f"{pid}: reference {r!r} not in sources/source-register.csv")
+        external = [r for r in p.get("references", []) if re.fullmatch(r"S\d+", r) and r != "S18"]
+        if p.get("confidence") == "high" and not external:
+            errs.append(f"{pid}: confidence 'high' requires an external source (not PR or S18)")
         if not isinstance(p.get("symptoms"), list):
             errs.append(f"{pid}: symptoms must be a list")
     return errs
