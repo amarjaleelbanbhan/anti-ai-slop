@@ -1,0 +1,66 @@
+# Anti-AI-Slop
+
+Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
+uses it, relies on it, and maintains it.
+
+**Status: early, pre-release (v0.2.0-dev).** The Agent Skill and the data tooling work and are tested.
+The dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been
+trained. Read [docs/limitations.md](docs/limitations.md) before relying on anything here.
+
+## What "slop" means here
+
+An artifact is potential slop when it presents itself as meeting the standard of its purpose (a README,
+a research summary, a status report, a lesson) but materially fails that standard when examined in context.
+Every finding must state the standard, what failed, why it matters, and the evidence.
+
+- **This is not AI detection.** AI-assisted work can be excellent, and human work can be slop. AI authorship
+  and quality are separate variables, and this project models quality.
+- **Patterns are prompts, not proof.** An em dash, the word "delve", a gradient, or a bulleted list proves
+  nothing by itself. Detectors misclassify non-native English writing (Liang et al. 2023; see
+  [RESEARCH.md](RESEARCH.md)).
+
+## What is in the repository
+
+| Part | Path | State |
+|---|---|---|
+| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated; eval suite written; evals **not yet run** (see below) |
+| Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 31 cross-domain patterns, schema-validated |
+| Dataset tag taxonomy | [`TAXONOMY.md`](TAXONOMY.md), `data/schema/taxonomy.json` | 30 text tags, controlled vocabulary |
+| Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
+| Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
+| Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared, not run; a data gate stops it on the pilot data |
+| Detection design and output contract | [`docs/DETECTION-ENGINE.md`](docs/DETECTION-ENGINE.md), `tools/model/validate_prediction.py` | Design plus contract validator; no engine yet |
+
+## Quick start
+
+Requires Python 3.10+ and pytest. The tools use only the standard library.
+
+```bash
+python -m pytest -q                                   # run the test suite
+python tools/dataset/validate_dataset.py data/processed/aislop-text-v0.1.jsonl --splits-dir data/splits
+python tools/skill/validate_skill.py skills/anti-ai-slop
+python tools/kb/kb.py validate
+```
+
+Install the skill: see [docs/installation.md](docs/installation.md). Claude Code reads skills from
+`~/.claude/skills/<name>/` (personal) or `.claude/skills/<name>/` (project). This repository is also a
+Claude Code plugin (`.claude-plugin/plugin.json`).
+
+## Contributing
+
+Patterns, counterexamples, research, annotated examples, and domain checks are all welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md). Dataset contributions need provenance, a license or permission
+basis, and they go through human review ([data/ANNOTATION_GUIDE.md](data/ANNOTATION_GUIDE.md)).
+
+## Project documents
+
+- [docs/PROJECT-REALITY-AUDIT.md](docs/PROJECT-REALITY-AUDIT.md): what is verified, partial, or missing.
+- [docs/ROADMAP-AND-GAP-ANALYSIS.md](docs/ROADMAP-AND-GAP-ANALYSIS.md): prioritised gaps and the next milestone.
+- [docs/INTEGRATION-ARCHITECTURE.md](docs/INTEGRATION-ARCHITECTURE.md): how the components fit, including the separate academic-writing plugin.
+- [docs/SKILL-SELF-APPLICATION.md](docs/SKILL-SELF-APPLICATION.md): the skill applied to this project's own documents.
+- [RESEARCH.md](RESEARCH.md) and [sources/SOURCES.md](sources/SOURCES.md): evidence base and verification status.
+
+## License
+
+Code and the Agent Skill: Apache-2.0 ([LICENSE](LICENSE)). Dataset and documentation: CC BY 4.0
+([LICENSE-DATA.md](LICENSE-DATA.md)). Some local files are excluded from both licenses; see [NOTICE.md](NOTICE.md).
