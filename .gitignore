@@ -1,0 +1,17 @@
+# Protected third-party component: no license file, so it is not published (see NOTICE.md)
+academic-writing-toolkit/
+
+# Local research compilations with unknown provenance (used as leads only; see NOTICE.md)
+AI-Slop-Investigation.md
+gemini reserch.html
+Ai slop small data.md
+
+# Local tool state and scratch
+.ccm/
+.tmp_js/
+__pycache__/
+*.pyc
+.pytest_cache/
+evals/results/
+aislop_baseline_v0.1/
+.venv/

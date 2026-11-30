@@ -1,0 +1,3 @@
+# Keep data files byte-identical across platforms so split hashes in MANIFEST.json stay valid
+*.jsonl -text
+data/splits/MANIFEST.json -text
