@@ -161,11 +161,11 @@ above used a different method, so their numbers must not be pooled with a future
 These checks do not show that the rubrics judge answers correctly. Only real runs can show that.
 `claude plugin validate .` passes.
 
-**Planned run, once the CLI is logged in.** The runner adds a no-plugin baseline arm by default, runs each case three
+**Planned run, once the CLI is logged in.** The `--case "aas-*"` filter keeps the separate plugin's evals out (`docs/installation.md`). The runner adds a no-plugin baseline arm by default, runs each case three
 times, and uses `--max-cost-usd` as a hard ceiling:
 
 ```bash
-claude plugin eval . --runs 3 --max-cost-usd 4 --json evals/results/round3.json
+claude plugin eval . --case "aas-*" --runs 3 --trust-plugin --max-cost-usd 4 --json evals/reports/<date>-round3.json
 ```
 
 Two things must be read by hand from the results:

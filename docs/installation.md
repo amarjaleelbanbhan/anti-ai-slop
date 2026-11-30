@@ -8,9 +8,9 @@ dependencies.
 | Check | Result |
 |---|---|
 | `python tools/skill/validate_skill.py skills/anti-ai-slop` (rules from Anthropic's docs: name, description, portable frontmatter keys, length, link depth, no scripts) | PASS, 0 warnings |
-| `claude plugin validate .` (Claude Code 2.1.270, plugin manifest) | "Validation passed" |
+| `claude plugin validate .` (Claude Code 2.1.270, plugin manifest) | "Validation passed" (re-run 2026-12-01: passed) |
 | Loading the skill in a live Claude Code session | **Not tested** |
-| `claude plugin eval . --case "aas-*"` | **Not run**: the CLI was not logged in (`claude auth status`: `loggedIn: false`) |
+| `claude plugin eval . --case "aas-*"` | **Not run**: the CLI was not logged in (`claude auth status`: `loggedIn: false`, checked again 2026-12-01). A different, agent-arm method was used for smoke tests; see `docs/EVALUATION-REPORT.md` |
 | claude.ai upload, Skills API, other agents | **Not tested** |
 
 ## Claude Code: personal (all projects)
