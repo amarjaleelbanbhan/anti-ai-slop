@@ -26,6 +26,12 @@
 - Detection output contract and validator.
 - Source register (21 entries with verification status), audit documents, and contributor and governance files.
 
+- Knowledge base 0.2.0: 19 new patterns (documentation, open source, agents, high-stakes, social, research
+  integrity, translation, recursive training), 12 new verified sources, and a validated coverage matrix of 15 slop
+  categories (`knowledge-base/COVERAGE.md`).
+- Skill 0.3.0: covers all domains, with seven new domain references.
+- `docs/DATASET-TRACKS.md` (proposed multi-track data architecture) and `docs/MISSING-CATEGORY-ANALYSIS.md`.
+
 ### Changed
 - `academic-writing-plugin/` (separate plugin by the maintainer) is now published under Apache-2.0. Its `LICENSE` is the only
   file added, and its other 45 files are unchanged (hash-tested).

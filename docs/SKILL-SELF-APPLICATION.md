@@ -17,7 +17,7 @@ the eval suite in `evals/`, which has not yet been run.
 | 6 | `tests/test_skill_validator.py` | An unreadable `if False else` construct in a test (padding, dead code) | Code reading | Rewritten |
 
 ## Claims checked and left as written
-- Counts in `README.md` and `CHANGELOG.md`: 30 tags, 31 patterns in 13 categories, 21 sources, 8 references,
+- Counts in `README.md` and `CHANGELOG.md` at the time of that review: 30 tags, 31 patterns in 13 categories, 21 sources, 8 references,
   4 eval cases, and 7 tags without examples. Each was recomputed from the files.
 - "45 files" in the protected plugin: enforced by `tests/test_protected_plugin.py`.
 - Every statement that something is "not run" or "not tested" (evals, notebook training cells, skill loading,

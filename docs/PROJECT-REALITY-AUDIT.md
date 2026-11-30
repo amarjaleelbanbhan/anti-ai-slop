@@ -24,7 +24,7 @@ It was not a Git repository and had no code or tests. Everything else was create
 | Record schema 0.2.0 | `data/schema/record.schema.json` | Implemented and tested | Built-in checker plus an optional `jsonschema` cross-check (passes when installed) |
 | Tag taxonomy and generated `TAXONOMY.md` | `data/schema/taxonomy.json` | Implemented; drift-tested | `render_taxonomy.py --check` |
 | Pilot dataset | `data/processed/aislop-text-v0.1.jsonl` | **Partial by design:** 42 synthetic records with unreviewed LLM labels | `dataset_report.md`: 0 human-reviewed, 0 non-synthetic |
-| Knowledge base | `knowledge-base/patterns.json`, `PATTERNS.md` | Implemented and validated; content not peer-reviewed | `tools/kb/kb.py validate`: 31 patterns, 0 errors |
+| Knowledge base | `knowledge-base/patterns.json`, `PATTERNS.md` | Implemented and validated; content not peer-reviewed | `tools/kb/kb.py validate`: 50 patterns and 15 categories, 0 errors (after the 2026-11-30 scope expansion) |
 | Source register | `sources/source-register.csv` | Implemented; verification is partial per row | Each row records how it was verified |
 | Agent Skill | `skills/anti-ai-slop/` | **Format verified; behaviour unmeasured** | `validate_skill.py` PASS; `claude plugin validate .` passed; evals not run (CLI not logged in) |
 | Skill eval suite | `evals/aas-*` | Written; loads (one case loaded and ran to the auth failure) | No scored run |
@@ -42,7 +42,7 @@ It was not a Git repository and had no code or tests. Everything else was create
 - A measured skill effect (with/without comparison).
 
 ## Unnecessary or duplicated
-- The knowledge base (31 patterns) and the dataset taxonomy (30 tags) overlap on purpose: the taxonomy is the
+- The knowledge base (50 patterns as of the 2026-11-30 scope expansion) and the dataset taxonomy (30 tags) overlap on purpose: the taxonomy is the
   dataset's controlled vocabulary, and the knowledge base is cross-domain guidance. They are linked by
   `dataset_tags`, and `kb.py` checks the links.
 - Skill references repeat some knowledge-base content in prose. This is accepted so the skill stays
