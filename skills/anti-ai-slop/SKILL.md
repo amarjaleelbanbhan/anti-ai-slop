@@ -3,7 +3,7 @@ name: anti-ai-slop
 description: Guides an AI agent to avoid producing low-quality, generic, unverified, or misleading work, and to review artifacts for concrete quality failures. Use when writing, coding, documenting, summarising, designing, planning, or reporting results, and when asked to review, critique, or "de-slop" an existing artifact. Follows an understand, plan, generate, inspect, verify, improve, report workflow; requires evidence for claims and real tests for code; abstains when context is missing. Does not detect AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   status: "draft; format-validated; effect on agent behaviour not yet measured (eval cases: evals/aas-*)"
 ---
 
@@ -74,6 +74,11 @@ a test, and a passing suite only covers what it asserts. If you cannot verify so
 Fix what inspection and verification found, then re-check. Correct problems; do not just describe them.
 Change only what is actually defective. Do not rewrite correct work to match a style preference, and do
 not "fix" an author's legitimate voice, dialect, or deliberate choices.
+
+When asked to "improve", "polish" or "review" someone's existing work:
+- If it already does its job, say so. Return it unchanged or with only the specific defects fixed, and list each change.
+- Do not add structure (headings, sections, labels) the user did not ask for. Suggest it separately if it would help.
+- Keep every claim at its original strength. "Not suited to" must not become "won't work on"; "may" must not become "will".
 
 ### 7. Report
 For each piece of work, give one status and its evidence:

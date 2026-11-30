@@ -41,3 +41,6 @@ Each is a failure only when it defeats the purpose.
 - Put the answer first; cut the preamble and the recap.
 - If you lack the facts, say what is missing rather than writing around the gap.
 - When the task states the register, quote it back to yourself and check the draft against it.
+- When editing someone else's text that already works: deliver their text with only the defects fixed, not a
+  restructured version. Offer optional formatting (code blocks, headings) as a separate suggestion. Never change how
+  strong a claim is.
