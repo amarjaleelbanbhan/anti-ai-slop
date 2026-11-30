@@ -14,7 +14,8 @@ This proves existence only. It does NOT check that a source supports the claim i
 `not_found` identifier may be a typo rather than a fabrication. Report results in those words.
 
 Services: https://doi.org/api/handles/<doi> (DOI existence), https://api.crossref.org/works/<doi> (title,
-Crossref DOIs only), http://export.arxiv.org/api/query (arXiv). All are free and need no account.
+Crossref DOIs only), https://export.arxiv.org/api/query (arXiv, one call every 3 seconds).
+Only new-style arXiv IDs (YYMM.NNNNN) are recognised; old-style IDs such as hep-th/9901001 are not extracted. All services are free and need no account.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,12 +31,16 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable
 
-DOI_RE = re.compile(r"\b10\.\d{4,9}/[^\s\"'<>()\[\]]+", re.IGNORECASE)
+# Balanced parentheses are allowed inside a DOI (for example 10.1016/S0140-6736(20)30183-5); a closing
+# parenthesis with no opening one is treated as surrounding prose. Truncating a real DOI could turn it into a
+# false not_found, which reads as an accusation of fabrication.
+DOI_RE = re.compile(r"\b10\.\d{4,9}/(?:[^\s\"'<>()\[\]]|\([^\s\"'<>()\[\]]*\))+", re.IGNORECASE)
 ARXIV_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf)/|arXiv:\s?)(\d{4}\.\d{4,5})(v\d+)?", re.IGNORECASE)
 URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+", re.IGNORECASE)
 TRAILING = ".,;:"
 USER_AGENT = "anti-ai-slop-citation-check/0.1 (+https://github.com/amarjaleelbanbhan/anti-ai-slop)"
 TIMEOUT = 15  # seconds; slow links are reported as unverified rather than retried
+ARXIV_PAUSE = 3.0  # seconds between arXiv API calls, as the arXiv API terms of use ask
 
 Fetch = Callable[[str, str], tuple[int, bytes]]  # (url, method) -> (status, body); raises OSError on network failure
 
@@ -103,7 +109,7 @@ def crossref_title(doi: str, fetch: Fetch) -> str | None:
 
 def check_arxiv(arxiv_id: str, fetch: Fetch) -> Result:
     try:
-        status, body = fetch(f"http://export.arxiv.org/api/query?id_list={arxiv_id}", "GET")
+        status, body = fetch(f"https://export.arxiv.org/api/query?id_list={arxiv_id}", "GET")
     except OSError as exc:
         return Result("arxiv", arxiv_id, "unverified", f"network error: {exc}")
     if status != 200:
@@ -136,7 +142,10 @@ def check_text(text: str, fetch: Fetch | None = http_fetch) -> list[Result]:
     if fetch is None:
         return [Result(k, i, "unverified", "network checks disabled") for k, ids in found.items() for i in ids]
     out = [check_doi(d, fetch) for d in found["doi"]]
-    out += [check_arxiv(a, fetch) for a in found["arxiv"]]
+    for n, a in enumerate(found["arxiv"]):
+        if n and fetch is http_fetch:  # only real network calls are rate-limited
+            time.sleep(ARXIV_PAUSE)
+        out.append(check_arxiv(a, fetch))
     out += [check_url(u, fetch) for u in found["url"]]
     return out
 
