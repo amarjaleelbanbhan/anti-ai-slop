@@ -263,13 +263,24 @@ if best_tau is None:
     best_tau = 0.60
     print("no threshold met the coverage rule; defaulting to 0.60 (arbitrary, flag as such)")
 answered = top >= best_tau
+abstention_rate = float(1 - answered.mean())
 print(f"abstain below confidence {best_tau}: answers {answered.mean():.0%} of validation items")
+
+# coverage versus quality on validation: what answering fewer items buys
+coverage_curve = []
+for tau in np.arange(0.40, 0.91, 0.10):
+    keep = top >= tau
+    if keep.sum() >= 2 and len(set(np.array(y_va)[keep])) >= 2:
+        coverage_curve.append({"threshold": round(float(tau), 2), "coverage": round(float(keep.mean()), 3),
+                               "macro_f1_answered": round(float(f1_score(np.array(y_va)[keep], np.array(top_label)[keep], average="macro")), 3)})
+for row in coverage_curve:
+    print(row)
 '''
 
 MD_FP = """## 6. False-positive checks
 Among validation records labelled `not_slop`, how often does the model say `slop` (or `slop`/`borderline`)?
-Reported overall, by domain, by language, and for text with verified AI or hybrid origin (high-quality
-AI-assisted work must not be punished). `origin` is read here for evaluation only; it was never a feature."""
+Reported overall, by domain, by language, for text with verified human origin, and for text with verified AI or
+hybrid origin (good work must not be punished, whoever or whatever wrote it). `origin` is read here for evaluation only; it was never a feature."""
 
 CODE_FP = '''def fp_rates(rows_idx, label):
     n = len(rows_idx)
@@ -284,7 +295,8 @@ fp_report = {"overall": fp_rates(neg, "all")}
 for key_name, key in (("domain", lambda r: r["domain"]), ("language", lambda r: r["language"])):
     for g in sorted({key(val[i]) for i in neg}):
         fp_report[f"{key_name}={g}"] = fp_rates([i for i in neg if key(val[i]) == g], g)
-fp_report["origin in (verified_ai, hybrid)"] = fp_rates([i for i in neg if val[i]["origin"]["label"] in ("verified_ai", "hybrid")], "ai")
+fp_report["origin = verified_human"] = fp_rates([i for i in neg if val[i]["origin"]["label"] == "verified_human"], "human")
+fp_report["origin in (verified_ai, hybrid)"] =fp_rates([i for i in neg if val[i]["origin"]["label"] in ("verified_ai", "hybrid")], "ai")
 for k, v in fp_report.items():
     print(k, "->", v)
 print("Language groups not present in validation are NOT evaluated; say so in any report.")
@@ -322,13 +334,13 @@ def predict_contract(record, top_k=5):
             break
     return {"overall": label, "risk_score": float(p[list(classes).index("slop")]) if calibrated else None,
             "confidence": "low", "domain": None, "findings": [], "signals": signals,
-            "limitations": ["Baseline model: no tag-level findings; content only, task context not used."],
+            "limitations": ["Baseline model: no tag-level findings; a bag-of-words over context, task and content cannot judge whether the content meets the task."],
             "abstain": True, "disclaimer": "This is a quality-risk estimate, not proof of AI authorship."}
 
 print(json.dumps(predict_contract(val[0]), indent=2))
 '''
 
-CODE_LOCKED_TEST = '''# 8. LOCKED TEST EVALUATION - run once, only after model, threshold and config are frozen and saved.
+CODE_LOCKED_TEST = '''# 9. LOCKED TEST EVALUATION - run once, only after model, threshold and config are frozen and saved.
 # Changing anything after reading these numbers invalidates them as a held-out estimate. Record the date.
 RUN_LOCKED_TEST_EVALUATION = False
 if RUN_LOCKED_TEST_EVALUATION:
@@ -357,7 +369,10 @@ config = {
 report = {
     "validation_macro_f1": float(f1_score(y_va, pred, average="macro")),
     "majority_baseline_macro_f1": float(f1_score(y_va, majority.predict(X_va), average="macro")),
+    "best_svm_macro_f1": float(max(svm_results.values())),
     "per_domain": per_domain, "per_language": per_language, "false_positive_checks": fp_report,
+    "ece_top_label": float(ece), "abstain_threshold": best_tau, "abstention_rate": abstention_rate,
+    "coverage_curve": coverage_curve,
     "caveat": "Tuned and scored on the same validation set; optimistic. No locked-test evaluation has been run.",
 }
 joblib.dump(final, OUT / "model.joblib")
@@ -371,7 +386,7 @@ Warnings:
 - NOT an academic-misconduct or plagiarism detector.
 - NOT a safety, security, legal or medical certification.
 - NOT a replacement for human judgment; slop is contextual and partly subjective.
-- Input is content only; task context was not used. Evaluation is limited to the languages and domains in the validation set (see evaluation_report.json).
+- Input is context, task specification and content as a bag of words; it cannot reason about whether the content meets the task. Evaluation is limited to the languages and domains in the validation set (see evaluation_report.json).
 - risk_score is only meaningful if config.json says calibrated=true. Abstain below the stored threshold.
 """, encoding="utf-8")
 print("saved to", OUT)
