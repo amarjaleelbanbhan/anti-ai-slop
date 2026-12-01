@@ -36,3 +36,12 @@ export async function requireUser() {
   if (!data.user) redirect("/login");
   return { supabase, user: data.user };
 }
+
+// For staff pages. is_staff() is answered by the database from the staff table, so the app cannot be tricked into
+// granting access; the staff-only database functions check it again on every call.
+export async function requireStaff() {
+  const ctx = await requireUser();
+  if (!ctx) return null;
+  const { data } = await ctx.supabase.rpc("is_staff");
+  return { ...ctx, isStaff: data === true };
+}

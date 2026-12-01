@@ -288,6 +288,40 @@ describe("adjudication and export readiness", () => {
   });
 });
 
+describe("staff queue and reports", () => {
+  it("consensus_inputs_all is staff-only and covers open submissions, including ones with no votes", async () => {
+    const withVotes = await submit();
+    const empty = await submit();
+    const closed = await submit();
+    await annotate(BOB, withVotes);
+    await as(STAFF, () => db.query("select public.adjudicate($1, 'reject', null, 'Not enough agreement to keep.')", [closed]));
+    await expect(as(BOB, () => db.query("select * from public.consensus_inputs_all()"))).rejects.toThrow(/only staff/);
+    await expect(as(null, () => db.query("select * from public.consensus_inputs_all()"))).rejects.toThrow(/permission denied/);
+    const rows = (await as(STAFF, () => db.query<{ submission_id: string; overall: string | null; by_submitter: boolean | null }>("select * from public.consensus_inputs_all()"))).rows;
+    expect(rows.map((r) => r.submission_id).sort()).toEqual([empty, withVotes].sort());
+    expect(rows.find((r) => r.submission_id === empty)?.overall).toBeNull();
+    expect(rows.find((r) => r.submission_id === withVotes)).toMatchObject({ overall: "slop", by_submitter: false });
+  });
+
+  it("any signed-in user can report a case; only staff can read and resolve reports, and it is audited", async () => {
+    const sid = await submit();
+    await as(BOB, () => db.query("insert into public.moderation_reports (submission_id, reason) values ($1, 'Contains a private phone number.')", [sid]));
+    expect((await as(CARA, () => db.query("select id from public.moderation_reports"))).rows).toHaveLength(0);
+    const id = (await as(STAFF, () => db.query<{ id: string }>("select id from public.moderation_reports"))).rows[0].id;
+    await expect(as(BOB, () => db.query("select public.resolve_report($1)", [id]))).rejects.toThrow(/only staff/);
+    await as(STAFF, () => db.query("select public.resolve_report($1)", [id]));
+    expect((await as(STAFF, () => db.query("select resolved from public.moderation_reports"))).rows).toEqual([{ resolved: true }]);
+    expect((await as(STAFF, () => db.query("select action from public.audit_log"))).rows).toEqual([{ action: "resolve_report" }]);
+    await expect(as(STAFF, () => db.query("select public.resolve_report($1)", [sid]))).rejects.toThrow(/no such report/);
+  });
+
+  it("a report needs a real reason and cannot be filed as someone else", async () => {
+    const sid = await submit();
+    await expect(as(BOB, () => db.query("insert into public.moderation_reports (submission_id, reason) values ($1, 'bad')", [sid]))).rejects.toThrow();
+    await expect(as(BOB, () => db.query("insert into public.moderation_reports (reporter, submission_id, reason) values ($1, $2, 'Looks like copied text.')", [CARA, sid]))).rejects.toThrow(/row-level security/);
+  });
+});
+
 describe("taxonomy sync", () => {
   it("the migration's domains and tags match data/schema/taxonomy.json", async () => {
     const tax = JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "schema", "taxonomy.json"), "utf8"));

@@ -210,13 +210,16 @@ visible focus, and responsive at 320px.
 
 ## 10. Implementation stages
 Each stage is its own commit, with tests. The app lives in `community-lab/`, and the database schema in
-`community-lab/supabase/migrations/`.
+`community-lab/supabase/migrations/`. Status on 2026-12-02: stages 1 to 6 are built and tested without a real
+Supabase project; nothing has run against one.
 
-1. Next.js skeleton, the Supabase schema (tables, constraints, Row Level Security) and a CI job.
+1. Next.js skeleton, the Supabase schema (tables, constraints, Row Level Security) and a CI job. Done.
 2. Consensus module: a pure TypeScript function, with the worked cases in §4 as tests. The state is computed from
-   the stored annotations on the server, not stored separately, so it cannot drift out of sync.
-3. Sign-in, Submit and Label pages with server-side validation. Tags come from `data/schema/taxonomy.json`.
-4. Explorer.
-5. Python export script: Supabase → `data/releases/<version>/`, through the existing validator.
-6. Staff adjudication and moderation pages.
-7. Deployment documentation. The maintainer creates the Supabase and Vercel projects.
+   the stored annotations on the server, not stored separately, so it cannot drift out of sync. Done.
+3. Sign-in, Submit and Label pages with server-side validation. Tags come from `data/schema/taxonomy.json`. Done, with
+   a game layer (ranks, streak, badges) that never rewards agreement.
+4. Explorer, through a column-limited database function. Done.
+5. Python export script: Supabase to `data/releases/<version>/`, through the existing validator. Done. Tracing it
+   showed that adjudication had to record full final labels, so migration 3 added that.
+6. Staff adjudication and moderation pages. Done (migration 4 adds the queue and report functions).
+7. Deployment documentation. The maintainer creates the Supabase and Vercel projects. See `community-lab/DEPLOY.md`.
