@@ -1,0 +1,191 @@
+// Runs the real migration in PGlite (Postgres in-process) and checks the rules the database must enforce,
+// acting as signed-in users so Row Level Security applies. This does not test Supabase itself.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+
+const DIR = join(__dirname, "migrations");
+const STUB = readFileSync(join(__dirname, "test-stub.sql"), "utf8");
+const MIGRATIONS = readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort().map((f) => readFileSync(join(DIR, f), "utf8"));
+
+const ALICE = "00000000-0000-0000-0000-00000000000a"; // submitter
+const BOB = "00000000-0000-0000-0000-00000000000b"; // reviewer
+const CARA = "00000000-0000-0000-0000-00000000000c"; // reviewer
+const STAFF = "00000000-0000-0000-0000-0000000000ff";
+
+const CONTENT = "Our robust platform empowers teams to unlock their full potential every day.";
+const RATIONALE = "Names no feature or user, so a reader learns nothing about the product from this copy.";
+
+let db: PGlite;
+let template: File | Blob;
+
+async function as<T>(user: string | null, fn: () => Promise<T>): Promise<T> {
+  await db.exec(user ? `set role authenticated; select set_config('request.jwt.claim.sub', '${user}', false);`
+    : `set role anon; select set_config('request.jwt.claim.sub', '', false);`);
+  try {
+    return await fn();
+  } finally {
+    await db.exec("reset role;");
+  }
+}
+
+async function submit(user = ALICE, extra = ""): Promise<string> {
+  const r = await as(user, () => db.query<{ id: string }>(
+    `insert into public.submissions (content, domain, purpose, rights, permission_basis, consent_public_display, consent_dataset_use${extra ? ", " + extra.split("=")[0] : ""})
+     values ($1, 'marketing_copy', 'Landing page hero for a note-taking app.', 'owns_content', 'I wrote this text myself.', true, true${extra ? ", " + extra.split("=")[1] : ""})
+     returning id`, [CONTENT]));
+  return r.rows[0].id;
+}
+
+async function annotate(user: string, sid: string, fields: Record<string, unknown> = {}) {
+  const f = { overall: "slop", severity: 2, issue_tags: ["generic_content"], rationale: RATIONALE,
+    evidence_quotes: ["unlock their full potential"], suggested_fix: "Say what the product does.", confidence: "high", ...fields };
+  return as(user, () => db.query(
+    `insert into public.annotations (submission_id, overall, severity, issue_tags, rationale, evidence_quotes, suggested_fix, confidence)
+     values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`,
+    [sid, f.overall, f.severity, f.issue_tags, f.rationale, f.evidence_quotes, f.suggested_fix, f.confidence]));
+}
+
+beforeAll(async () => {
+  // Build the migrated database once; each test starts from a copy of it.
+  const base = new PGlite();
+  await base.exec(STUB);
+  for (const m of MIGRATIONS) await base.exec(m);
+  template = await base.dumpDataDir();
+  await base.close();
+});
+
+beforeEach(async () => {
+  db = new PGlite({ loadDataDir: template });
+  await db.exec(`insert into auth.users (id, created_at) values
+    ('${ALICE}', now() - interval '10 days'), ('${BOB}', now() - interval '10 days'),
+    ('${CARA}', now() - interval '1 hour'), ('${STAFF}', now() - interval '10 days');
+    insert into public.staff (user_id) values ('${STAFF}');`);
+});
+
+describe("submissions", () => {
+  it("a signed-in user can submit; anonymous visitors cannot", async () => {
+    expect(await submit()).toMatch(/[0-9a-f-]{36}/);
+    await expect(as(null, () => db.query(`insert into public.submissions (content, domain, purpose, rights, permission_basis, consent_public_display, consent_dataset_use)
+      values ($1, 'marketing_copy', 'Some purpose text', 'owns_content', 'I wrote this myself.', true, true)`, [CONTENT]))).rejects.toThrow();
+  });
+
+  it("cannot submit as someone else, or pre-approved, or without both consents", async () => {
+    await expect(submit(ALICE, `created_by='${BOB}'`)).rejects.toThrow(/row-level security/);
+    await expect(submit(ALICE, "status='approved'")).rejects.toThrow(/row-level security/);
+    await expect(submit(ALICE, "consent_dataset_use=false")).rejects.toThrow();
+  });
+
+  it("content cannot be edited by anyone through the API", async () => {
+    const sid = await submit();
+    await expect(as(ALICE, () => db.query("update public.submissions set content = 'changed text that is long enough' where id = $1", [sid])))
+      .rejects.toThrow(/permission denied/);
+  });
+
+  it("anonymous visitors see only approved submissions", async () => {
+    const sid = await submit();
+    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(0);
+    await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'Clear consensus with evidence.')", [sid]));
+    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(1);
+  });
+
+  it("only the submitter or staff can withdraw, and withdrawn content is hidden from reviewers", async () => {
+    const sid = await submit();
+    await expect(as(BOB, () => db.query("select public.withdraw_submission($1)", [sid]))).rejects.toThrow(/only the submitter/);
+    await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    expect((await as(BOB, () => db.query("select id from public.submissions"))).rows).toHaveLength(0);
+    expect((await as(ALICE, () => db.query("select status from public.submissions"))).rows).toEqual([{ status: "withdrawn" }]);
+  });
+
+  it("enforces the 10-per-day submission limit", async () => {
+    for (let i = 0; i < 10; i++) await submit();
+    await expect(submit()).rejects.toThrow(/at most 10 submissions/);
+  });
+});
+
+describe("annotations", () => {
+  it("accepts a valid annotation", async () => {
+    const sid = await submit();
+    expect((await annotate(BOB, sid)).rows).toHaveLength(1);
+  });
+
+  it("rejects the submitter annotating their own submission, and a second vote by the same person", async () => {
+    const sid = await submit();
+    await expect(annotate(ALICE, sid)).rejects.toThrow(/your own submission/);
+    await annotate(BOB, sid);
+    await expect(annotate(BOB, sid)).rejects.toThrow(/duplicate key/);
+  });
+
+  it.each([
+    [{ evidence_quotes: ["not in the content"] }, /not an exact substring/],
+    [{ issue_tags: ["made_up_tag"] }, /unknown issue tag/],
+    [{ severity: 1 }, /severity_matches_label/],
+    [{ rationale: "too short" }, /rationale_min_words/],
+    [{ suggested_fix: null }, /fix_required/],
+    [{ overall: "not_slop", severity: 0, issue_tags: ["generic_content"], suggested_fix: null, evidence_quotes: [] }, /no_tags_on_not_slop/],
+  ])("rejects invalid annotation %j", async (fields, error) => {
+    const sid = await submit();
+    await expect(annotate(BOB, sid, fields)).rejects.toThrow(error);
+  });
+
+  it("cannot vote as another user", async () => {
+    const sid = await submit();
+    await expect(as(BOB, () => db.query(
+      `insert into public.annotations (submission_id, annotator, overall, severity, rationale, suggested_fix, confidence)
+       values ($1, $2, 'slop', 2, $3, 'fix', 'low')`, [sid, CARA, RATIONALE]))).rejects.toThrow(/row-level security/);
+  });
+
+  it("reviewers see only their own annotations; vote counts stay hidden until they vote", async () => {
+    const sid = await submit();
+    await annotate(BOB, sid);
+    expect((await as(CARA, () => db.query("select id from public.annotations"))).rows).toHaveLength(0);
+    await expect(as(CARA, () => db.query("select * from public.vote_summary($1)", [sid]))).rejects.toThrow(/hidden until you have voted/);
+    await annotate(CARA, sid, { overall: "not_slop", severity: 0, issue_tags: [], evidence_quotes: [], suggested_fix: null });
+    const counts = (await as(CARA, () => db.query("select overall, votes::int from public.vote_summary($1) order by overall", [sid]))).rows;
+    expect(counts).toEqual([{ overall: "not_slop", votes: 1 }, { overall: "slop", votes: 1 }]);
+  });
+
+  it("keeps the previous version when a vote changes, and blocks changes after adjudication", async () => {
+    const sid = await submit();
+    const id = (await annotate(BOB, sid)).rows[0] as { id: string };
+    await as(BOB, () => db.query("update public.annotations set severity = 3 where id = $1", [id.id]));
+    const revs = (await as(BOB, () => db.query<{ previous: { severity: number } }>("select previous from public.annotation_revisions"))).rows;
+    expect(revs.map((r) => r.previous.severity)).toEqual([2]);
+    await as(STAFF, () => db.query("select public.adjudicate($1, 'reject', null, 'Not enough agreement to keep.')", [sid]));
+    await expect(as(BOB, () => db.query("update public.annotations set severity = 2 where id = $1", [id.id]))).rejects.toThrow(/while the submission is open/);
+  });
+});
+
+describe("staff functions", () => {
+  it("only staff can adjudicate or read consensus inputs, and every adjudication is audited", async () => {
+    const sid = await submit();
+    await annotate(BOB, sid);
+    await expect(as(BOB, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'I approve my own vote.')", [sid]))).rejects.toThrow(/only staff/);
+    await expect(as(BOB, () => db.query("select * from public.consensus_inputs($1)", [sid]))).rejects.toThrow(/only staff/);
+    const inputs = (await as(STAFF, () => db.query<{ by_submitter: boolean; has_evidence: boolean }>("select * from public.consensus_inputs($1)", [sid]))).rows;
+    expect(inputs).toMatchObject([{ by_submitter: false, has_evidence: true }]);
+    await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'Clear consensus with evidence.')", [sid]));
+    expect((await as(STAFF, () => db.query("select action from public.audit_log"))).rows).toEqual([{ action: "adjudicate" }]);
+    expect((await as(BOB, () => db.query("select action from public.audit_log"))).rows).toHaveLength(0);
+  });
+
+  it("approval requires a final label", async () => {
+    const sid = await submit();
+    await expect(as(STAFF, () => db.query("select public.adjudicate($1, 'approve', null, 'Missing the final label.')", [sid]))).rejects.toThrow(/approve_needs_label/);
+  });
+
+  it("nobody can make themselves staff through the API", async () => {
+    await expect(as(BOB, () => db.query("insert into public.staff (user_id) values ($1)", [BOB]))).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("taxonomy sync", () => {
+  it("the migration's domains and tags match data/schema/taxonomy.json", async () => {
+    const tax = JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "schema", "taxonomy.json"), "utf8"));
+    const domains = (await db.query<{ domain: string }>("select domain from public.domains")).rows.map((r) => r.domain);
+    const tags = (await db.query<{ tag: string }>("select tag from public.taxonomy_tags")).rows.map((r) => r.tag);
+    expect(domains.sort()).toEqual(Object.keys(tax.domains).sort());
+    expect(tags.sort()).toEqual(Object.keys(tax.tags).sort());
+  });
+});
