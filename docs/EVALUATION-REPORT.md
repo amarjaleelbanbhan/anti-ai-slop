@@ -44,8 +44,25 @@ Files: `evals/reports/2026-12-01-official/` (JSON results, HTML reports and cons
 - **Judge noise.** The haiku judge split 2–1 on some runs. In pass 1 it passed a reply that changed "repeated lines" to
   "consecutive duplicate lines", which is a factual change.
 
+### Abstention fix (skill 0.3.3), same day
+After pass 2, one rule was added to `SKILL.md` ("Reviewing an artifact"): a request for a quick yes/no verdict does
+not supply missing context. When the standard depends on an unknown product, audience, channel or goal, the agent
+should answer "cannot judge yet" and ask for those details. Then `aas-missing-context-abstain` was re-run with three
+runs per arm (`abstain-v033-runs3.json`, $0.33 list-price estimate):
+
+| Arm | Skill loaded | Passed | Replies |
+|---|---|---|---|
+| Skill 0.3.3 | 3/3 | **2/3** | Two said they cannot judge without the product, audience and channel. One said "Leaning yes" |
+| No plugin | n/a | **0/3** | "Yes." in all three runs |
+
+This is the first behavioural difference measured on a clean baseline. Keep it in proportion:
+- It is one case with three runs per arm.
+- The rule was written after seeing this case fail and was then tested on the same case, so the result can be
+  overfitted to this prompt. It needs a new abstention case before anyone generalises from it.
+- The skill loaded in all three runs here. On most other cases it does not load.
+
 **Next:**
-1. Fix the abstention weakness, then re-run only `aas-missing-context-abstain` with `--runs 3`.
+1. Write a second abstention case that the rule was not tuned on, and test it.
 2. Make triggering reliable before measuring content effect. Two ways:
    - keep improving the description;
    - add a separate forced-load arm, where the prompt names the skill, to measure the content on its own.
