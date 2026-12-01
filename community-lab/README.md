@@ -4,7 +4,7 @@ A small web app for people to submit real texts with their permission, and for r
 independently. Approved records go into the dataset through the existing Python validator. The design is in
 [`docs/COMMUNITY-LAB-ARCHITECTURE.md`](../docs/COMMUNITY-LAB-ARCHITECTURE.md).
 
-**Status: stages 1–6 of 7.**
+**Status: all 7 stages written. Nothing has been deployed or run against a real Supabase project.**
 
 | Part | State |
 |---|---|
@@ -14,7 +14,7 @@ independently. Approved records go into the dataset through the existing Python 
 | Explorer (`/explore`, public, approved records only, via the `explorer()` database function) | Built. Tested in PGlite; the page itself has only been build-checked |
 | Staff pages (`/staff`: queue ordered by consensus state, case view with all votes, adjudication form, reports) and a report form on the Case desk | Built. Form parsing and queue ordering are unit-tested, and the database functions are tested in PGlite. The pages are build-checked only |
 | Python export to `data/releases/` (`tools/lab/export_release.py`) | Built. Tested end to end through the existing dataset tools with fake rows; **never run against a real Supabase project** |
-| Deployment | Not done. The maintainer creates the Supabase and Vercel projects |
+| Deployment | Instructions written in [`DEPLOY.md`](DEPLOY.md). **Not done**: the maintainer creates the Supabase and Vercel projects |
 
 ## Stack
 - Next.js 16 on Vercel (Hobby, free).

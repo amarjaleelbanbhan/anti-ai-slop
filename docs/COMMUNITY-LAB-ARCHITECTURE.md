@@ -19,7 +19,7 @@ Free-plan limits, checked on supabase.com/pricing on 2026-12-01:
 - 50,000 monthly active users;
 - free projects are paused after 1 week of inactivity.
 
-Vercel's Hobby plan is for non-commercial use.
+Vercel Hobby is free, with monthly usage caps (checked 2026-12-02: 100 GB data transfer, 1,000,000 function invocations). Whether Hobby restricts commercial use could not be confirmed from the Hobby plan page or the fair-use page, which I read on 2026-12-02. Read Vercel's Terms of Service (fair use section) before launch. The Lab is an open, non-commercial project, but that is a judgement, not a checked rule.
 
 ## 1. What exists today (audited 2026-11-30, commit `56ef285`, CI green)
 | Part | Technology | Reusable for the Lab? |
