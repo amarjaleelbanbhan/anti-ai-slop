@@ -2,7 +2,39 @@
 
 ## [Unreleased] - 0.2.0-dev
 
-### Added
+Entries are in the order the work happened. Counts inside an entry describe the repository at that time; later
+entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
+0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
+
+### Added (2026-12-01, branch `phase-1/core-completion`)
+- `tools/checks/evidence.py`: checks structured verification records. A "verified" claim needs a command, exit code 0,
+  and output found in a saved file. It does not judge natural-language truth.
+- Seven skill eval cases: a swallowed exception, an unrequested refactor, an overstated research summary, a brand
+  gradient, abstention, a high-stakes question, and a trigger-negative task. They are not run. `tests/test_eval_cases.py`
+  checks their structure.
+- Knowledge base 0.4.0:
+  - every pattern has an `evidence_basis`;
+  - 13 structured false-positive controls;
+  - source S34 (scikit-learn data-leakage guidance).
+- Annotation merge report: possible-copying and per-annotator label-count signals, for review only.
+- Notebook: false-positive rate on verified-human text, coverage-versus-macro-F1 table, abstention rate and ECE in
+  the saved report. An end-to-end fixture test runs the training cells; CI installs scikit-learn 1.9.1.
+- `docs/PHASE-1-COMPLETION-REPORT.md`: current status, including the follow-up to the independent audit.
+
+### Fixed (2026-12-01)
+- Skill 0.3.1 (`9e04f6e`): when asked to improve work that already does its job, return it unchanged or with only
+  the defects fixed, add no structure, and keep every claim at its original strength (found by the round-2 eval).
+- The citation checker truncated DOIs that contain parentheses. That could make a real DOI look `not_found`.
+  arXiv calls now use HTTPS and are spaced 3 seconds apart.
+- Knowledge-base `high` confidence could rest on an unverified source or a secondary compilation (ACA-001 did). It
+  now needs a source the register marks Verified or Partial.
+- The notebook's model card still said "content only, task context not used" after the context fix.
+- Docs:
+  - The roadmap still listed the citation checker as unbuilt.
+  - `limitations.md` and the skill metadata said the skill had never been evaluated.
+  - The collection target (150–300) was below what the training gate needs (about 650).
+
+### Added (earlier)
 - Portable Agent Skill `anti-ai-slop` (skill 0.2.0). The workflow is understand, plan, generate, inspect,
   verify, improve, report. It separates hard requirements from preferences, has 8 domain references
   (including academic writing, credited to the separate `academic-writing-toolkit` plugin), and has worked

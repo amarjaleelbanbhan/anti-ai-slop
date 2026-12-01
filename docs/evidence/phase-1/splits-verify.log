@@ -1,0 +1,3 @@
+$ python tools/dataset/build_splits.py data/processed/aislop-text-v0.1.jsonl --out data/splits --verify
+# exit code: 0
+splits match manifest

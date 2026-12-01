@@ -60,7 +60,10 @@ Rules:
 2. **Tag-level model:** multi-label tags with span prediction, trained on span-annotated human data, which gives
    real findings with evidence.
 3. **Rule modules:** citation resolution and claim-against-log checks. These are deterministic and testable, and
-   probably more valuable early than any model.
+   probably more valuable early than any model. Two exist as standalone tools; neither yet returns the output
+   contract:
+   - `tools/checks/citations.py` checks that identifiers exist;
+   - `tools/checks/evidence.py` checks structured verification records, not free text.
 4. **Fix suggestions:** from the knowledge base's `correction` field per tag, adapted to the evidence span. A
    generated fix must never introduce new facts.
 

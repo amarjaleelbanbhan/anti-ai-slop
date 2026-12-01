@@ -1,0 +1,4 @@
+$ python -m pytest -q tests/test_protected_plugin.py -rs
+# exit code: 0
+.                                                                        [100%]
+1 passed in 0.07s

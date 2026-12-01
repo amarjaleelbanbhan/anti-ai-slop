@@ -1,5 +1,8 @@
 # Independent technical audit of Anti-AI-Slop
 
+> **Historical record.** This audit describes `main` at `af1b315` (2026-11-30). Its text is unchanged. How each
+> finding stands today is in the audit follow-up in `docs/PHASE-1-COMPLETION-REPORT.md`.
+
 Audit date: 2026-11-30. Scope: audit only. No project file was modified by this audit apart from this report.
 Repository state audited: `main` at `af1b315` (34 commits). Another session committed two documentation-only
 changes (`70bf9b9`, `e03b326`) while the audit ran; none of the findings depend on them.

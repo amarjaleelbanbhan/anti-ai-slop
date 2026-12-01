@@ -13,6 +13,10 @@ Target, from the notebook's data gate (`docs/colab-training.md` §6):
 - validation double-annotated or adjudicated;
 - at least 3 domains with 30 or more records.
 
+With the 60/20/20 split and excluded labels, that means about **650 annotated records**, at least about 115 in the
+smallest class (the arithmetic is in `docs/colab-training.md` §6). Start with a batch of 100–150 records to
+measure agreement and the drop-out rate before collecting the rest. If agreement is low, fix the guide first.
+
 ## 1. Collect candidates (content without labels)
 Allowed sources. Every candidate records its rights:
 
@@ -37,11 +41,11 @@ Write one JSON object per line in `data/interim/candidates-<batch>.jsonl`. Examp
  "content": "…", "context": "Who it is for and what it must do.", "task_spec": "Acceptance criteria if known.",
  "origin": {"label": "unknown", "evidence": null},
  "source": {"type": "community_submission", "url": null, "title": null, "creator": null, "license": "CC-BY-4.0",
-            "permission_basis": "Author emailed consent on 2026-12-03", "collected_at": "2026-12-03"},
+            "permission_basis": "<who gave permission, how, and on what date>", "collected_at": "<YYYY-MM-DD>"},
  "dataset": {"synthetic_example": false, "leakage_group": "author-k", "dataset_version": "0.2.0"}}
 ```
 
-- Replace `000NNN` with the next unused number. The pilot ends at `aislop-text-000042`, and IDs are never reused.
+- The example values in angle brackets are placeholders: fill them in from the real permission record. Replace `000NNN` with the next unused number. The pilot ends at `aislop-text-000042`, and IDs are never reused.
 - `leakage_group` groups records from the same author, source, or template, so they are never split across train and test.
 - Set `origin` to `verified_human`, `verified_ai`, or `hybrid` only with evidence. Otherwise use `unknown`.
 
@@ -86,6 +90,13 @@ python tools/dataset/annotation_sheets.py merge data/interim/candidates-b1.jsonl
 - `b1-agreement.json` reports percent agreement, Krippendorff's alpha, and (for two annotators) Cohen's kappa on the
   overall label. Publish these numbers with the release. A low alpha means the guide or the label definitions need
   work before more data is collected.
+- The same report has two quality-control signals. They never change the merge.
+  - `identical_rationale_items`: records where two annotators wrote the same rationale. Ask whether they worked
+    independently; if not, re-annotate those records.
+  - `label_counts_by_annotator`: one annotator labelling nearly everything the same way suggests careless work.
+    Review it with that annotator, not by discarding their labels.
+- Disagreement is preserved, not averaged: pending records keep every individual label, and adjudicated records keep
+  them too. Annotators are never scored by how often they agree with the majority.
 
 ## 5. Build the release
 1. Append the merged records to a new file, `data/processed/aislop-text-v0.2.jsonl`. Never change the published

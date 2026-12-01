@@ -3,9 +3,11 @@
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
 uses it, relies on it, and maintains it.
 
-**Status: early, pre-release (v0.2.0-dev).** The Agent Skill and the data tooling work and are tested.
-The dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been
-trained. Read [docs/limitations.md](docs/limitations.md) before relying on anything here.
+**Status: early, pre-release (v0.2.0-dev).** The data tooling and the two deterministic checkers are tested. The
+Agent Skill is format-valid and has been smoke-tested, but there is no proof that it improves agent output. The
+dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been trained. Read
+[docs/limitations.md](docs/limitations.md) before relying on anything here; the current status is in
+[docs/PHASE-1-COMPLETION-REPORT.md](docs/PHASE-1-COMPLETION-REPORT.md).
 
 ## What "slop" means here
 
@@ -23,13 +25,14 @@ Every finding must state the standard, what failed, why it matters, and the evid
 
 | Part | Path | State |
 |---|---|---|
-| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated. First eval (one run, 4 cases): no measurable difference from a one-line honesty instruction; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
+| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated (`claude plugin validate` passes). Agent-arm smoke tests on 9 cases: tied a one-line honesty instruction on 8, better on 1. 7 newer cases not run; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
 | Citation existence checker | [`tools/checks/citations.py`](tools/checks/citations.py) | Checks DOIs, arXiv IDs and URLs against free public services; existence only; tested |
-| Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 50 patterns in 17 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md); schema-validated. No category has detection support |
+| Evidence-record checker | [`tools/checks/evidence.py`](tools/checks/evidence.py) | Checks that each "verified" claim in a JSON record has a command, exit code 0, and output found in a saved file. It does not judge wording; tested |
+| Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 50 patterns in 17 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md). Each pattern states its evidence basis; 13 false-positive controls list features that are never findings on their own. Schema-validated. Detection: none, except citation-existence checks for academic and research work |
 | Dataset tag taxonomy | [`TAXONOMY.md`](TAXONOMY.md), `data/schema/taxonomy.json` | 30 text tags, controlled vocabulary |
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
 | Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
-| Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared, not run; a data gate stops it on the pilot data |
+| Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared. Its data gate stops it on the pilot data (confirmed on Colab). The training cells have run only on a fake test fixture |
 | Academic-writing plugin (separate, Apache-2.0, by the same author) | [`academic-writing-plugin/`](academic-writing-plugin/README.md) | Published with an added `LICENSE` and a one-line README path fix; `claude plugin validate` passes |
 | Detection design and output contract | [`docs/DETECTION-ENGINE.md`](docs/DETECTION-ENGINE.md), `tools/model/validate_prediction.py` | Design plus contract validator; no engine yet |
 
@@ -75,7 +78,8 @@ link elsewhere is official.
 - [knowledge-base/COVERAGE.md](knowledge-base/COVERAGE.md): what exists for each slop category (guidance, patterns, data, detection).
 - [docs/MISSING-CATEGORY-ANALYSIS.md](docs/MISSING-CATEGORY-ANALYSIS.md) and [docs/DATASET-TRACKS.md](docs/DATASET-TRACKS.md): scope gaps, and the multi-track data plan.
 
-- [docs/PROJECT-REALITY-AUDIT.md](docs/PROJECT-REALITY-AUDIT.md): what is verified, partial, or missing.
+- [docs/PHASE-1-COMPLETION-REPORT.md](docs/PHASE-1-COMPLETION-REPORT.md): current status, evidence, and what is blocked.
+- [docs/PROJECT-REALITY-AUDIT.md](docs/PROJECT-REALITY-AUDIT.md) and [docs/INDEPENDENT-TECHNICAL-AUDIT.md](docs/INDEPENDENT-TECHNICAL-AUDIT.md): historical audits (2026-11-30).
 - [docs/ROADMAP-AND-GAP-ANALYSIS.md](docs/ROADMAP-AND-GAP-ANALYSIS.md): prioritised gaps and the next milestone.
 - [docs/INTEGRATION-ARCHITECTURE.md](docs/INTEGRATION-ARCHITECTURE.md): how the components fit, including the separate academic-writing plugin.
 - [docs/SKILL-SELF-APPLICATION.md](docs/SKILL-SELF-APPLICATION.md): the skill applied to this project's own documents.

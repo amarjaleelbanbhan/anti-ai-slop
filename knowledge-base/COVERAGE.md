@@ -1,13 +1,13 @@
 # Coverage matrix
 
-Generated from `knowledge-base/categories.json` (categories_version 0.1.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/categories.json` (categories_version 0.2.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
 Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.
 
 | ID | Category | KB patterns | Skill guidance | Dataset track | Dataset status | Detection | Origin |
 |---|---|---|---|---|---|---|---|
 | A | Writing and language | 5 | `writing.md` | text | pilot_synthetic | none | initial_scope |
-| B | Academic and research | 8 | `academic-writing.md`, `research-and-citations.md` | text | pilot_synthetic | none | initial_scope |
+| B | Academic and research | 8 | `academic-writing.md`, `research-and-citations.md` | text | pilot_synthetic | rule_partial | initial_scope |
 | C | Software engineering and code | 8 | `software-engineering.md`, `testing-and-security.md` | code | none | none | initial_scope |
 | D | UI/UX and product design | 3 | `ui-ux.md` | ui | none | none | initial_scope |
 | E | Image and graphic design | 3 | `multimodal-content.md` | image | none | none | initial_scope |
@@ -27,6 +27,7 @@ Status meanings:
 - dataset `pilot_synthetic`: Records exist only in the 42-record synthetic, unreviewed text pilot. Not usable for training.
 - dataset `none`: No dataset records.
 - detection `none`: No detector, rule module or model exists.
+- detection `rule_partial`: A deterministic rule module checks one narrow aspect; the rest of the category has no detection. B: tools/checks/citations.py checks that cited DOIs, arXiv IDs and URLs exist (part of ACA-001). It does not check that a source supports a claim.
 
 ## Categories
 

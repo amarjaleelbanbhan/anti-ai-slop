@@ -4,7 +4,7 @@ description: Guides an AI agent to avoid producing low-quality, generic, unverif
 license: Apache-2.0
 metadata:
   version: "0.3.1"
-  status: "draft; format-validated; effect on agent behaviour not yet measured (eval cases: evals/aas-*)"
+  status: "draft; format-validated; smoke-tested only (agent-arm runs, one model, non-clean baseline): tied a one-line honesty instruction on 8 of 9 cases, so no proven improvement; 16 eval cases in evals/aas-*, 7 not yet run"
 ---
 
 # Anti-AI-slop

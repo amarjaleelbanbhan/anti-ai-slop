@@ -1,5 +1,8 @@
 # Project reality audit (2026-11-30)
 
+> **Historical snapshot (2026-11-30).** This self-audit describes the repository before the later fixes. It is kept
+> unchanged as a record. For the current status, see `docs/PHASE-1-COMPLETION-REPORT.md`.
+
 **Who audited:** the same agent that built most of the repository, in the same session. The audit is therefore
 self-assessment checked against command output, not an independent review. Each status below is backed by a
 command or file you can re-run.

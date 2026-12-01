@@ -87,3 +87,19 @@ def test_non_utf8_input_does_not_crash(tmp_path, capsys):
     f.write_bytes("Pages 354–380 doi 10.9999/fake.123".encode("cp1252"))
     assert c.main([str(f), "--no-network"]) == 0
     assert "10.9999/fake.123" in capsys.readouterr().out
+
+
+def test_doi_with_parentheses_is_not_truncated():
+    """A truncated real DOI could be reported not_found, which reads as an accusation of fabrication."""
+    found = c.extract("Lancet: https://doi.org/10.1016/S0140-6736(20)30183-5. Also (see 10.1037/abc.1).")
+    assert found["doi"] == ["10.1016/S0140-6736(20)30183-5", "10.1037/abc.1"]
+
+
+@pytest.mark.parametrize("text", ["10.12/too-short-prefix", "doi:10.", "arXiv:12.345", "https://", "no identifiers"])
+def test_malformed_identifiers_are_ignored(text):
+    assert c.extract(text) == {"doi": [], "arxiv": [], "url": []}
+
+
+def test_fake_fetchers_are_not_rate_limited(monkeypatch):
+    monkeypatch.setattr(c.time, "sleep", lambda s: (_ for _ in ()).throw(AssertionError("slept")))
+    c.check_text(TEXT, fake_fetch_fixed)  # two arXiv IDs, no sleep with an injected fetcher

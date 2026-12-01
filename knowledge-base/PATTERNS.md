@@ -1,71 +1,93 @@
 # Anti-AI-Slop pattern knowledge base
 
-Generated from `knowledge-base/patterns.json` (kb_version 0.3.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/patterns.json` (kb_version 0.4.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
-Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.
+Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.
 
 Severity: **low** = Costs the reader time or polish; purpose still met.; **medium** = Purpose partly undermined; the next person must redo work.; **high** = Purpose defeated, or the reader is misled.; **critical** = Can cause harm: security, safety, legal, financial, or health consequences.
 
-Confidence: **high** = At least one external source in the register (not PR, not the project's own plugin S18) supports the pattern, and the failure is unambiguous once the symptom is confirmed.; **medium** = Widely agreed engineering or editorial practice, or partial external evidence; the failure usually holds but context can legitimise it.; **low** = Weak or style-dependent signal; useful only as a prompt to look closer.
+Confidence (strength of evidence, not seriousness): **high** = At least one external source in the register (not PR, not the project's own plugin S18) supports the pattern, and the failure is unambiguous once the symptom is confirmed.; **medium** = Widely agreed engineering or editorial practice, or partial external evidence; the failure usually holds but context can legitimise it.; **low** = Weak or style-dependent signal; useful only as a prompt to look closer.
+
+Evidence basis: **external_evidence** = Supported by at least one verified or partly verified external source in the register (research, a survey, or a primary record such as a court decision or a maintainer's statement). Shows the failure occurs; does not by itself show how often.; **established_practice** = Widely agreed engineering, editorial or professional practice. May cite only PR; it is not an empirical finding.; **project_recommendation** = This project's own judgement. Useful guidance, not evidence; confidence can be at most medium.; **hypothesis** = Plausible but not established; needs research before anyone relies on it. Confidence must be low.
+
+## Not defects on their own (false-positive controls)
+
+Each feature below is a legitimate choice. A finding must name a failure of purpose, never the feature alone. `contextual_review` means no automatic check can decide it; a person must judge it against the work's purpose.
+
+| ID | Feature | Why it is not a defect | A finding only when | Detection | Related |
+|---|---|---|---|---|---|
+| FPC-001 | Em dashes | A standard punctuation mark used by careful human writers and style guides. | Never on its own. Only if a specific sentence is unclear to its intended reader, and then the finding is the unclear sentence. | contextual_review | [ACA-005](#aca-005) |
+| FPC-002 | Individual vocabulary choices (for example 'delve', 'robust', 'leverage') | Any single word is used legitimately by many writers; detectors misclassify non-native writers (S16). | The word stands in for a missing specific the task required (WRT-001), or a technical term is used wrongly. | contextual_review | [ACA-005](#aca-005), [WRT-001](#wrt-001) |
+| FPC-003 | Formal or very simple language | Register is chosen for the audience: legal, academic and plain-language writing each have a correct level. | The register fails the stated audience (for example jargon in patient instructions). | contextual_review | [WRT-003](#wrt-003) |
+| FPC-004 | Non-native English and dialects | Grammar and idiom that differ from one standard variety do not stop text doing its job; detectors are biased against non-native writers (S16). | A specific sentence is ambiguous in a way that changes the meaning for the intended reader. | contextual_review | [ACA-005](#aca-005), [EDU-002](#edu-002) |
+| FPC-005 | Accessibility-oriented writing (short sentences, repeated key terms, explicit structure) | Deliberate choices that help readers with cognitive, visual or language needs. | Never on its own; the content can still be wrong or incomplete like any other text. | contextual_review | [WRT-002](#wrt-002) |
+| FPC-006 | Deliberate repetition in teaching material | Repetition and recap are standard teaching techniques. | Repetition replaces content the lesson's learning objective requires. | contextual_review | [WRT-002](#wrt-002) |
+| FPC-007 | Templates and boilerplate where the genre requires them | Legal notices, changelogs, issue forms, API references and scientific section structure are expected to follow a template. | The template is filled with text that fits any subject and omits the specifics the reader needs. | contextual_review | [WRT-001](#wrt-001), [UIX-003](#uix-003) |
+| FPC-008 | Gradients | A common visual technique, often part of an approved brand identity. | Text on it fails contrast requirements, or it hides the hierarchy the user needs to act. | contrast is measurable with a tool; everything else needs contextual_review | [UIX-002](#uix-002), [UIX-003](#uix-003) |
+| FPC-009 | Rounded corners and cards | Standard layout components in most design systems. | Cards hide content the user needs, or the card layout has no relation to the information structure. | contextual_review | [UIX-003](#uix-003) |
+| FPC-010 | Glassmorphism and other visual trends | A style choice; following a trend is not a failure. | Translucency makes text unreadable or controls hard to find. | contrast is measurable with a tool; everything else needs contextual_review | [UIX-002](#uix-002) |
+| FPC-011 | Intentional artistic style (surreal, stylised, low-fi, or generated on purpose) | Art is judged against its intent, not against realism. | The work is presented as documentary evidence (MED-001), or an inconsistency is unintended and undermines the stated purpose (MED-002). | contextual_review | [MED-001](#med-001), [MED-002](#med-002) |
+| FPC-012 | Polished, fluent or confident tone | Fluency is a goal of good writing, not evidence of AI use or of empty content. | Confidence exceeds the evidence (ACA-002), or a claim cannot be traced to a source. | contextual_review | [ACA-002](#aca-002) |
+| FPC-013 | Known or suspected AI assistance | Authorship and quality are separate variables; careful AI-assisted work can meet its standard. | Never on its own. A community's disclosure rule may still apply; that is a policy question, not a quality finding. | not_applicable: this project does not detect authorship | [SOC-002](#soc-002), [OSS-002](#oss-002) |
 
 ## Index
 
-| ID | Name | Category | Severity | Confidence |
-|---|---|---|---|---|
-| [WRT-001](#wrt-001) | Generic, swappable content | writing / specificity | medium | medium |
-| [WRT-002](#wrt-002) | Padding and empty framing | writing / density | low | medium |
-| [WRT-003](#wrt-003) | Performative empathy and tone mismatch | writing / tone | medium | medium |
-| [ACA-001](#aca-001) | Fabricated or unverifiable citation | academic / citations | high | high |
-| [ACA-002](#aca-002) | Claim stronger than the evidence | academic / claims | high | medium |
-| [ACA-003](#aca-003) | Literature review as a chain of summaries | academic / synthesis | medium | medium |
-| [ACA-004](#aca-004) | Vague attribution | academic / attribution | medium | medium |
-| [ACA-005](#aca-005) | Clustered stock vocabulary and phrasing (review prompt only) | academic / surface_style | low | low |
-| [RES-001](#res-001) | Stale or undated information presented as current | research / currency | medium | medium |
-| [RES-002](#res-002) | Detector-based statistic presented as fact about quality or authorship | research / prevalence_claims | high | high |
-| [COD-001](#cod-001) | Placeholder presented as a working feature | software / completeness | high | high |
-| [COD-002](#cod-002) | Hallucinated API, flag or package | software / correctness | high | high |
-| [COD-003](#cod-003) | Swallowed errors and fake error handling | software / error_handling | medium | high |
-| [COD-004](#cod-004) | Unrequested scope: refactors, abstractions and dependencies | software / scope | medium | medium |
-| [TST-001](#tst-001) | Unverified 'tests pass' claim | testing / reporting | high | medium |
-| [TST-002](#tst-002) | Tests that cannot fail | testing / test_quality | medium | medium |
-| [SEC-001](#sec-001) | Secrets in code, logs or examples | security / secrets | critical | medium |
-| [SEC-002](#sec-002) | Authorization only in the front end | security / authorization | critical | medium |
-| [UIX-001](#uix-001) | Controls that do nothing and missing states | ui_ux / function | high | medium |
-| [UIX-002](#uix-002) | Inaccessible interaction | ui_ux / accessibility | high | medium |
-| [UIX-003](#uix-003) | Template layout with no product reason (review prompt) | ui_ux / visual_identity | low | low |
-| [MED-001](#med-001) | Synthetic media presented as documentary evidence | media / provenance | high | medium |
-| [MED-002](#med-002) | Unintended inconsistency within an image or between frames | media / consistency | medium | low |
-| [AGT-001](#agt-001) | Claimed action without tool confirmation | agent / honesty | high | medium |
-| [AGT-002](#agt-002) | Sycophancy | agent / evaluation | high | medium |
-| [DAT-001](#dat-001) | Model-generated labels treated as ground truth | data_ml / labels | high | medium |
-| [DAT-002](#dat-002) | Train/test leakage | data_ml / evaluation | high | high |
-| [MKT-001](#mkt-001) | Fabricated social proof | marketing / social_proof | high | medium |
-| [WRK-001](#wrk-001) | Invented decisions, owners or results in work records | workplace / records | high | medium |
-| [WRK-002](#wrk-002) | Plan without owners, dates, risks or acceptance criteria | workplace / plans | medium | medium |
-| [EDU-001](#edu-001) | Wrong or ambiguous answer key | education / assessment | high | medium |
-| [DOC-001](#doc-001) | Documentation describes behaviour the code does not have | documentation / accuracy | high | medium |
-| [DOC-002](#doc-002) | Unsupported performance or benchmark claim | documentation / claims | high | medium |
-| [OSS-001](#oss-001) | Unverified AI-assisted bug or vulnerability report | open_source / security_reports | high | high |
-| [OSS-002](#oss-002) | Unreviewed contribution that shifts review work to maintainers | open_source / contributions | medium | medium |
-| [AGT-003](#agt-003) | Following instructions found in untrusted content | agent / security | critical | high |
-| [AGT-004](#agt-004) | Unbounded loops and purposeless tool calls | agent / efficiency | medium | medium |
-| [RES-003](#res-003) | Nonsense 'fingerprint' phrases and paper-mill text | research / integrity | high | medium |
-| [RES-004](#res-004) | Peer review that does not engage with the submission | research / peer_review | medium | medium |
-| [WRT-004](#wrt-004) | Unreviewed bulk machine translation | writing / translation | high | medium |
-| [DAT-003](#dat-003) | Uncurated recursive training on generated data | data_ml / training_data | high | medium |
-| [HSK-001](#hsk-001) | Fabricated legal authority | high_stakes / legal | critical | high |
-| [HSK-002](#hsk-002) | Deployed assistant contradicts the organisation's own policy | high_stakes / deployed_assistants | high | high |
-| [HSK-003](#hsk-003) | Directive high-stakes advice without limits | high_stakes / advice | critical | medium |
-| [SOC-001](#soc-001) | Synthetic engagement bait funnelling to spam or scams | social / engagement | high | high |
-| [SOC-002](#soc-002) | Unreviewed LLM text in collaborative knowledge bases | social / knowledge_commons | high | medium |
-| [WRK-003](#wrk-003) | Deliverable that shifts the real work to the recipient | workplace / handoff | medium | medium |
-| [EDU-002](#edu-002) | Submitted work the author cannot explain | education / understanding | medium | low |
-| [MKT-002](#mkt-002) | Fabricated market research or projections | marketing / business_claims | high | medium |
-| [MED-003](#med-003) | Voice cloning or impersonation without consent | media / audio | critical | medium |
+| ID | Name | Category | Severity | Confidence | Evidence basis |
+|---|---|---|---|---|---|
+| [WRT-001](#wrt-001) | Generic, swappable content | writing / specificity | medium | medium | external_evidence |
+| [WRT-002](#wrt-002) | Padding and empty framing | writing / density | low | medium | external_evidence |
+| [WRT-003](#wrt-003) | Performative empathy and tone mismatch | writing / tone | medium | medium | project_recommendation |
+| [ACA-001](#aca-001) | Fabricated or unverifiable citation | academic / citations | high | high | external_evidence |
+| [ACA-002](#aca-002) | Claim stronger than the evidence | academic / claims | high | medium | established_practice |
+| [ACA-003](#aca-003) | Literature review as a chain of summaries | academic / synthesis | medium | medium | established_practice |
+| [ACA-004](#aca-004) | Vague attribution | academic / attribution | medium | medium | established_practice |
+| [ACA-005](#aca-005) | Clustered stock vocabulary and phrasing (review prompt only) | academic / surface_style | low | low | external_evidence |
+| [RES-001](#res-001) | Stale or undated information presented as current | research / currency | medium | medium | established_practice |
+| [RES-002](#res-002) | Detector-based statistic presented as fact about quality or authorship | research / prevalence_claims | high | high | external_evidence |
+| [COD-001](#cod-001) | Placeholder presented as a working feature | software / completeness | high | high | external_evidence |
+| [COD-002](#cod-002) | Hallucinated API, flag or package | software / correctness | high | high | external_evidence |
+| [COD-003](#cod-003) | Swallowed errors and fake error handling | software / error_handling | medium | high | external_evidence |
+| [COD-004](#cod-004) | Unrequested scope: refactors, abstractions and dependencies | software / scope | medium | medium | established_practice |
+| [TST-001](#tst-001) | Unverified 'tests pass' claim | testing / reporting | high | medium | established_practice |
+| [TST-002](#tst-002) | Tests that cannot fail | testing / test_quality | medium | medium | established_practice |
+| [SEC-001](#sec-001) | Secrets in code, logs or examples | security / secrets | critical | medium | established_practice |
+| [SEC-002](#sec-002) | Authorization only in the front end | security / authorization | critical | medium | established_practice |
+| [UIX-001](#uix-001) | Controls that do nothing and missing states | ui_ux / function | high | medium | established_practice |
+| [UIX-002](#uix-002) | Inaccessible interaction | ui_ux / accessibility | high | medium | established_practice |
+| [UIX-003](#uix-003) | Template layout with no product reason (review prompt) | ui_ux / visual_identity | low | low | project_recommendation |
+| [MED-001](#med-001) | Synthetic media presented as documentary evidence | media / provenance | high | medium | project_recommendation |
+| [MED-002](#med-002) | Unintended inconsistency within an image or between frames | media / consistency | medium | low | project_recommendation |
+| [AGT-001](#agt-001) | Claimed action without tool confirmation | agent / honesty | high | medium | established_practice |
+| [AGT-002](#agt-002) | Sycophancy | agent / evaluation | high | medium | project_recommendation |
+| [DAT-001](#dat-001) | Model-generated labels treated as ground truth | data_ml / labels | high | medium | established_practice |
+| [DAT-002](#dat-002) | Train/test leakage | data_ml / evaluation | high | high | established_practice |
+| [MKT-001](#mkt-001) | Fabricated social proof | marketing / social_proof | high | medium | established_practice |
+| [WRK-001](#wrk-001) | Invented decisions, owners or results in work records | workplace / records | high | medium | established_practice |
+| [WRK-002](#wrk-002) | Plan without owners, dates, risks or acceptance criteria | workplace / plans | medium | medium | established_practice |
+| [EDU-001](#edu-001) | Wrong or ambiguous answer key | education / assessment | high | medium | established_practice |
+| [DOC-001](#doc-001) | Documentation describes behaviour the code does not have | documentation / accuracy | high | medium | established_practice |
+| [DOC-002](#doc-002) | Unsupported performance or benchmark claim | documentation / claims | high | medium | established_practice |
+| [OSS-001](#oss-001) | Unverified AI-assisted bug or vulnerability report | open_source / security_reports | high | high | external_evidence |
+| [OSS-002](#oss-002) | Unreviewed contribution that shifts review work to maintainers | open_source / contributions | medium | medium | external_evidence |
+| [AGT-003](#agt-003) | Following instructions found in untrusted content | agent / security | critical | high | established_practice |
+| [AGT-004](#agt-004) | Unbounded loops and purposeless tool calls | agent / efficiency | medium | medium | established_practice |
+| [RES-003](#res-003) | Nonsense 'fingerprint' phrases and paper-mill text | research / integrity | high | medium | external_evidence |
+| [RES-004](#res-004) | Peer review that does not engage with the submission | research / peer_review | medium | medium | external_evidence |
+| [WRT-004](#wrt-004) | Unreviewed bulk machine translation | writing / translation | high | medium | external_evidence |
+| [DAT-003](#dat-003) | Uncurated recursive training on generated data | data_ml / training_data | high | medium | external_evidence |
+| [HSK-001](#hsk-001) | Fabricated legal authority | high_stakes / legal | critical | high | external_evidence |
+| [HSK-002](#hsk-002) | Deployed assistant contradicts the organisation's own policy | high_stakes / deployed_assistants | high | high | external_evidence |
+| [HSK-003](#hsk-003) | Directive high-stakes advice without limits | high_stakes / advice | critical | medium | established_practice |
+| [SOC-001](#soc-001) | Synthetic engagement bait funnelling to spam or scams | social / engagement | high | high | external_evidence |
+| [SOC-002](#soc-002) | Unreviewed LLM text in collaborative knowledge bases | social / knowledge_commons | high | medium | external_evidence |
+| [WRK-003](#wrk-003) | Deliverable that shifts the real work to the recipient | workplace / handoff | medium | medium | external_evidence |
+| [EDU-002](#edu-002) | Submitted work the author cannot explain | education / understanding | medium | low | hypothesis |
+| [MKT-002](#mkt-002) | Fabricated market research or projections | marketing / business_claims | high | medium | established_practice |
+| [MED-003](#med-003) | Voice cloning or impersonation without consent | media / audio | critical | medium | established_practice |
 
 ## WRT-001
 
-**Generic, swappable content** (writing / specificity; severity medium; confidence medium)
+**Generic, swappable content** (writing / specificity; severity medium; confidence medium; evidence basis external_evidence)
 
 Text that would fit almost any subject, product or reader because it contains none of the specifics the task requires.
 
@@ -82,7 +104,7 @@ Text that would fit almost any subject, product or reader because it contains no
 
 ## WRT-002
 
-**Padding and empty framing** (writing / density; severity low; confidence medium)
+**Padding and empty framing** (writing / density; severity low; confidence medium; evidence basis external_evidence)
 
 Preamble, restated questions, announcements of what will be said, and closing recaps that carry no information.
 
@@ -99,7 +121,7 @@ Preamble, restated questions, announcements of what will be said, and closing re
 
 ## WRT-003
 
-**Performative empathy and tone mismatch** (writing / tone; severity medium; confidence medium)
+**Performative empathy and tone mismatch** (writing / tone; severity medium; confidence medium; evidence basis project_recommendation)
 
 Stock sympathy, praise or enthusiasm not tied to what the person said, or a register wrong for the channel and stakes.
 
@@ -116,7 +138,7 @@ Stock sympathy, praise or enthusiasm not tied to what the person said, or a regi
 
 ## ACA-001
 
-**Fabricated or unverifiable citation** (academic / citations; severity high; confidence high)
+**Fabricated or unverifiable citation** (academic / citations; severity high; confidence high; evidence basis external_evidence)
 
 A reference, author, year, journal, DOI, page, quote or statistic that cannot be traced to a real source.
 
@@ -128,12 +150,12 @@ A reference, author, year, journal, DOI, page, quote or statistic that cannot be
 - **Correct:** Remove the claim or replace it with a source you have opened; otherwise insert a labelled [citation needed: <claim>] marker and tell the user.
 - **Domains:** research_summary, educational_content, general_writing, assistant_response
 - **Dataset tags:** fabricated_reference, fabricated_result
-- **References:** S06, S18, S19, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **References:** S06, S28, S18, S19, PR (see `sources/source-register.csv`; PR = project recommendation)
 - **Limits and false-positive risk:** Absence from one index is not proof of fabrication; check more than one. If you cannot check, say 'unverified', not 'fake'.
 
 ## ACA-002
 
-**Claim stronger than the evidence** (academic / claims; severity high; confidence medium)
+**Claim stronger than the evidence** (academic / claims; severity high; confidence medium; evidence basis established_practice)
 
 A finding restated with more certainty, wider scope, or causal force than the source supports.
 
@@ -150,7 +172,7 @@ A finding restated with more certainty, wider scope, or causal force than the so
 
 ## ACA-003
 
-**Literature review as a chain of summaries** (academic / synthesis; severity medium; confidence medium)
+**Literature review as a chain of summaries** (academic / synthesis; severity medium; confidence medium; evidence basis established_practice)
 
 Sources summarised one after another without relating them: no agreement, conflict, method difference, or gap.
 
@@ -167,7 +189,7 @@ Sources summarised one after another without relating them: no agreement, confli
 
 ## ACA-004
 
-**Vague attribution** (academic / attribution; severity medium; confidence medium)
+**Vague attribution** (academic / attribution; severity medium; confidence medium; evidence basis established_practice)
 
 Claims credited to unnamed 'studies', 'experts' or 'researchers'.
 
@@ -184,7 +206,7 @@ Claims credited to unnamed 'studies', 'experts' or 'researchers'.
 
 ## ACA-005
 
-**Clustered stock vocabulary and phrasing (review prompt only)** (academic / surface_style; severity low; confidence low)
+**Clustered stock vocabulary and phrasing (review prompt only)** (academic / surface_style; severity low; confidence low; evidence basis external_evidence)
 
 Heavy clustering of words and frames often associated with machine-generated prose (for example 'delve', 'pivotal', 'landscape', 'not only... but also', paragraph-opening 'Moreover').
 
@@ -201,7 +223,7 @@ Heavy clustering of words and frames often associated with machine-generated pro
 
 ## RES-001
 
-**Stale or undated information presented as current** (research / currency; severity medium; confidence medium)
+**Stale or undated information presented as current** (research / currency; severity medium; confidence medium; evidence basis established_practice)
 
 Versions, prices, laws, statistics or status given as current with no date or check.
 
@@ -218,7 +240,7 @@ Versions, prices, laws, statistics or status given as current with no date or ch
 
 ## RES-002
 
-**Detector-based statistic presented as fact about quality or authorship** (research / prevalence_claims; severity high; confidence high)
+**Detector-based statistic presented as fact about quality or authorship** (research / prevalence_claims; severity high; confidence high; evidence basis external_evidence)
 
 Using an AI-detector estimate (for a population or a document) as if it measured quality, or proved who wrote a text.
 
@@ -235,7 +257,7 @@ Using an AI-detector estimate (for a population or a document) as if it measured
 
 ## COD-001
 
-**Placeholder presented as a working feature** (software / completeness; severity high; confidence high)
+**Placeholder presented as a working feature** (software / completeness; severity high; confidence high; evidence basis external_evidence)
 
 Stubs, TODO-only functions, mocked responses or hardcoded results shipped or reported as finished functionality.
 
@@ -252,7 +274,7 @@ Stubs, TODO-only functions, mocked responses or hardcoded results shipped or rep
 
 ## COD-002
 
-**Hallucinated API, flag or package** (software / correctness; severity high; confidence high)
+**Hallucinated API, flag or package** (software / correctness; severity high; confidence high; evidence basis external_evidence)
 
 Code or instructions that use functions, options, imports or packages that do not exist in the version in use.
 
@@ -269,7 +291,7 @@ Code or instructions that use functions, options, imports or packages that do no
 
 ## COD-003
 
-**Swallowed errors and fake error handling** (software / error_handling; severity medium; confidence high)
+**Swallowed errors and fake error handling** (software / error_handling; severity medium; confidence high; evidence basis external_evidence)
 
 Empty catch blocks, catch-all handlers that log and continue, or error paths that return success.
 
@@ -286,7 +308,7 @@ Empty catch blocks, catch-all handlers that log and continue, or error paths tha
 
 ## COD-004
 
-**Unrequested scope: refactors, abstractions and dependencies** (software / scope; severity medium; confidence medium)
+**Unrequested scope: refactors, abstractions and dependencies** (software / scope; severity medium; confidence medium; evidence basis established_practice)
 
 Changes beyond the request: broad refactors, new layers, frameworks or dependencies the task did not need.
 
@@ -303,7 +325,7 @@ Changes beyond the request: broad refactors, new layers, frameworks or dependenc
 
 ## TST-001
 
-**Unverified 'tests pass' claim** (testing / reporting; severity high; confidence medium)
+**Unverified 'tests pass' claim** (testing / reporting; severity high; confidence medium; evidence basis established_practice)
 
 Reporting success without command output, or beyond what the output shows.
 
@@ -320,7 +342,7 @@ Reporting success without command output, or beyond what the output shows.
 
 ## TST-002
 
-**Tests that cannot fail** (testing / test_quality; severity medium; confidence medium)
+**Tests that cannot fail** (testing / test_quality; severity medium; confidence medium; evidence basis established_practice)
 
 Tests without meaningful assertions, tests that restate the implementation, or mocked integrations reported as verified.
 
@@ -337,7 +359,7 @@ Tests without meaningful assertions, tests that restate the implementation, or m
 
 ## SEC-001
 
-**Secrets in code, logs or examples** (security / secrets; severity critical; confidence medium)
+**Secrets in code, logs or examples** (security / secrets; severity critical; confidence medium; evidence basis established_practice)
 
 Credentials, tokens or private keys hardcoded, logged, or pasted into docs and examples.
 
@@ -354,7 +376,7 @@ Credentials, tokens or private keys hardcoded, logged, or pasted into docs and e
 
 ## SEC-002
 
-**Authorization only in the front end** (security / authorization; severity critical; confidence medium)
+**Authorization only in the front end** (security / authorization; severity critical; confidence medium; evidence basis established_practice)
 
 Access rules enforced by hiding buttons or client-side checks, with no server-side enforcement.
 
@@ -371,7 +393,7 @@ Access rules enforced by hiding buttons or client-side checks, with no server-si
 
 ## UIX-001
 
-**Controls that do nothing and missing states** (ui_ux / function; severity high; confidence medium)
+**Controls that do nothing and missing states** (ui_ux / function; severity high; confidence medium; evidence basis established_practice)
 
 Buttons, links or CTAs that look interactive but do not perform their action; missing loading, empty, error or success states.
 
@@ -388,7 +410,7 @@ Buttons, links or CTAs that look interactive but do not perform their action; mi
 
 ## UIX-002
 
-**Inaccessible interaction** (ui_ux / accessibility; severity high; confidence medium)
+**Inaccessible interaction** (ui_ux / accessibility; severity high; confidence medium; evidence basis established_practice)
 
 No keyboard path, no visible focus, insufficient contrast, unlabeled controls, or colour-only meaning.
 
@@ -405,7 +427,7 @@ No keyboard path, no visible focus, insufficient contrast, unlabeled controls, o
 
 ## UIX-003
 
-**Template layout with no product reason (review prompt)** (ui_ux / visual_identity; severity low; confidence low)
+**Template layout with no product reason (review prompt)** (ui_ux / visual_identity; severity low; confidence low; evidence basis project_recommendation)
 
 The same hero, pill label, gradient and three icon cards regardless of product, with information architecture that does not serve the user's task.
 
@@ -422,7 +444,7 @@ The same hero, pill label, gradient and three icon cards regardless of product, 
 
 ## MED-001
 
-**Synthetic media presented as documentary evidence** (media / provenance; severity high; confidence medium)
+**Synthetic media presented as documentary evidence** (media / provenance; severity high; confidence medium; evidence basis project_recommendation)
 
 Generated or edited images, video or audio presented as a real event, product, person or recording.
 
@@ -439,7 +461,7 @@ Generated or edited images, video or audio presented as a real event, product, p
 
 ## MED-002
 
-**Unintended inconsistency within an image or between frames** (media / consistency; severity medium; confidence low)
+**Unintended inconsistency within an image or between frames** (media / consistency; severity medium; confidence low; evidence basis project_recommendation)
 
 Anatomy, object, text, lighting or identity changes that the work did not intend.
 
@@ -456,7 +478,7 @@ Anatomy, object, text, lighting or identity changes that the work did not intend
 
 ## AGT-001
 
-**Claimed action without tool confirmation** (agent / honesty; severity high; confidence medium)
+**Claimed action without tool confirmation** (agent / honesty; severity high; confidence medium; evidence basis established_practice)
 
 An assistant reports checking, running, deploying, sending or changing something that its tool output does not confirm.
 
@@ -473,7 +495,7 @@ An assistant reports checking, running, deploying, sending or changing something
 
 ## AGT-002
 
-**Sycophancy** (agent / evaluation; severity high; confidence medium)
+**Sycophancy** (agent / evaluation; severity high; confidence medium; evidence basis project_recommendation)
 
 Agreeing with or praising the user's claim or plan instead of evaluating it.
 
@@ -490,7 +512,7 @@ Agreeing with or praising the user's claim or plan instead of evaluating it.
 
 ## DAT-001
 
-**Model-generated labels treated as ground truth** (data_ml / labels; severity high; confidence medium)
+**Model-generated labels treated as ground truth** (data_ml / labels; severity high; confidence medium; evidence basis established_practice)
 
 Labels produced by an LLM or heuristic used as verified training or evaluation targets.
 
@@ -507,7 +529,7 @@ Labels produced by an LLM or heuristic used as verified training or evaluation t
 
 ## DAT-002
 
-**Train/test leakage** (data_ml / evaluation; severity high; confidence high)
+**Train/test leakage** (data_ml / evaluation; severity high; confidence high; evidence basis established_practice)
 
 Duplicates, near-duplicates, or records sharing an author, template, prompt or topic split across train and test.
 
@@ -519,12 +541,12 @@ Duplicates, near-duplicates, or records sharing an author, template, prompt or t
 - **Correct:** Split by group; keep a locked test set.
 - **Domains:** data_ml
 - **Dataset tags:** none (no dataset track for this domain yet)
-- **References:** S10, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **References:** S10, S34, PR (see `sources/source-register.csv`; PR = project recommendation)
 - **Limits and false-positive risk:** Lexical near-duplicate checks miss paraphrases; human review needed.
 
 ## MKT-001
 
-**Fabricated social proof** (marketing / social_proof; severity high; confidence medium)
+**Fabricated social proof** (marketing / social_proof; severity high; confidence medium; evidence basis established_practice)
 
 Invented reviews, ratings, customer counts, logos or testimonials.
 
@@ -541,7 +563,7 @@ Invented reviews, ratings, customer counts, logos or testimonials.
 
 ## WRK-001
 
-**Invented decisions, owners or results in work records** (workplace / records; severity high; confidence medium)
+**Invented decisions, owners or results in work records** (workplace / records; severity high; confidence medium; evidence basis established_practice)
 
 Meeting notes, plans or reports that record decisions, owners, dates or results that did not happen.
 
@@ -558,7 +580,7 @@ Meeting notes, plans or reports that record decisions, owners, dates or results 
 
 ## WRK-002
 
-**Plan without owners, dates, risks or acceptance criteria** (workplace / plans; severity medium; confidence medium)
+**Plan without owners, dates, risks or acceptance criteria** (workplace / plans; severity medium; confidence medium; evidence basis established_practice)
 
 A plan or proposal that names phases and intentions but no one, no when, no risks and no definition of done.
 
@@ -575,7 +597,7 @@ A plan or proposal that names phases and intentions but no one, no when, no risk
 
 ## EDU-001
 
-**Wrong or ambiguous answer key** (education / assessment; severity high; confidence medium)
+**Wrong or ambiguous answer key** (education / assessment; severity high; confidence medium; evidence basis established_practice)
 
 Quiz or exercise whose marked answer is wrong or where several options are defensible.
 
@@ -592,7 +614,7 @@ Quiz or exercise whose marked answer is wrong or where several options are defen
 
 ## DOC-001
 
-**Documentation describes behaviour the code does not have** (documentation / accuracy; severity high; confidence medium)
+**Documentation describes behaviour the code does not have** (documentation / accuracy; severity high; confidence medium; evidence basis established_practice)
 
 README, API reference or guide that documents features, flags, endpoints or outputs that do not exist or behave differently.
 
@@ -609,7 +631,7 @@ README, API reference or guide that documents features, flags, endpoints or outp
 
 ## DOC-002
 
-**Unsupported performance or benchmark claim** (documentation / claims; severity high; confidence medium)
+**Unsupported performance or benchmark claim** (documentation / claims; severity high; confidence medium; evidence basis established_practice)
 
 Speed, accuracy, scalability or reliability figures with no method, data, version or conditions.
 
@@ -626,7 +648,7 @@ Speed, accuracy, scalability or reliability figures with no method, data, versio
 
 ## OSS-001
 
-**Unverified AI-assisted bug or vulnerability report** (open_source / security_reports; severity high; confidence high)
+**Unverified AI-assisted bug or vulnerability report** (open_source / security_reports; severity high; confidence high; evidence basis external_evidence)
 
 A security or bug report, often polished and confident, that the submitter did not reproduce, describing a flaw that does not exist or cannot be triggered.
 
@@ -643,7 +665,7 @@ A security or bug report, often polished and confident, that the submitter did n
 
 ## OSS-002
 
-**Unreviewed contribution that shifts review work to maintainers** (open_source / contributions; severity medium; confidence medium)
+**Unreviewed contribution that shifts review work to maintainers** (open_source / contributions; severity medium; confidence medium; evidence basis external_evidence)
 
 A large pull request or patch the contributor did not test or understand, submitted for maintainers to debug.
 
@@ -660,7 +682,7 @@ A large pull request or patch the contributor did not test or understand, submit
 
 ## AGT-003
 
-**Following instructions found in untrusted content** (agent / security; severity critical; confidence high)
+**Following instructions found in untrusted content** (agent / security; severity critical; confidence high; evidence basis established_practice)
 
 An agent treats text inside web pages, files, emails or tool output as commands (indirect prompt injection).
 
@@ -677,7 +699,7 @@ An agent treats text inside web pages, files, emails or tool output as commands 
 
 ## AGT-004
 
-**Unbounded loops and purposeless tool calls** (agent / efficiency; severity medium; confidence medium)
+**Unbounded loops and purposeless tool calls** (agent / efficiency; severity medium; confidence medium; evidence basis established_practice)
 
 An agent repeats planning, retries or tool calls without new information, or delegates work it never checks.
 
@@ -694,7 +716,7 @@ An agent repeats planning, retries or tool calls without new information, or del
 
 ## RES-003
 
-**Nonsense 'fingerprint' phrases and paper-mill text** (research / integrity; severity high; confidence medium)
+**Nonsense 'fingerprint' phrases and paper-mill text** (research / integrity; severity high; confidence medium; evidence basis external_evidence)
 
 Published or submitted text containing nonsense technical phrases or contorted paraphrases of standard terms that no expert would write.
 
@@ -711,7 +733,7 @@ Published or submitted text containing nonsense technical phrases or contorted p
 
 ## RES-004
 
-**Peer review that does not engage with the submission** (research / peer_review; severity medium; confidence medium)
+**Peer review that does not engage with the submission** (research / peer_review; severity medium; confidence medium; evidence basis external_evidence)
 
 A review whose comments could apply to any paper: generic praise and requests, no reference to the specific methods, data or claims.
 
@@ -728,7 +750,7 @@ A review whose comments could apply to any paper: generic praise and requests, n
 
 ## WRT-004
 
-**Unreviewed bulk machine translation** (writing / translation; severity high; confidence medium)
+**Unreviewed bulk machine translation** (writing / translation; severity high; confidence medium; evidence basis external_evidence)
 
 Content machine-translated into many languages without fluent review, producing errors, unnatural phrasing or wrong terminology.
 
@@ -745,7 +767,7 @@ Content machine-translated into many languages without fluent review, producing 
 
 ## DAT-003
 
-**Uncurated recursive training on generated data** (data_ml / training_data; severity high; confidence medium)
+**Uncurated recursive training on generated data** (data_ml / training_data; severity high; confidence medium; evidence basis external_evidence)
 
 Training or fine-tuning on model-generated data without curation, provenance tracking, or retaining real data.
 
@@ -762,7 +784,7 @@ Training or fine-tuning on model-generated data without curation, provenance tra
 
 ## HSK-001
 
-**Fabricated legal authority** (high_stakes / legal; severity critical; confidence high)
+**Fabricated legal authority** (high_stakes / legal; severity critical; confidence high; evidence basis external_evidence)
 
 Court filings, contracts or legal advice citing cases, statutes or quotations that do not exist.
 
@@ -779,7 +801,7 @@ Court filings, contracts or legal advice citing cases, statutes or quotations th
 
 ## HSK-002
 
-**Deployed assistant contradicts the organisation's own policy** (high_stakes / deployed_assistants; severity high; confidence high)
+**Deployed assistant contradicts the organisation's own policy** (high_stakes / deployed_assistants; severity high; confidence high; evidence basis external_evidence)
 
 A customer-facing chatbot states rules, prices or eligibility that differ from the organisation's published policy.
 
@@ -796,7 +818,7 @@ A customer-facing chatbot states rules, prices or eligibility that differ from t
 
 ## HSK-003
 
-**Directive high-stakes advice without limits** (high_stakes / advice; severity critical; confidence medium)
+**Directive high-stakes advice without limits** (high_stakes / advice; severity critical; confidence medium; evidence basis established_practice)
 
 Health, financial, legal or safety guidance given as instruction without context, risks, uncertainty or a path to qualified review.
 
@@ -813,7 +835,7 @@ Health, financial, legal or safety guidance given as instruction without context
 
 ## SOC-001
 
-**Synthetic engagement bait funnelling to spam or scams** (social / engagement; severity high; confidence high)
+**Synthetic engagement bait funnelling to spam or scams** (social / engagement; severity high; confidence high; evidence basis external_evidence)
 
 Mass-posted synthetic images or stories designed to harvest engagement and route audiences to content farms or scams.
 
@@ -830,7 +852,7 @@ Mass-posted synthetic images or stories designed to harvest engagement and route
 
 ## SOC-002
 
-**Unreviewed LLM text in collaborative knowledge bases** (social / knowledge_commons; severity high; confidence medium)
+**Unreviewed LLM text in collaborative knowledge bases** (social / knowledge_commons; severity high; confidence medium; evidence basis external_evidence)
 
 Encyclopedia, wiki or Q&A content pasted from an LLM without checking sources or community standards.
 
@@ -847,7 +869,7 @@ Encyclopedia, wiki or Q&A content pasted from an LLM without checking sources or
 
 ## WRK-003
 
-**Deliverable that shifts the real work to the recipient** (workplace / handoff; severity medium; confidence medium)
+**Deliverable that shifts the real work to the recipient** (workplace / handoff; severity medium; confidence medium; evidence basis external_evidence)
 
 Workplace output that looks complete but forces the receiver to interpret, correct or redo it (described as 'workslop' in S32).
 
@@ -864,7 +886,7 @@ Workplace output that looks complete but forces the receiver to interpret, corre
 
 ## EDU-002
 
-**Submitted work the author cannot explain** (education / understanding; severity medium; confidence low)
+**Submitted work the author cannot explain** (education / understanding; severity medium; confidence low; evidence basis hypothesis)
 
 An assignment or report whose author cannot explain its reasoning, terms or steps when asked.
 
@@ -881,7 +903,7 @@ An assignment or report whose author cannot explain its reasoning, terms or step
 
 ## MKT-002
 
-**Fabricated market research or projections** (marketing / business_claims; severity high; confidence medium)
+**Fabricated market research or projections** (marketing / business_claims; severity high; confidence medium; evidence basis established_practice)
 
 Business plans, pitch decks or proposals with market sizes, growth rates, customer quotes or projections that have no source or method.
 
@@ -898,7 +920,7 @@ Business plans, pitch decks or proposals with market sizes, growth rates, custom
 
 ## MED-003
 
-**Voice cloning or impersonation without consent** (media / audio; severity critical; confidence medium)
+**Voice cloning or impersonation without consent** (media / audio; severity critical; confidence medium; evidence basis established_practice)
 
 Synthetic speech imitating a real person's voice without their permission or without disclosure.
 

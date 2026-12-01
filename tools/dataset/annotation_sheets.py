@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -181,6 +182,15 @@ def merge(candidates: dict[str, dict[str, Any]], sheets: list[Path], adjudicatio
         "cohen_kappa_overall": None,
     }
     annotators = sorted({a for e in by_id.values() for a, _, _ in e})
+    # Quality-control signals for a human to review; they never block or change the merge.
+    # Identical rationales from different annotators suggest copying (annotators must work independently).
+    report["identical_rationale_items"] = sorted(
+        cid for cid, e in by_id.items()
+        if len({" ".join(lab["rationale"].lower().split()) for _, lab, _ in e if lab["rationale"]}) < len(e))
+    # A label distribution very different from the others (for example everything not_slop) suggests careless work.
+    report["label_counts_by_annotator"] = {
+        a: dict(sorted(Counter(lab["overall"] for e in by_id.values() for b, lab, _ in e if b == a).items()))
+        for a in annotators}
     if len(annotators) == 2:
         pairs = [(dict((a, lab["overall"]) for a, lab, _ in e)) for e in by_id.values()]
         both = [p for p in pairs if len(p) == 2]

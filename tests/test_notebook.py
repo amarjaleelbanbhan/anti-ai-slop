@@ -3,6 +3,8 @@
 - every code cell parses as Python
 - the notebook never references test.jsonl as a file to open
 - the data gate stops on the real pilot data and on small/synthetic/unreviewed fixtures
+- the training, evaluation and save cells run end to end on a fake fixture (code-path smoke test, skipped
+  without scikit-learn; it is not training and its numbers mean nothing)
 - the gate passes only for a fixture that meets every threshold (gate logic test; fixture is fake
   data used purely to exercise the gate, nothing is trained on it)
 """
@@ -119,6 +121,41 @@ def test_gate_stops_on_unreviewed_or_synthetic(tmp_path, kwargs, fragment):
     with pytest.raises(RuntimeError) as exc:
         run_gate(tmp_path)
     assert fragment in str(exc.value)
+
+
+def test_pipeline_cells_execute_end_to_end_on_fixture(tmp_path, monkeypatch):
+    """Smoke test of the training code path on FAKE fixture data (not training, no metric means anything).
+
+    Runs every code cell except the locked-test cell, then checks the saved artifacts have the promised fields.
+    Skipped where scikit-learn is not installed (it is not a dependency of the tools)."""
+    pytest.importorskip("sklearn")
+    pytest.importorskip("joblib")
+    tr, va = fixture_records(110, "tr"), fixture_records(25, "va")
+    for i, r in enumerate(tr + va):  # give each class some distinct words so the code paths have signal to use
+        r["content"] = f"{r['labels']['overall']} sample {i} " + r["content"]
+    for r in va[:10]:
+        r["origin"] = {"label": "verified_human", "evidence": "fixture"}
+    write_split(tmp_path, "train.jsonl", tr)
+    write_split(tmp_path, "validation.jsonl", va)
+    monkeypatch.chdir(tmp_path)
+    ns = {}
+    for name, cell in build_notebook.CELLS:
+        if cell["cell_type"] != "code" or name == "locked_test":
+            continue
+        if name == "data_dir":
+            ns["DATA_DIR"] = tmp_path
+            continue
+        exec(compile(src(cell), name, "exec"), ns)
+    out = tmp_path / "aislop_baseline_v0.1"
+    report = json.loads((out / "evaluation_report.json").read_text(encoding="utf-8"))
+    config = json.loads((out / "config.json").read_text(encoding="utf-8"))
+    for key in ("validation_macro_f1", "majority_baseline_macro_f1", "best_svm_macro_f1", "false_positive_checks",
+                "ece_top_label", "abstention_rate", "coverage_curve"):
+        assert key in report, key
+    assert "origin = verified_human" in report["false_positive_checks"]
+    assert config["test_set_used"] is False and set(config["inputs"]) == {"train.jsonl", "validation.jsonl"}
+    assert "task context was not used" not in (out / "MODEL_CARD.md").read_text(encoding="utf-8")
+    assert (out / "model.joblib").stat().st_size > 0
 
 
 def test_gate_stops_on_leakage_and_small_size(tmp_path):

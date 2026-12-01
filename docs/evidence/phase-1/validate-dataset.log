@@ -1,0 +1,4 @@
+$ python tools/dataset/validate_dataset.py data/processed/aislop-text-v0.1.jsonl --splits-dir data/splits
+# exit code: 0
+
+42 records; 0 critical, 0 warnings -> PASS
