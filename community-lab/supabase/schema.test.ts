@@ -83,11 +83,10 @@ describe("submissions", () => {
       .rejects.toThrow(/permission denied/);
   });
 
-  it("anonymous visitors see only approved submissions", async () => {
+  it("anonymous visitors cannot read submissions directly", async () => {
     const sid = await submit();
-    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(0);
     await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'Clear consensus with evidence.')", [sid]));
-    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(1);
+    await expect(as(null, () => db.query("select id from public.submissions"))).rejects.toThrow(/permission denied/);
   });
 
   it("only the submitter or staff can withdraw, and withdrawn content is hidden from reviewers", async () => {
@@ -154,6 +153,65 @@ describe("annotations", () => {
     expect(revs.map((r) => r.previous.severity)).toEqual([2]);
     await as(STAFF, () => db.query("select public.adjudicate($1, 'reject', null, 'Not enough agreement to keep.')", [sid]));
     await expect(as(BOB, () => db.query("update public.annotations set severity = 2 where id = $1", [id.id]))).rejects.toThrow(/while the submission is open/);
+  });
+});
+
+describe("explorer", () => {
+  const explore = (user: string | null, args = "") => as(user, () => db.query<Record<string, unknown>>(`select * from public.explorer(${args})`));
+
+  async function approved(label = "slop", voters: [string, Record<string, unknown>][] = []) {
+    const sid = await submit();
+    for (const [u, f] of voters) await annotate(u, sid, f);
+    await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', $2, 'Clear consensus with evidence.')", [sid, label]));
+    return sid;
+  }
+
+  it("shows only approved records, to anonymous visitors too", async () => {
+    await submit(); // open, not approved
+    expect((await explore(null)).rows).toHaveLength(0);
+    const sid = await approved();
+    const rows = (await explore(null)).rows;
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: sid, final_label: "slop", adjudication_notes: "Clear consensus with evidence.", content: CONTENT });
+    expect((await explore(BOB)).rows).toHaveLength(1);
+  });
+
+  it("never returns an account id or the submitter's private notes", async () => {
+    await approved();
+    const cols = Object.keys((await explore(null)).rows[0]);
+    expect(cols).not.toContain("created_by");
+    expect(cols).not.toContain("submitter_reason");
+    expect(cols).not.toContain("permission_basis");
+    expect(cols).not.toContain("source_url");
+  });
+
+  it("reports the vote distribution without identifying voters, and ignores the submitter's own vote", async () => {
+    await approved("slop", [[BOB, {}], [CARA, { overall: "not_slop", severity: 0, issue_tags: [], evidence_quotes: [], suggested_fix: null }]]);
+    const row = (await explore(null)).rows[0];
+    expect(row).toMatchObject({ votes: { slop: 1, not_slop: 1 }, voters: 2 });
+    expect(Number(row.top_share)).toBe(0.5);
+  });
+
+  it("filters by domain and label, and caps the page size", async () => {
+    await approved("slop");
+    await approved("not_slop");
+    expect((await explore(null, "p_label => 'not_slop'")).rows).toHaveLength(1);
+    expect((await explore(null, "p_domain => 'research_summary'")).rows).toHaveLength(0);
+    expect((await explore(null, "p_limit => 1")).rows).toHaveLength(1);
+    expect((await explore(null, "p_limit => 1000")).rows.length).toBeLessThanOrEqual(50);
+    const count = await as(null, () => db.query<{ n: number }>("select public.explorer_count()::int as n"));
+    expect(count.rows[0].n).toBe(2);
+  });
+
+  it("drops a record once it is withdrawn", async () => {
+    const sid = await approved();
+    await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    expect((await explore(null)).rows).toHaveLength(0);
+  });
+
+  it("cannot be bypassed through the other staff functions", async () => {
+    await expect(as(null, () => db.query("select * from public.consensus_inputs($1)", [ALICE]))).rejects.toThrow(/permission denied/);
+    await expect(as(null, () => db.query("select * from public.vote_summary($1)", [ALICE]))).rejects.toThrow(/permission denied/);
   });
 });
 
