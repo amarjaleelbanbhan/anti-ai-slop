@@ -1,69 +1,38 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { NotConnected } from "@/components/NotConnected";
+import { supabaseEnv } from "@/lib/supabase";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <h1>Community Lab</h1>
+      <p>
+        Is this text good enough for what it is for? Review real texts against the standard of their purpose, and help
+        build an open, human-labelled dataset for Anti-AI-Slop.
+      </p>
+      {supabaseEnv() ? null : <NotConnected />}
+      <section className="panel">
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Open a case.</strong> You see a text, what it is for, and who reads it.</li>
+          <li><strong>Give your verdict, alone.</strong> You cannot see other votes until you have cast yours.</li>
+          <li><strong>Back it with evidence.</strong> Quote the exact words and explain the failure, or say it holds up.</li>
+          <li><strong>Staff decide.</strong> Votes are evidence, not an automatic ruling. Disagreement is kept, not averaged away.</li>
+        </ol>
+        <p>
+          You earn rank, streaks and badges for careful work. Nothing is awarded for agreeing with the majority. Saying
+          &quot;I can&apos;t judge this&quot; is always a legitimate answer.
+        </p>
+        <Link className="button" href="/label">Open the case desk</Link>{" "}
+        <Link className="button secondary" href="/submit">Submit a text</Link>
+      </section>
+      <section className="panel">
+        <h2>What this is not</h2>
+        <p>
+          It does not decide whether a human or an AI wrote something. Good AI-assisted work is fine, and careless
+          human work can fail. Only submit text you may legally share, with no personal data or secrets.
+        </p>
+      </section>
+    </>
   );
 }

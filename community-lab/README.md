@@ -4,22 +4,31 @@ A small web app for people to submit real texts with their permission, and for r
 independently. Approved records go into the dataset through the existing Python validator. The design is in
 [`docs/COMMUNITY-LAB-ARCHITECTURE.md`](../docs/COMMUNITY-LAB-ARCHITECTURE.md).
 
-**Status: stages 1–2 of 7.**
+**Status: stages 1–3 of 7.**
 
 | Part | State |
 |---|---|
 | Database schema, constraints, Row Level Security, staff functions (`supabase/migrations/`) | Written and tested in PGlite, an in-process Postgres. **Not yet applied to a real Supabase project** |
 | Consensus policy (`lib/consensus.ts`) | Written and tested on the design's worked cases |
-| Sign-in, Submit, Label, Explorer, staff pages | Not built. `app/page.tsx` is still the Next.js starter page |
+| Sign-in, sign-up, sign-out; Submit page; Case desk (review page with ranks, streak and badges) | Built. Forms, validation and the game layer are unit-tested. **Never run against a real Supabase project** |
+| Explorer, staff pages | Not built |
 | Python export to `data/releases/` | Not built |
 | Deployment | Not done. The maintainer creates the Supabase and Vercel projects |
 
 ## Stack
-- Next.js on Vercel (Hobby, free).
+- Next.js 16 on Vercel (Hobby, free).
 - Supabase Free for Postgres and email/password sign-in.
 
-Every rule is enforced in the database, because browsers talk to Supabase directly. The app's server code is never
-the only check.
+Every rule is enforced in the database, because browsers talk to Supabase directly. Form validation in
+`lib/validation.ts` only gives friendlier messages earlier; it is never the only check.
+
+`next.config.ts` keeps classic dynamic rendering. `create-next-app` had turned on `cacheComponents`, but every page
+here reads the signed-in user, so there is no static shell to cache.
+
+## The game layer
+`lib/progress.ts` gives reviewers a rank, a day streak and badges. It is computed only from a reviewer's own
+annotations, and a test checks that the result is identical whether they voted `slop` or `not_slop`. Nothing rewards
+agreeing with the majority. "I can't judge this" earns a one-off badge and is never penalised.
 
 ## Run the checks
 ```bash
@@ -28,10 +37,24 @@ npm ci
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-`npm test` runs the migration in PGlite against a stub of Supabase's `auth` schema (`supabase/test-stub.sql`) and
-acts as signed-in users, so RLS policies are exercised. This shows that the SQL behaves as intended in Postgres. It
-does not show that a real Supabase project is configured correctly; that needs a check after deployment.
+`npm test` includes 21 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
+(`supabase/test-stub.sql`) and act as signed-in users, so RLS policies are exercised. The first start of PGlite is slow
+on a busy machine, so the test timeouts are generous (`vitest.config.ts`).
+
+## What has and has not been checked
+- **Checked:** lint, types, 66 unit and database tests, a clean production build, and a smoke test of a built copy
+  with a deliberately unreachable Supabase URL. The home, sign-in and sign-up pages rendered, and the Case desk and
+  Submit pages redirected to `/login`, so they fail closed when the backend is unavailable.
+- **Not checked:** anything against a real Supabase project (sign-up emails, real sessions, RLS as Supabase applies it,
+  the server actions end to end), and any real browser or screen-reader test.
+
+## Running it
+1. Create a Supabase project and run `supabase/migrations/*.sql` in its SQL editor.
+2. Copy `.env.example` to `.env.local` and fill in the project URL and the **public** key.
+3. `npm run dev`.
+
+Staff accounts are made by inserting a user's id into `public.staff` in the SQL editor. No page does this.
 
 ## Keys
-Only the project URL and the public anon key ever go in the app (`.env.local`, which git ignores). The service-role
-key bypasses every rule and must never be put in the app or pasted into chat.
+Only the project URL and the public (anon or publishable) key ever go in the app (`.env.local`, which git ignores).
+The service-role key bypasses every rule and must never be put in the app or pasted into chat.
