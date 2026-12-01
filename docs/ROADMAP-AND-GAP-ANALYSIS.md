@@ -17,7 +17,7 @@ Current as of 2026-12-01 (branch `phase-1/core-completion`). The status of Phase
 ## 2. Core functionality
 | Gap | Status | Next step |
 |---|---|---|
-| Measured skill effect | **Partly done.** Agent-arm smoke tests (9 cases, one model, non-clean baseline): the skill tied a one-line honesty instruction on 8 of 9 cases. The official `claude plugin eval` has never run, because the CLI is logged out | The maintainer logs in (`claude auth login`), then runs the 16-case suite with `--runs 3 --max-cost-usd 4` (`docs/EVALUATION-REPORT.md`) |
+| Measured skill effect | **Measured: no improvement yet.** Official runner, 16 cases, clean baseline, one run per arm: the skill loaded in 5 of 15 cases (1 of 15 before the 0.3.2 description fix), and scores did not beat no plugin | Fix abstention and triggering, then `--runs 3` with a stronger judge (`docs/EVALUATION-REPORT.md`) |
 | Citation existence checker | **Done:** `tools/checks/citations.py` (DOI, arXiv, URL; existence only; tested, including live) | A precision check on about 50 real references |
 | Report-versus-log checker | **Done, narrow:** `tools/checks/evidence.py` checks structured verification records (command, exit code, evidence file, excerpt). It does not read natural language | Use it for the project's own reports; widen only if users need it |
 | Detection engine | Design only (`docs/DETECTION-ENGINE.md`) | Wait for Milestone 1 data |

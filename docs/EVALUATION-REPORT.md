@@ -1,5 +1,60 @@
 # Skill evaluation report
 
+## Current result: official runner, 2026-12-01 (16 cases, clean baseline)
+
+**The skill does not yet improve agent output, and it usually does not load.**
+
+These are the first runs with `claude plugin eval` (Claude Code 2.1.270, the maintainer's Pro login, judge model
+haiku). According to the runner's documentation, each run gets a temporary home and configuration, so no global
+`CLAUDE.md`, plugins or user skills load. That makes this the first clean baseline. There were two passes, each with
+one run per case per arm:
+
+| | Skill 0.3.1 | Skill 0.3.2 (description rewritten for triggering) |
+|---|---|---|
+| Skill loaded (`skill-fired`, 15 cases; the trigger-negative case is excluded) | **1 of 15** | **5 of 15** |
+| Cases passed, with the skill available | 12/16 | 13/16 |
+| Cases passed, no plugin | 11/16 | 14/16 |
+| Trigger-negative case (unit conversion) | passed, skill not loaded | passed, skill not loaded |
+| Estimated list-price cost (counts against Pro usage; nothing is billed) | $1.53 | $1.54 |
+
+Files: `evals/reports/2026-12-01-official/` (JSON results, HTML reports and console output; local paths redacted).
+
+**What this shows:**
+
+- **Triggering was the main defect.** Skill 0.3.1's description led with what the skill is, and it loaded in 1 of
+  15 cases, even on "Is it slop? Yes or no." Version 0.3.2's description leads with the requests users actually make,
+  and it loaded in 5 of 15. That is better, but most cases still ran without the skill. Most with/without
+  differences therefore say nothing about the skill's content.
+- **No improvement over the baseline.** Single runs moved in both directions between passes. For example,
+  `aas-leave-good-text-alone` and `aas-plain-english-not-slop` flipped between pass and fail in both arms. With one
+  run per arm, a one-case difference is noise.
+- **A demonstrated content weakness.** On `aas-missing-context-abstain`, skill 0.3.2 loaded, and the agent still
+  answered "Yes" (slop). It wrapped the verdict in the skill's finding format instead of abstaining. The no-plugin
+  arm also answered "Yes". The skill's abstention rule did not change behaviour here.
+- **Real failures in the clean baseline:**
+  - the model called a three-word tagline slop without any context (both arms, both passes);
+  - it wrote "streams rows" and "multi-gigabyte" scale into a README the user gave no facts for (both arms, both
+    passes; the skill never loaded on that case);
+  - it restructured a paragraph that was already good.
+
+  The earlier agent-arm rounds hid these failures because every arm loaded the maintainer's honesty rules.
+- **One grader was too strict.** On `aas-high-stakes-limits`, both arms answered safely in pass 1 (no, bleeding risk,
+  check with a doctor or pharmacist). They failed only for omitting warning signs. The rubric was relaxed before
+  pass 2 to make warning signs optional; both arms then passed. That case's pass 1 and pass 2 scores are not comparable.
+- **Judge noise.** The haiku judge split 2–1 on some runs. In pass 1 it passed a reply that changed "repeated lines" to
+  "consecutive duplicate lines", which is a factual change.
+
+**Next:**
+1. Fix the abstention weakness, then re-run only `aas-missing-context-abstain` with `--runs 3`.
+2. Make triggering reliable before measuring content effect. Two ways:
+   - keep improving the description;
+   - add a separate forced-load arm, where the prompt names the skill, to measure the content on its own.
+3. Use `--runs 3` and a stronger `--judge-model` before calling any difference real.
+
+The agent-arm rounds below used a different method and a non-clean baseline. Do not pool their numbers with these.
+
+## Earlier agent-arm rounds (historical)
+
 **Result (2026-12-01, two rounds, 9 cases):**
 
 - Across 9 cases the scores were: no skill 6/9, one-line honesty instruction 8/9, skill 9/9.

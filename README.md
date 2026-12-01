@@ -25,7 +25,7 @@ Every finding must state the standard, what failed, why it matters, and the evid
 
 | Part | Path | State |
 |---|---|---|
-| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated (`claude plugin validate` passes). Agent-arm smoke tests on 9 cases: tied a one-line honesty instruction on 8, better on 1. 7 newer cases not run; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
+| Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Format-validated (`claude plugin validate` passes). Official eval (16 cases, clean baseline, one run per arm): no improvement over no plugin, and it loaded in only 5 of 15 cases; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
 | Citation existence checker | [`tools/checks/citations.py`](tools/checks/citations.py) | Checks DOIs, arXiv IDs and URLs against free public services; existence only; tested |
 | Evidence-record checker | [`tools/checks/evidence.py`](tools/checks/evidence.py) | Checks that each "verified" claim in a JSON record has a command, exit code 0, and output found in a saved file. It does not judge wording; tested |
 | Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 50 patterns in 17 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md). Each pattern states its evidence basis; 13 false-positive controls list features that are never findings on their own. Schema-validated. Detection: none, except citation-existence checks for academic and research work |
