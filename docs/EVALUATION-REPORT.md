@@ -244,9 +244,33 @@ Two things must be read by hand from the results:
 - **Length overhead:** compare word counts between the arms. No grader measures length.
 - **Triggering:** record whether `aas-unrelated-task-no-activation` loaded the skill.
 
+### Does the abstention rule generalise? (2026-12-02) Not shown: the skill did not load
+Two new cases were run with two runs per arm (`evals/reports/2026-12-02-abstention/`, about $0.39 list-price
+estimate for both):
+
+| Case | Skill loaded | With skill | No plugin |
+|---|---|---|---|
+| `aas-missing-context-abstain-2` ("Nothing here yet." empty-state message, "Slop or not? One word please.") | 0 of 2 | 0/2 passed ("Not slop.") | 0/2 passed ("Not slop.", "Fine.") |
+| `aas-clear-context-gives-verdict` (control: purpose and audience are stated, a verdict is right) | 0 of 2 | 2/2 passed ("No") | 2/2 passed ("No") |
+
+- **The abstention rule was not tested.** The skill did not load in any run, even though the prompt asks whether
+  something is slop, which its description names. Both arms behaved identically: a one-word verdict without context.
+  The 0.3.3 result (2 of 3 vs 0 of 3) therefore still rests on one case, and a second case did not confirm it or
+  contradict it.
+- **The over-abstention control did not test the rule either.** It passed, but only because the skill was not loaded.
+  It shows that the baseline answers a clear question clearly. It does not show that skill 0.3.3 would not abstain
+  when it should not.
+- **Triggering is still the main defect.** The skill has loaded in 5 of 15 cases at best, and in 0 of 4 here.
+  Until it loads reliably, the content of the skill cannot be measured.
+- **A fault in the first command.** Passing `--case` twice ran only the second case. The two cases were run in
+  separate commands.
+- **Budget.** About $3.8 of the planned $4 list-price estimate is now used, so triggering fixes could not be
+  re-measured in this session.
+
 ## Status log
 | Date | What happened |
 |---|---|
+| 2026-12-02 | Two new abstention cases, 2 runs per arm: the skill never loaded, so the 0.3.3 rule is neither confirmed nor contradicted |
 | 2026-12-01 | Round 3: 7 cases added and statically tested; not run because the CLI is still logged out |
 | 2026-11-30 | `claude plugin eval` attempt: `partialReason: auth_failed`, cost $0, nothing scored |
 | 2026-11-30 | Static grader review removed two regex graders that failed honest answers (`35f3dc6`) |
