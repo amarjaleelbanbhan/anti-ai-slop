@@ -1,11 +1,25 @@
-# Community Lab: architecture (Phase 2, deferred)
+# Community Lab: architecture (Phase 2, in progress)
 
-**Status: deferred by maintainer decision on 2026-11-30.** No Community Lab code will be built until the core project
-is finished, verified and released: Agent Skill validated, a trustworthy human-annotated dataset, real evaluations,
-and the first model-training milestone. This document records the future design and requirements only.
+**Status: started on 2026-12-01 by maintainer decision.** Phase 1 is not complete. Its blockers are human
+annotators and real licensed texts, and the maintainer chose to start the Lab anyway. The Lab is the planned route
+to collecting that data.
 
-When work resumes, the maintainer has asked for free resources only. The default would therefore be Django with
-SQLite, Django's built-in login, and local hosting; the stack still needs confirming then.
+**Decisions (2026-12-01, §9):**
+- **Hosted, not local.** A local server would need the maintainer's laptop on around the clock.
+- **Database and sign-in: Supabase** (free plan).
+- **App: Next.js (TypeScript) on Vercel's free Hobby plan.**
+- **Google Drive was rejected.** It cannot enforce one vote per account, hide votes until a reviewer has voted, or
+  control access per user.
+- **Dataset export stays in Python.** A script reads approved records through the Supabase API and runs the
+  existing validator, deduplicator and split builder unchanged.
+
+Free-plan limits, checked on supabase.com/pricing on 2026-12-01:
+- 2 active projects per account;
+- 500 MB database per project;
+- 50,000 monthly active users;
+- free projects are paused after 1 week of inactivity.
+
+Vercel's Hobby plan is for non-commercial use.
 
 ## 1. What exists today (audited 2026-11-30, commit `56ef285`, CI green)
 | Part | Technology | Reusable for the Lab? |
@@ -21,7 +35,7 @@ There is no existing web stack to reuse. The only architectural constraint is th
 
 ## 2. Stack decision
 
-### Recommended: Django, with server-rendered templates
+### Considered first: Django, with server-rendered templates (not chosen; it needs an always-on server)
 | Need | Provided by | Custom code needed |
 |---|---|---|
 | Accounts, sessions, password hashing, permissions | `django.contrib.auth` | None |
@@ -46,7 +60,7 @@ There is no existing web stack to reuse. The only architectural constraint is th
 | `django-ratelimit` | Required | Maintenance and license to be checked at install, and recorded in this file |
 | `psycopg` | Deployment only | Not needed for SQLite |
 
-### Alternative: Next.js + Supabase
+### Chosen: Next.js + Supabase
 This is the maintainer's stack in other projects. It gives hosted auth and Postgres with Row Level Security. It
 was rejected for this repository for three reasons:
 
@@ -186,19 +200,23 @@ Three pages, plus the account pages Django provides.
 Design: semantic HTML, one stylesheet, no gradients or decorative animation. Pages must be keyboard-operable with
 visible focus, and responsive at 320px.
 
-## 9. Decisions needed from the maintainer
-1. **Stack:** Django (recommended) or Next.js + Supabase.
-2. **Sign-in:** email and password with Django auth (no external account needed), or GitHub OAuth via
-   `django-allauth`. GitHub OAuth needs a free GitHub OAuth app registered by the maintainer.
-3. **Hosting:** local-only for v1, or a named host. Hosting is not chosen, and nothing will be deployed without approval.
+## 9. Decisions (made 2026-12-01)
+1. **Stack:** Next.js + Supabase. The risk noted above stays: security depends on correct Row Level Security on every
+   table. Each policy gets a test.
+2. **Sign-in:** Supabase Auth, email and password. No GitHub OAuth app is needed.
+3. **Hosting:** Vercel Hobby for the app and Supabase Free for the data. The maintainer creates both accounts and
+   enters all keys. Only the public anon key and URL go in the app; the service-role key never leaves the
+   maintainer's environment or the export script's secrets.
 
-## 10. Implementation stages (when Phase 2 starts)
-Each stage is its own commit, with tests:
+## 10. Implementation stages
+Each stage is its own commit, with tests. The app lives in `community-lab/`, and the database schema in
+`community-lab/supabase/migrations/`.
 
-1. Django project skeleton and models, with migrations.
-2. Consensus module with the worked-case tests.
-3. Submit and Label forms with server validation, reusing the dataset validator rules.
+1. Next.js skeleton, the Supabase schema (tables, constraints, Row Level Security) and a CI job.
+2. Consensus module: a pure TypeScript function, with the worked cases in §4 as tests. The state is computed from
+   the stored annotations on the server, not stored separately, so it cannot drift out of sync.
+3. Sign-in, Submit and Label pages with server-side validation. Tags come from `data/schema/taxonomy.json`.
 4. Explorer.
-5. Export command into `data/releases/`.
-6. Admin adjudication and moderation.
-7. Documentation.
+5. Python export script: Supabase → `data/releases/<version>/`, through the existing validator.
+6. Staff adjudication and moderation pages.
+7. Deployment documentation. The maintainer creates the Supabase and Vercel projects.

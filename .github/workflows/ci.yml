@@ -31,3 +31,21 @@ jobs:
           python tools/kb/kb.py render --check
       - name: Generated files are current
         run: python tools/dataset/render_taxonomy.py --check
+
+  community-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: community-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: community-lab/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
