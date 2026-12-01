@@ -17,7 +17,8 @@
 - **The skill's effect is not established.** It passes format validation. Two rounds of agent-arm smoke tests
   (9 cases, one model, the maintainer's global instructions loaded in every arm) found it tied a one-line honesty
   instruction on 8 of 9 cases. It helped on one case, not over-editing good text. The official `claude plugin eval`
-  runner has not run (CLI not logged in), and 7 newer cases have no results.
+  runner (2026-12-01, 16 cases, clean baseline, one run per arm) found no improvement over no plugin, and the skill
+  loaded in only 5 of 15 cases where it should.
 - **Deterministic checks are narrow.** The citation checker shows that an identifier exists, not that the source
   supports the claim. The evidence checker shows that a verification record is consistent, not that its wording is
   true.

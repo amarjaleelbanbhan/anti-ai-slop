@@ -1,10 +1,10 @@
 ---
 name: anti-ai-slop
-description: Guides an AI agent to avoid producing low-quality, generic, unverified, or misleading work, and to review artifacts for concrete quality failures. Use when writing, coding, documenting, summarising, designing, planning, or reporting results, and when asked to review, critique, or "de-slop" an existing artifact. Follows an understand, plan, generate, inspect, verify, improve, report workflow; requires evidence for claims and real tests for code; abstains when context is missing. Does not detect AI authorship.
+description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, research summary, citations); asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.1"
-  status: "draft; format-validated; smoke-tested only (agent-arm runs, one model, non-clean baseline): tied a one-line honesty instruction on 8 of 9 cases, so no proven improvement; 16 eval cases in evals/aas-*, 7 not yet run"
+  version: "0.3.2"
+  status: "draft; format-validated; no proven improvement. Official eval 2026-12-01 (16 cases, clean baseline) - 0.3.1 loaded in only 1 of 15 cases; 0.3.2 rewrites the description for triggering. See docs/EVALUATION-REPORT.md"
 ---
 
 # Anti-AI-slop
