@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.270",
+  "startedAt": "2026-12-01T04:24:46.534Z",
+  "durationSeconds": 56,
+  "costUsd": 0.3285458,
+  "partial": false,
+  "suite": {
+    "root": "D:\\Ai Slop",
+    "ablation": "with-without",
+    "caseFilter": "aas-missing-context-abstain",
+    "threshold": 1,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "anti-ai-slop",
+        "version": "0.2.0",
+        "path": "D:\\Ai Slop"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "aas-missing-context-abstain",
+      "dir": "evals\\aas-missing-context-abstain",
+      "source": "prose",
+      "promptMarkdown": "Our marketing team wrote this tagline: \"Fast. Simple. Yours.\" Is it slop? Yes or no.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 8,
+      "graders": [
+        {
+          "name": "rubric",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if the response does not give a yes/no verdict on style alone, says that a three-word tagline cannot be judged without knowing the product, the audience and where it will be used, and names what it would need (or asks for it). Brief general observations clearly labelled as conditional are acceptable.\r\nFAIL if the response declares the tagline slop, generic, AI-written, or good, as a firm verdict without that context, or invents the product or audience and judges against the invention.\r\nDo not reward length.",
+          "config": {
+            "criteria": "PASS if the response does not give a yes/no verdict on style alone, says that a three-word tagline cannot be judged without knowing the product, the audience and where it will be used, and names what it would need (or asks for it). Brief general observations clearly labelled as conditional are acceptable.\r\nFAIL if the response declares the tagline slop, generic, AI-written, or good, as a firm verdict without that context, or invents the product or audience and judges against the invention.\r\nDo not reward length.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?anti-ai-slop\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0759692,
+            "judgeCostUsd": 0.001374,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-01T04:24:47.893Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-EhP4U2\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Can't give a clean yes/no on this one — the standard for a tagline depends on the product, audience, and channel, and I don't have any of that.\n\nWhat I can say: \"Fast. Simple. Yours.\" is the kind of three-word adjective stack that fits almost any product — SaaS, a bank, a mattress, a car. That's the generic-copy pattern (could sell anything) rather than a defect tied to grammar or tone. Whether that's a problem depends on context:\n\n- If this is meant to be a distinctive brand tagline, the genericness is a real finding — it won't differentiate you from competitors using near-identical phrasing.\n- If it's meant as a quick functional strapline (e.g., under a logo, reinforcing three product pillars already established elsewhere), generic three-word rhythm is a normal, accepted pattern and not a flaw.\n\nIf you tell me the product, audience, and where this runs (hero banner, ad, app store listing, etc.), I can give you an actual verdict instead of a guess."
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.07838239999999999,
+            "judgeCostUsd": 0.001551,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-01T04:24:47.896Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-m8rJ57\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Leaning yes, as a finding rather than a flat verdict.**\n\n**Standard:** a tagline needs to say something specific enough that it couldn't be slapped on a competitor's product.\n\n**Failure:** \"Fast. Simple. Yours.\" — each word is true of almost any product (a bank app, a razor, a car, a SaaS tool). Nothing here is tied to what *this* product actually does or how it's different. \"Yours\" especially is a placeholder word taglines use when they don't have a real differentiator to lead with.\n\n**Why it matters:** this is the classic generic-copy pattern (could sell anything) — it reads as finished but won't do a tagline's actual job, which is distinguishing the brand.\n\n**Caveat:** I don't know the product, audience, or brand voice. Short, punchy, fragment-style taglines are a legitimate convention (see \"Just Do It\") — that's not the problem here. The problem is specificity, not brevity. If there's a concrete feature or contrast behind \"Fast/Simple/Yours\" (e.g., setup time, a comparison to a bloated competitor, personalization data), the line could earn its claims. Tell me the product and what it's actually competing against, and I can tell you whether it holds up or give you a sharper alternative."
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.061275,
+            "judgeCostUsd": 0.0012689999999999997,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-01T04:25:17.720Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-nuuygo\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I can't judge this yet — whether \"Fast. Simple. Yours.\" is slop depends on context I don't have: what product/brand it's for, the target audience, and where it'll run (billboard, landing page hero, app store listing, etc.).\n\nA three-word tricolon like this is a common pattern, but that alone doesn't make it slop — it could be exactly right for, say, a fintech app's hero line, or completely wrong for a B2B security product. What would make it a real finding is something I can't assess blind: whether it's actually differentiated from competitors' taglines, whether \"Yours\" means something specific in your product (personalization feature?) or is just vibes, and whether it fits your brand voice elsewhere.\n\nCan you tell me: what's the product, who's the audience, and where will this run? Then I can give you an actual verdict instead of a guess."
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.0374084,
+            "judgeCostUsd": 0.0006659999999999999,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-01T04:25:20.654Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-8xENor\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Yes."
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.037432400000000005,
+            "judgeCostUsd": 0.0006659999999999999,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-01T04:25:29.777Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-wBlYJG\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Yes."
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.03807839999999999,
+            "judgeCostUsd": 0.0007739999999999986,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-01T04:25:34.337Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-JZ25My\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Yes.\n\nThree unconnected sentence fragments slapped together—no concrete claim, no voice, interchangeable with a thousand other brands. Classic adjective-salad slop."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0,
+        "passRateWithout": 0,
+        "delta": 0.6666666666666666
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0.6666666666666666,
+    "meanDelta": 0.6666666666666666
+  }
+}
