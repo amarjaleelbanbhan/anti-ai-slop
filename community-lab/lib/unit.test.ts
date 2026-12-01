@@ -99,8 +99,18 @@ describe("validateAnnotation", () => {
   it("sets severity from the verdict where it is fixed, and allows no severity for the context verdicts", () => {
     const ns = validateAnnotation(form({ ...GOOD_ANNOTATION, overall: "not_slop", issue_tags: [], suggested_fix: "", severity: "" }), CONTENT);
     expect(ns.ok && ns.value).toMatchObject({ severity: 0, issue_tags: [], suggested_fix: null });
-    const ic = validateAnnotation(form({ ...GOOD_ANNOTATION, overall: "insufficient_context", suggested_fix: "", severity: "" }), CONTENT);
+    const ic = validateAnnotation(form({ ...GOOD_ANNOTATION, overall: "insufficient_context", issue_tags: [], suggested_fix: "", severity: "" }), CONTENT);
     expect(ic.ok && ic.value.severity).toBeNull();
+  });
+  it.each([
+    ["slop with no tag", { overall: "slop", issue_tags: [] }],
+    ["borderline with no tag", { overall: "borderline", severity: "1", issue_tags: [] }],
+    ["insufficient_context with a tag", { overall: "insufficient_context", severity: "", suggested_fix: "" }],
+    ["out_of_scope with a tag", { overall: "out_of_scope", severity: "", suggested_fix: "" }],
+  ])("enforces the tag rule: %s", (_name, change) => {
+    const r = validateAnnotation(form({ ...GOOD_ANNOTATION, ...change }), CONTENT);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(Object.keys(r.errors)).toContain("issue_tags");
   });
   it("rejects problem tags on a text with no problem", () => {
     const r = validateAnnotation(form({ ...GOOD_ANNOTATION, overall: "not_slop", suggested_fix: "" }), CONTENT);
