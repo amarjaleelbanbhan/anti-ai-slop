@@ -18,12 +18,13 @@ enter their keys. Never paste a key into chat, an issue or a commit.
 
 ## 1. Supabase
 1. Create a project. Save its database password somewhere private (it is not needed by the app).
-2. Open the **SQL editor** and run the four files in `community-lab/supabase/migrations/`, **in file-name order**, one
+2. Open the **SQL editor** and run the five files in `community-lab/supabase/migrations/`, **in file-name order**, one
    at a time:
    1. `20261201000000_init.sql`
    2. `20261202000000_explorer.sql`
    3. `20261203000000_export_ready.sql`
    4. `20261204000000_staff_tools.sql`
+   5. `20261205000000_revoke_default_function_grants.sql`
 
    Each must finish without an error before you run the next. Do not edit an applied migration; add a new file.
 3. Open the URL configuration page (`supabase.com/dashboard/project/_/auth/url-configuration`). Supabase says the
@@ -64,6 +65,12 @@ project differs from the emulation.
    Invoke-RestMethod -Uri "$env:URL/rest/v1/submissions?select=id" -Headers @{ apikey = $env:KEY }
    ```
    Expected: an error (permission denied). If it returns rows, stop and do not publish.
+   Then check that a staff-only function is closed to anonymous visitors:
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri "$env:URL/rest/v1/rpc/consensus_inputs_all" -Headers @{ apikey = $env:KEY; "Content-Type" = "application/json" } -Body "{}"
+   ```
+   Expected: `permission denied for function`. If it says "only staff can read consensus inputs", migration 5 was not run:
+   the function refused the call, but the privilege layer is open. Run migration 5.
 2. **The Explorer function works anonymously and exposes no account id:**
    ```powershell
    Invoke-RestMethod -Method Post -Uri "$env:URL/rest/v1/rpc/explorer" -Headers @{ apikey = $env:KEY; "Content-Type" = "application/json" } -Body "{}"
@@ -84,3 +91,9 @@ See `README.md`, "Exporting a release". It uses the `service_role` key, so run i
 ## Keeping it alive
 A free Supabase project pauses after a week without activity. If you expect quiet weeks, open the site regularly or
 restore the project from the dashboard when it pauses. Nothing in this repository pings it.
+
+## Adding a function later
+Supabase lets any role, including anonymous visitors, call a new function in `public` unless it is revoked. In the same
+migration that creates a function, run `revoke execute on function ... from public, anon, authenticated;` and then grant
+only what is needed. `supabase/schema.test.ts` has a test that lists every function anonymous visitors can run and fails
+if there is any besides `explorer` and `explorer_count`.

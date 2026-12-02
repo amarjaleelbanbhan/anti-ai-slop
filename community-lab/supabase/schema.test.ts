@@ -322,6 +322,35 @@ describe("staff queue and reports", () => {
   });
 });
 
+describe("function privileges (Supabase lets any role call a new function unless it is revoked)", () => {
+  // Every function except the intentionally public ones must be unreachable for anonymous visitors.
+  const staffOnly = [
+    "public.consensus_inputs_all()",
+    "public.resolve_report('00000000-0000-0000-0000-000000000001')",
+    "public.adjudicate('00000000-0000-0000-0000-000000000001', 'reject', null, 'a note long enough')",
+    "public.final_label_problem('slop', 2::smallint, array['generic_content'], null)",
+    "public.consensus_inputs('00000000-0000-0000-0000-000000000001')",
+    "public.vote_summary('00000000-0000-0000-0000-000000000001')",
+    "public.withdraw_submission('00000000-0000-0000-0000-000000000001')",
+  ];
+
+  it.each(staffOnly)("anonymous visitors cannot execute %s", async (call) => {
+    await expect(as(null, () => db.query(`select * from ${call}`))).rejects.toThrow(/permission denied/);
+  });
+
+  it("signed-in users cannot execute the validation helper or the trigger functions directly", async () => {
+    await expect(as(BOB, () => db.query("select public.final_label_problem('slop', 2::smallint, array['generic_content'], null)"))).rejects.toThrow(/permission denied/);
+    await expect(as(BOB, () => db.query("select public.check_annotation()"))).rejects.toThrow(/permission denied/);
+  });
+
+  it("the only functions anonymous visitors can run are the public ones", async () => {
+    const rows = (await db.query<{ name: string }>(
+      `select p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') order by 1`)).rows;
+    expect(rows.map((r) => r.name)).toEqual(["explorer", "explorer_count"]);
+  });
+});
+
 describe("taxonomy sync", () => {
   it("the migration's domains and tags match data/schema/taxonomy.json", async () => {
     const tax = JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "schema", "taxonomy.json"), "utf8"));
