@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const supabase = await createClient();
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  const isStaff = supabase && user ? (await supabase.rpc("is_staff")).data === true : false;
   return (
     <html lang="en">
       <body>
@@ -22,6 +23,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/label">Case desk</Link>
             <Link href="/submit">Submit a text</Link>
             <Link href="/explore">Explorer</Link>
+            {isStaff ? <Link href="/staff">Staff</Link> : null}
             {user ? (
               <form action={signOut}><button type="submit" className="link">Sign out</button></form>
             ) : (

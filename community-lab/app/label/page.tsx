@@ -3,6 +3,7 @@ import { NotConnected } from "@/components/NotConnected";
 import { computeProgress } from "@/lib/progress";
 import { RANKS } from "@/lib/progress";
 import { requireUser } from "@/lib/supabase";
+import { ReportForm } from "./ReportForm";
 import { VoteForm } from "./VoteForm";
 
 export const metadata = { title: "Case desk - Community Lab" };
@@ -80,6 +81,7 @@ export default async function CaseDesk() {
           <p className="muted">Judge it against that purpose. Read the <a href={GUIDE}>annotation guide</a> first if you have not. Do not guess who or what wrote it.</p>
           <blockquote className="case">{current.content}</blockquote>
           <VoteForm key={current.id} submissionId={current.id} content={current.content} />
+          <ReportForm key={`report-${current.id}`} submissionId={current.id} />
         </section>
       ) : (
         <section className="panel">
