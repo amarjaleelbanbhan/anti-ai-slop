@@ -1,5 +1,10 @@
 # Phase 1 completion report
 
+> **Historical snapshot, 2026-12-01.** Written before the official skill evals, the Community Lab (built and merged
+> 2026-12-02), the tutorial and later fixes. Each statement was true on that date. For example, it says no Community
+> Lab code was written, and the Lab has since been built. It is not rewritten, so the record stays honest. For the
+> current picture, read the README, `docs/limitations.md`, `docs/EVALUATION-REPORT.md` and `community-lab/README.md`.
+
 Date: 2026-12-01. Branch: `phase-1/core-completion`, based on `main` at `1d06935`.
 Every command result below comes from a saved log in `docs/evidence/phase-1/`. `python tools/checks/evidence.py
 docs/evidence/phase-1/claims.json` checks that record. The logs are a snapshot of this date and are not re-run by CI.

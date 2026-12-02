@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/supabase";
 import { validateAnnotation, validateSubmission, type FieldErrors } from "@/lib/validation";
 
@@ -7,6 +8,8 @@ export type SubmitState =
   | { errors?: FieldErrors; formError?: string; values?: Record<string, string>; done?: false }
   | { done: true; warnings: string[] }
   | undefined;
+
+export type WithdrawState = { error?: string; done?: boolean } | undefined;
 
 export type VoteState =
   | { errors?: FieldErrors; formError?: string; values?: Record<string, string | string[]>; saved?: false }
@@ -53,4 +56,15 @@ export async function castVote(_prev: VoteState, form: FormData): Promise<VoteSt
   // Counts are only returned by the database to someone who has already voted on this case.
   const { data: counts } = await ctx.supabase.rpc("vote_summary", { sid: id });
   return { saved: true, counts: (counts ?? []).map((c: { overall: string; votes: number }) => ({ overall: c.overall, votes: Number(c.votes) })) };
+}
+
+// A submitter withdraws their own text. The database function lets only the submitter or staff do this, so a forged
+// submission id for someone else's text is refused there, not here.
+export async function withdrawOwn(_prev: WithdrawState, form: FormData): Promise<WithdrawState> {
+  const ctx = await requireUser();
+  if (!ctx) return { error: "The site is not connected to its database yet." };
+  const { error } = await ctx.supabase.rpc("withdraw_submission", { sid: String(form.get("submission_id") ?? "") });
+  if (error) return { error: dbMessage(error) };
+  revalidatePath("/mine");
+  return { done: true };
 }

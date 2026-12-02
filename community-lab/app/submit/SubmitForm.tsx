@@ -16,7 +16,7 @@ export function SubmitForm() {
       <div className="ok" role="status">
         <strong>Thank you. Your text is now in the review queue.</strong>
         {state.warnings.map((w) => <p key={w}>{w}</p>)}
-        <p>You can withdraw it at any time. Withdrawn texts disappear straight away and are left out of future releases.</p>
+        <p>You can withdraw it at any time from <a href="/mine">My submissions</a>. Withdrawn texts disappear straight away and are left out of future releases.</p>
         <a className="button" href="/submit">Submit another</a>
       </div>
     );
