@@ -38,12 +38,12 @@ npm ci
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-`npm test` includes 48 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
+`npm test` includes 57 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
 (`supabase/test-stub.sql`) and act as signed-in users, so RLS policies are exercised. The first start of PGlite is slow
 on a busy machine, so the test timeouts are generous (`vitest.config.ts`).
 
 ## What has and has not been checked
-- **Checked:** lint, types, 125 unit and database tests (plus 22 Python tests for the export), a clean production build, and a smoke test of a built copy
+- **Checked:** lint, types, 134 unit and database tests (plus 22 Python tests for the export), a clean production build, and a smoke test of a built copy
   with a deliberately unreachable Supabase URL. The home, sign-in and sign-up pages rendered, and the Case desk and
   Submit pages redirected to `/login`, so they fail closed when the backend is unavailable.
 - **Not checked:** anything against a real Supabase project (sign-up emails, real sessions, RLS as Supabase applies it,
