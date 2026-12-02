@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="t d">
+<title id="t">A feature is not a finding</title>
+<desc id="d">An em dash, a gradient and the word delve are each common in good and bad work. A diamond asks whether the feature makes the work fail its purpose. No leads to: not a finding, leave it alone. Yes leads to a finding with the standard, the failing text, why it matters, the evidence and a fix.</desc>
+<rect width="1000" height="520" fill="#fbf8ef"/>
+<text x="500.0" y="40" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#1f1b16">A feature is not a finding</text>
+<path d="M44.8,92.5 L228.6,89.8 L235.8,131.0 L46.4,135.8 Z" fill="#f3d46b" opacity="0.75"/>
+<text x="140" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#1f1b16">an em dash</text>
+<path d="M48.2,173.0 L228.1,167.3 L234.4,213.8 L41.1,215.7 Z" fill="#f3d46b" opacity="0.75"/>
+<text x="140" y="200" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#1f1b16">a gradient</text>
+<path d="M44.0,250.8 L230.8,249.0 L236.1,292.3 L44.5,294.6 Z" fill="#f3d46b" opacity="0.75"/>
+<text x="140" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#1f1b16">the word “delve”</text>
+<text x="140" y="335" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#5b564d">common in good work</text>
+<text x="140" y="355" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#5b564d">and in bad work</text>
+<g fill="none" stroke="#1f1b16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M467.0,109.2 Q528.0,143.9 558.1,162.0 Q588.2,180.0 618.0,198.6 L647.7,217.2" stroke-width="3.4"/>
+<path d="M647.6,213.7 Q588.2,250.0 558.5,268.2 Q528.8,286.4 498.5,303.5 L468.2,320.7" stroke-width="3.4"/>
+<path d="M475.5,322.9 Q413.5,286.9 382.9,268.4 Q352.4,249.8 321.5,231.6 L290.6,213.5" stroke-width="3.4"/>
+<path d="M290.6,217.0 Q352.1,183.2 381.4,164.0 Q410.7,144.8 441.3,127.6 L471.8,110.4" stroke-width="3.4"/>
+<path d="M251.7,96.0 Q251.0,166.0 251.2,201.0 Q251.5,236.0 252.1,271.0 L252.8,306.0" stroke-width="3.4"/>
+<path d="M252.0,95.7 Q244.1,98.0 240.1,98.5 L236.0,99.1" stroke-width="3.4"/>
+<path d="M251.9,306.4 Q243.8,305.4 239.9,304.3 L236.0,303.2" stroke-width="3.4"/>
+<path d="M254.0,213.5 Q271.0,214.4 279.5,215.2 L288.0,216.1" stroke-width="3.4"/>
+<path d="M287.7,214.5 Q282.3,219.0 279.5,221.1 L276.6,223.2" stroke-width="3.4"/>
+<path d="M287.9,215.2 Q281.7,211.8 278.9,209.6 L276.2,207.5" stroke-width="3.4"/>
+<path d="M463.9,107.8 Q525.4,141.9 555.2,160.4 Q585.1,178.9 615.0,197.5 L644.8,216.1" stroke-width="1.87" opacity="0.5"/>
+<path d="M647.0,214.8 Q585.8,248.2 555.9,266.0 Q526.0,283.9 496.9,303.1 L467.8,322.3" stroke-width="1.87" opacity="0.5"/>
+<path d="M470.0,319.9 Q411.5,283.5 381.4,266.6 Q351.4,249.6 322.1,231.5 L292.7,213.4" stroke-width="1.87" opacity="0.5"/>
+<path d="M294.2,214.2 Q353.5,180.1 382.8,162.6 Q412.1,145.0 441.4,127.5 L470.8,109.9" stroke-width="1.87" opacity="0.5"/>
+<path d="M251.0,96.0 Q252.8,166.0 252.7,201.0 Q252.6,236.0 252.4,271.0 L252.1,306.0" stroke-width="1.87" opacity="0.5"/>
+<path d="M251.9,95.5 Q244.1,97.9 240.1,98.6 L236.0,99.2" stroke-width="1.87" opacity="0.5"/>
+<path d="M252.0,306.1 Q244.1,304.1 240.0,303.7 L236.0,303.3" stroke-width="1.87" opacity="0.5"/>
+<path d="M254.0,214.0 Q271.0,216.2 279.5,215.7 L288.0,215.2" stroke-width="1.87" opacity="0.5"/>
+<path d="M287.9,214.9 Q282.7,219.7 279.6,221.4 L276.5,223.1" stroke-width="1.87" opacity="0.5"/>
+<path d="M287.7,215.4 Q282.0,211.3 279.3,209.1 L276.7,206.8" stroke-width="1.87" opacity="0.5"/>
+</g>
+<text x="470" y="191" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#1f1b16">Does it make the work</text>
+<text x="470" y="215" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#1f1b16">fail its purpose?</text>
+<text x="470" y="249" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#5b564d">for this reader, in this context</text>
+<g fill="none" stroke="#1f1b16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M470.2,323.0 Q471.0,366.5 469.9,388.2 L468.8,410.0" stroke-width="3.2"/>
+<path d="M470.0,410.0 Q465.4,404.7 463.9,401.4 L462.4,398.2" stroke-width="3.2"/>
+<path d="M469.6,409.7 Q473.4,403.9 475.4,401.0 L477.4,398.1" stroke-width="3.2"/>
+<path d="M650.0,215.4 Q695.0,216.7 717.5,216.0 L740.0,215.3" stroke-width="3.2"/>
+<path d="M740.2,215.3 Q733.8,218.3 731.0,220.4 L728.1,222.4" stroke-width="3.2"/>
+<path d="M739.9,215.2 Q733.9,211.5 731.2,209.2 L728.5,207.0" stroke-width="3.2"/>
+<path d="M470.1,323.0 Q469.3,366.5 469.8,388.2 L470.3,410.0" stroke-width="1.76" opacity="0.5"/>
+<path d="M470.4,409.7 Q465.3,404.7 464.0,401.4 L462.7,398.1" stroke-width="1.76" opacity="0.5"/>
+<path d="M470.2,410.1 Q474.4,404.5 476.3,401.6 L478.1,398.6" stroke-width="1.76" opacity="0.5"/>
+<path d="M650.0,214.1 Q695.0,216.6 717.5,216.0 L740.0,215.5" stroke-width="1.76" opacity="0.5"/>
+<path d="M740.2,215.4 Q733.8,218.3 731.1,220.6 L728.4,222.9" stroke-width="1.76" opacity="0.5"/>
+<path d="M740.1,214.8 Q733.7,211.8 731.1,209.4 L728.5,207.0" stroke-width="1.76" opacity="0.5"/>
+</g>
+<text x="492" y="365" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#1f1b16">no</text>
+<text x="666" y="203" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#14532d">yes</text>
+<g fill="none" stroke="#1f1b16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M328.1,416.8 Q398.8,415.8 434.2,415.9 Q469.6,416.1 504.9,416.2 Q540.3,416.2 575.6,415.9 L611.0,415.6" stroke-width="3.2"/>
+<path d="M611.0,412.5 Q609.8,453.9 610.2,474.6 L610.6,495.3" stroke-width="3.2"/>
+<path d="M613.6,491.1 Q541.9,491.5 506.0,490.7 Q470.1,489.9 434.2,489.2 Q398.4,488.6 362.5,488.9 L326.6,489.3" stroke-width="3.2"/>
+<path d="M329.6,494.8 Q330.3,455.4 330.0,435.7 L329.7,416.0" stroke-width="3.2"/>
+<path d="M747.4,125.3 Q822.7,124.6 860.4,124.7 Q898.1,124.9 935.8,125.2 L973.5,125.5" stroke-width="3.2"/>
+<path d="M968.4,120.7 Q966.1,183.6 966.5,215.1 Q966.9,246.5 967.7,278.0 L968.6,309.5" stroke-width="3.2"/>
+<path d="M968.2,305.6 Q894.1,303.5 857.1,305.2 Q820.1,307.0 783.0,305.6 L746.0,304.2" stroke-width="3.2"/>
+<path d="M747.8,305.1 Q746.5,243.5 748.2,212.7 Q749.9,181.9 748.9,151.1 L747.8,120.3" stroke-width="3.2"/>
+<path d="M330.5,415.4 Q400.9,415.8 436.1,415.4 Q471.3,415.0 506.5,416.2 Q541.7,417.4 576.8,416.8 L612.0,416.1" stroke-width="1.76" opacity="0.5"/>
+<path d="M610.0,411.8 Q610.1,453.6 610.5,474.6 L610.9,495.5" stroke-width="1.76" opacity="0.5"/>
+<path d="M614.5,490.3 Q543.5,491.3 508.0,490.2 Q472.5,489.1 437.0,489.6 Q401.5,490.2 366.0,490.1 L330.5,490.0" stroke-width="1.76" opacity="0.5"/>
+<path d="M331.2,492.7 Q329.5,451.9 330.2,431.5 L330.9,411.1" stroke-width="1.76" opacity="0.5"/>
+<path d="M744.0,126.1 Q820.0,123.8 858.0,124.0 Q895.9,124.3 933.9,124.6 L971.9,125.0" stroke-width="1.76" opacity="0.5"/>
+<path d="M968.7,123.9 Q966.3,184.6 966.2,214.9 Q966.1,245.3 966.6,275.7 L967.1,306.0" stroke-width="1.76" opacity="0.5"/>
+<path d="M972.6,305.5 Q897.1,305.4 859.4,306.2 Q821.6,306.9 783.9,306.4 L746.2,305.9" stroke-width="1.76" opacity="0.5"/>
+<path d="M748.4,307.3 Q748.2,245.9 747.3,215.2 Q746.4,184.5 747.6,153.8 L748.8,123.1" stroke-width="1.76" opacity="0.5"/>
+</g>
+<text x="470" y="448" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1f1b16">Not a finding.</text>
+<text x="470" y="474" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#5b564d">Leave it alone.</text>
+<text x="858" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#14532d">A finding. Write down:</text>
+<text x="858" y="182" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f1b16">the standard it had to meet</text>
+<text x="858" y="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f1b16">the exact failing text</text>
+<text x="858" y="230" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f1b16">why it matters</text>
+<text x="858" y="254" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f1b16">what you checked</text>
+<text x="858" y="278" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f1b16">a concrete fix</text>
+</svg>
