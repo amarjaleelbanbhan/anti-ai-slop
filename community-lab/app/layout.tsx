@@ -22,6 +22,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <nav aria-label="Main">
             <Link href="/label">Case desk</Link>
             <Link href="/submit">Submit a text</Link>
+            {user ? <Link href="/mine">My submissions</Link> : null}
             <Link href="/explore">Explorer</Link>
             {isStaff ? <Link href="/staff">Staff</Link> : null}
             {user ? (

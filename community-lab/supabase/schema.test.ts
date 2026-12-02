@@ -288,6 +288,43 @@ describe("adjudication and export readiness", () => {
   });
 });
 
+describe("withdrawal by the submitter", () => {
+  it("lets a submitter see and withdraw their own text, from the open and approved states", async () => {
+    const open = await submit();
+    const done = await submit();
+    await approve(done);
+    for (const sid of [open, done]) await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    const mine = (await as(ALICE, () => db.query<{ status: string }>("select status from public.submissions where created_by = $1", [ALICE]))).rows;
+    expect(mine.map((r) => r.status)).toEqual(["withdrawn", "withdrawn"]);
+    expect((await as(null, () => db.query("select * from public.explorer()"))).rows).toHaveLength(0);
+  });
+
+  it("refuses a stranger, even for an approved record, and leaves it approved", async () => {
+    const sid = await submit();
+    await approve(sid);
+    await expect(as(CARA, () => db.query("select public.withdraw_submission($1)", [sid]))).rejects.toThrow(/only the submitter/);
+    expect((await as(null, () => db.query("select * from public.explorer()"))).rows).toHaveLength(1);
+  });
+
+  it("refuses an id that does not exist, the same way", async () => {
+    await expect(as(ALICE, () => db.query("select public.withdraw_submission($1)", ["99999999-0000-4000-8000-000000000000"]))).rejects.toThrow(/only the submitter/);
+  });
+
+  it("hides a withdrawn text from reviewers and drops it from the staff queue", async () => {
+    const sid = await submit();
+    await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    expect((await as(BOB, () => db.query("select id from public.submissions"))).rows).toHaveLength(0);
+    const queue = (await as(STAFF, () => db.query<{ submission_id: string }>("select submission_id from public.consensus_inputs_all()"))).rows;
+    expect(queue.map((r) => r.submission_id)).not.toContain(sid);
+  });
+
+  it("refuses annotations on a withdrawn text", async () => {
+    const sid = await submit();
+    await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    await expect(annotate(BOB, sid)).rejects.toThrow();
+  });
+});
+
 describe("staff queue and reports", () => {
   it("consensus_inputs_all is staff-only and covers open submissions, including ones with no votes", async () => {
     const withVotes = await submit();
