@@ -1,6 +1,6 @@
 {
   "name": "anti-ai-slop",
-  "version": "0.2.0",
+  "version": "0.3.3",
   "description": "Anti-AI-slop Agent Skill: guides agents to understand, plan, generate, inspect, verify, improve and honestly report work, and to review artifacts for evidence-backed quality failures without guessing AI authorship.",
   "author": { "name": "Amar Jaleel Banbhan" },
   "license": "Apache-2.0",
