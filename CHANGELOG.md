@@ -1,10 +1,20 @@
 # Changelog
 
-## [Unreleased] - 0.2.0-dev
+## [Unreleased]
+
+Versions: the plugin and the skill share one version (0.3.3 now). The project has no release yet.
 
 Entries are in the order the work happened. Counts inside an entry describe the repository at that time; later
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
+
+### Fixed (2026-12-03)
+- Community Lab: the Submit page promised that a text could be withdrawn at any time, but only staff could withdraw. There is now a
+  "My submissions" page with a withdraw button for the submitter, with database and unit tests.
+- `.claude-plugin/plugin.json` said 0.2.0 while the skill was 0.3.3; they now match, and a test keeps them matching.
+- CI actions moved from Node 20 releases to Node 24 releases (checkout 7.0.1, setup-python 7.1.0, setup-node 7.2.0) and are pinned to
+  commit hashes, with a test that fails on an unpinned action. Not yet confirmed on GitHub: that needs a CI run.
+- Status documents no longer say the Community Lab is deferred or that the Phase 1 report is the current status.
 
 ### Added (2026-12-02)
 - `docs/TUTORIAL.md` with real, run output; a hand-drawn logo and two diagrams in `docs/assets/`.
