@@ -193,7 +193,7 @@ Three pages, plus the account pages Django provides.
    - the decision radio group, tags from `taxonomy.json`, severity, rationale, evidence quote, suggested fix, and confidence;
    - a link to the annotation guide;
    - no vote counts before the reviewer votes.
-3. **Dataset Explorer:**
+3. **Dataset Explorer** (built; public reads go only through the `explorer()` database function, which returns a fixed set of columns and never an account id or private note):
    - a paginated, filterable table (domain, label, status, tag, version);
    - each record shows its vote distribution, agreement, disagreement level, and adjudication note.
 

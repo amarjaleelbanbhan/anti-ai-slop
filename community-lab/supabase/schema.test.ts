@@ -47,6 +47,15 @@ async function annotate(user: string, sid: string, fields: Record<string, unknow
     [sid, f.overall, f.severity, f.issue_tags, f.rationale, f.evidence_quotes, f.suggested_fix, f.confidence]));
 }
 
+// Staff adjudication helpers. Final labels must pass the same consistency rules as the dataset validator.
+const FINAL = {
+  slop: "2::smallint, array['generic_content'], '{\"specificity\": 3}'::jsonb, 'Names no feature or user, so a reader learns nothing from it.', array['unlock their full potential'], 'Say what the product does.'",
+  not_slop: "0::smallint, array[]::text[], '{\"specificity\": 0}'::jsonb, 'Specific, accurate and fits its purpose, so nothing needs fixing.', array[]::text[], null",
+};
+function approve(sid: string, label: "slop" | "not_slop" = "slop", notes = "Clear consensus with evidence.") {
+  return as(STAFF, () => db.query(`select public.adjudicate($1, 'approve', $2, $3, ${FINAL[label]})`, [sid, label, notes]));
+}
+
 beforeAll(async () => {
   // Build the migrated database once; each test starts from a copy of it.
   const base = new PGlite();
@@ -83,11 +92,10 @@ describe("submissions", () => {
       .rejects.toThrow(/permission denied/);
   });
 
-  it("anonymous visitors see only approved submissions", async () => {
+  it("anonymous visitors cannot read submissions directly", async () => {
     const sid = await submit();
-    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(0);
-    await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'Clear consensus with evidence.')", [sid]));
-    expect((await as(null, () => db.query("select id from public.submissions"))).rows).toHaveLength(1);
+    await approve(sid);
+    await expect(as(null, () => db.query("select id from public.submissions"))).rejects.toThrow(/permission denied/);
   });
 
   it("only the submitter or staff can withdraw, and withdrawn content is hidden from reviewers", async () => {
@@ -123,7 +131,9 @@ describe("annotations", () => {
     [{ severity: 1 }, /severity_matches_label/],
     [{ rationale: "too short" }, /rationale_min_words/],
     [{ suggested_fix: null }, /fix_required/],
-    [{ overall: "not_slop", severity: 0, issue_tags: ["generic_content"], suggested_fix: null, evidence_quotes: [] }, /no_tags_on_not_slop/],
+    [{ issue_tags: [] }, /tags_match_label/],
+    [{ overall: "insufficient_context", severity: null, suggested_fix: null, evidence_quotes: [] }, /tags_match_label/],
+    [{ overall: "not_slop", severity: 0, issue_tags: ["generic_content"], suggested_fix: null, evidence_quotes: [] }, /tags_match_label/],
   ])("rejects invalid annotation %j", async (fields, error) => {
     const sid = await submit();
     await expect(annotate(BOB, sid, fields)).rejects.toThrow(error);
@@ -157,26 +167,124 @@ describe("annotations", () => {
   });
 });
 
+describe("explorer", () => {
+  const explore = (user: string | null, args = "") => as(user, () => db.query<Record<string, unknown>>(`select * from public.explorer(${args})`));
+
+  async function approved(label = "slop", voters: [string, Record<string, unknown>][] = []) {
+    const sid = await submit();
+    for (const [u, f] of voters) await annotate(u, sid, f);
+    await approve(sid, label as "slop" | "not_slop");
+    return sid;
+  }
+
+  it("shows only approved records, to anonymous visitors too", async () => {
+    await submit(); // open, not approved
+    expect((await explore(null)).rows).toHaveLength(0);
+    const sid = await approved();
+    const rows = (await explore(null)).rows;
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: sid, final_label: "slop", adjudication_notes: "Clear consensus with evidence.", content: CONTENT });
+    expect((await explore(BOB)).rows).toHaveLength(1);
+  });
+
+  it("never returns an account id or the submitter's private notes", async () => {
+    await approved();
+    const cols = Object.keys((await explore(null)).rows[0]);
+    expect(cols).not.toContain("created_by");
+    expect(cols).not.toContain("submitter_reason");
+    expect(cols).not.toContain("permission_basis");
+    expect(cols).not.toContain("source_url");
+  });
+
+  it("reports the vote distribution without identifying voters, and ignores the submitter's own vote", async () => {
+    await approved("slop", [[BOB, {}], [CARA, { overall: "not_slop", severity: 0, issue_tags: [], evidence_quotes: [], suggested_fix: null }]]);
+    const row = (await explore(null)).rows[0];
+    expect(row).toMatchObject({ votes: { slop: 1, not_slop: 1 }, voters: 2 });
+    expect(Number(row.top_share)).toBe(0.5);
+  });
+
+  it("filters by domain and label, and caps the page size", async () => {
+    await approved("slop");
+    await approved("not_slop");
+    expect((await explore(null, "p_label => 'not_slop'")).rows).toHaveLength(1);
+    expect((await explore(null, "p_domain => 'research_summary'")).rows).toHaveLength(0);
+    expect((await explore(null, "p_limit => 1")).rows).toHaveLength(1);
+    expect((await explore(null, "p_limit => 1000")).rows.length).toBeLessThanOrEqual(50);
+    const count = await as(null, () => db.query<{ n: number }>("select public.explorer_count()::int as n"));
+    expect(count.rows[0].n).toBe(2);
+  });
+
+  it("drops a record once it is withdrawn", async () => {
+    const sid = await approved();
+    await as(ALICE, () => db.query("select public.withdraw_submission($1)", [sid]));
+    expect((await explore(null)).rows).toHaveLength(0);
+  });
+
+  it("cannot be bypassed through the other staff functions", async () => {
+    await expect(as(null, () => db.query("select * from public.consensus_inputs($1)", [ALICE]))).rejects.toThrow(/permission denied/);
+    await expect(as(null, () => db.query("select * from public.vote_summary($1)", [ALICE]))).rejects.toThrow(/permission denied/);
+  });
+});
+
 describe("staff functions", () => {
   it("only staff can adjudicate or read consensus inputs, and every adjudication is audited", async () => {
     const sid = await submit();
     await annotate(BOB, sid);
-    await expect(as(BOB, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'I approve my own vote.')", [sid]))).rejects.toThrow(/only staff/);
+    await expect(as(BOB, () => db.query(`select public.adjudicate($1, 'approve', 'slop', 'I approve my own vote.', ${FINAL.slop})`, [sid]))).rejects.toThrow(/only staff/);
     await expect(as(BOB, () => db.query("select * from public.consensus_inputs($1)", [sid]))).rejects.toThrow(/only staff/);
     const inputs = (await as(STAFF, () => db.query<{ by_submitter: boolean; has_evidence: boolean }>("select * from public.consensus_inputs($1)", [sid]))).rows;
     expect(inputs).toMatchObject([{ by_submitter: false, has_evidence: true }]);
-    await as(STAFF, () => db.query("select public.adjudicate($1, 'approve', 'slop', 'Clear consensus with evidence.')", [sid]));
+    await approve(sid);
     expect((await as(STAFF, () => db.query("select action from public.audit_log"))).rows).toEqual([{ action: "adjudicate" }]);
     expect((await as(BOB, () => db.query("select action from public.audit_log"))).rows).toHaveLength(0);
   });
 
   it("approval requires a final label", async () => {
     const sid = await submit();
-    await expect(as(STAFF, () => db.query("select public.adjudicate($1, 'approve', null, 'Missing the final label.')", [sid]))).rejects.toThrow(/approve_needs_label/);
+    await expect(as(STAFF, () => db.query(`select public.adjudicate($1, 'approve', null, 'Missing the final label.', ${FINAL.slop})`, [sid]))).rejects.toThrow(/final labels invalid|approve_needs_label/);
   });
 
   it("nobody can make themselves staff through the API", async () => {
     await expect(as(BOB, () => db.query("insert into public.staff (user_id) values ($1)", [BOB]))).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("adjudication and export readiness", () => {
+  const call = (user: string, args: string, params: unknown[]) => as(user, () => db.query(`select public.adjudicate(${args})`, params));
+  const GOOD = "'Names no feature or user, so a reader learns nothing.'";
+
+  it.each([
+    ["slop with no dimension of 2 or more", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array['generic_content'], '{"specificity": 1}'::jsonb, ${GOOD}, array[]::text[], 'Fix it.'`, /at least one dimension score of 2/],
+    ["slop with wrong severity", `$1, 'approve', 'slop', 'ok notes here', 1::smallint, array['generic_content'], '{"specificity": 3}'::jsonb, ${GOOD}, array[]::text[], 'Fix it.'`, /slop requires severity 2 or 3/],
+    ["slop with no tags", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array[]::text[], '{"specificity": 3}'::jsonb, ${GOOD}, array[]::text[], 'Fix it.'`, /at least one issue tag/],
+    ["unknown dimension", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array['generic_content'], '{"vibes": 3}'::jsonb, ${GOOD}, array[]::text[], 'Fix it.'`, /unknown dimension vibes/],
+    ["short rationale", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array['generic_content'], '{"specificity": 3}'::jsonb, 'too short', array[]::text[], 'Fix it.'`, /at least 8 words/],
+    ["slop with no fix", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array['generic_content'], '{"specificity": 3}'::jsonb, ${GOOD}, array[]::text[], null`, /suggested fix is required/],
+    ["evidence not in content", `$1, 'approve', 'slop', 'ok notes here', 2::smallint, array['generic_content'], '{"specificity": 3}'::jsonb, ${GOOD}, array['not in the text'], 'Fix it.'`, /not an exact substring/],
+    ["not_slop with a high dimension score", `$1, 'approve', 'not_slop', 'ok notes here', 0::smallint, array[]::text[], '{"specificity": 2}'::jsonb, 'Specific, accurate and fits its purpose, so nothing needs fixing.', array[]::text[], null`, /not_slop cannot have a dimension score of 2/],
+  ])("rejects an approval with %s", async (_name, args, error) => {
+    const sid = await submit();
+    await expect(call(STAFF, args as string, [sid])).rejects.toThrow(error as RegExp);
+    expect((await as(STAFF, () => db.query("select status from public.submissions where id = $1", [sid]))).rows).toEqual([{ status: "open" }]);
+  });
+
+  it("stores the final labels in full when valid", async () => {
+    const sid = await submit();
+    await approve(sid);
+    const row = (await as(STAFF, () => db.query<Record<string, unknown>>("select * from public.adjudications"))).rows[0];
+    expect(row).toMatchObject({ final_label: "slop", final_severity: 2, final_tags: ["generic_content"], final_dimensions: { specificity: 3 }, final_evidence: ["unlock their full potential"] });
+  });
+
+  it("a reject or a needs-more-votes decision needs no final labels", async () => {
+    const sid = await submit();
+    await call(STAFF, "$1, 'needs_more_votes', null, 'Only two reviewers so far.'", [sid]);
+    await call(STAFF, "$1, 'reject', null, 'Not enough agreement to keep.'", [sid]);
+    expect((await as(STAFF, () => db.query("select status from public.submissions where id = $1", [sid]))).rows).toEqual([{ status: "rejected" }]);
+  });
+
+  it("submissions are English only", async () => {
+    await expect(as(ALICE, () => db.query(`insert into public.submissions (content, domain, purpose, rights, permission_basis, consent_public_display, consent_dataset_use, language)
+      values ($1, 'marketing_copy', 'Some purpose text', 'owns_content', 'I wrote this myself.', true, true, 'fr')`, [CONTENT]))).rejects.toThrow(/language/);
   });
 });
 

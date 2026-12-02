@@ -104,7 +104,11 @@ export function validateAnnotation(form: FormData, content: string): { ok: true;
   if (words(rationale) < POLICY.MIN_RATIONALE_WORDS) errors.rationale = `Explain your verdict in at least ${POLICY.MIN_RATIONALE_WORDS} words: the standard, what failed, why it matters.`;
   if (!(CONFIDENCE as readonly string[]).includes(confidence)) errors.confidence = "Say how sure you are.";
   if (tags.some((t) => !TAG_NAMES.includes(t))) errors.issue_tags = "Unknown problem tag.";
-  if (overall === "not_slop" && tags.length) errors.issue_tags = "A text with no problem should have no problem tags.";
+  // Same rule as the database and tools/dataset/validate_dataset.py: tags go with a problem verdict, and only with one.
+  if ((overall === "slop" || overall === "borderline") && !tags.length) errors.issue_tags = "Pick at least one problem tag for this verdict.";
+  if ((overall === "not_slop" || overall === "insufficient_context" || overall === "out_of_scope") && tags.length) {
+    errors.issue_tags = "Problem tags belong only with a \"partly\" or \"fails its purpose\" verdict.";
+  }
   if (quote && !content.includes(quote)) errors.evidence_quote = "The quote must be copied exactly from the text.";
   if ((overall === "slop" || overall === "borderline") && !fix) errors.suggested_fix = "Say how the text could be fixed.";
 

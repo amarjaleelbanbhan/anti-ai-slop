@@ -4,15 +4,16 @@ A small web app for people to submit real texts with their permission, and for r
 independently. Approved records go into the dataset through the existing Python validator. The design is in
 [`docs/COMMUNITY-LAB-ARCHITECTURE.md`](../docs/COMMUNITY-LAB-ARCHITECTURE.md).
 
-**Status: stages 1–3 of 7.**
+**Status: stages 1–5 of 7.**
 
 | Part | State |
 |---|---|
 | Database schema, constraints, Row Level Security, staff functions (`supabase/migrations/`) | Written and tested in PGlite, an in-process Postgres. **Not yet applied to a real Supabase project** |
 | Consensus policy (`lib/consensus.ts`) | Written and tested on the design's worked cases |
 | Sign-in, sign-up, sign-out; Submit page; Case desk (review page with ranks, streak and badges) | Built. Forms, validation and the game layer are unit-tested. **Never run against a real Supabase project** |
-| Explorer, staff pages | Not built |
-| Python export to `data/releases/` | Not built |
+| Explorer (`/explore`, public, approved records only, via the `explorer()` database function) | Built. Tested in PGlite; the page itself has only been build-checked |
+| Staff pages | Not built |
+| Python export to `data/releases/` (`tools/lab/export_release.py`) | Built. Tested end to end through the existing dataset tools with fake rows; **never run against a real Supabase project** |
 | Deployment | Not done. The maintainer creates the Supabase and Vercel projects |
 
 ## Stack
@@ -37,12 +38,12 @@ npm ci
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-`npm test` includes 21 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
+`npm test` includes 40 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
 (`supabase/test-stub.sql`) and act as signed-in users, so RLS policies are exercised. The first start of PGlite is slow
 on a busy machine, so the test timeouts are generous (`vitest.config.ts`).
 
 ## What has and has not been checked
-- **Checked:** lint, types, 66 unit and database tests, a clean production build, and a smoke test of a built copy
+- **Checked:** lint, types, 89 unit and database tests (plus 22 Python tests for the export), a clean production build, and a smoke test of a built copy
   with a deliberately unreachable Supabase URL. The home, sign-in and sign-up pages rendered, and the Case desk and
   Submit pages redirected to `/login`, so they fail closed when the backend is unavailable.
 - **Not checked:** anything against a real Supabase project (sign-up emails, real sessions, RLS as Supabase applies it,
@@ -54,6 +55,21 @@ on a busy machine, so the test timeouts are generous (`vitest.config.ts`).
 3. `npm run dev`.
 
 Staff accounts are made by inserting a user's id into `public.staff` in the SQL editor. No page does this.
+
+## Exporting a release
+Run on the maintainer's own machine, never in CI or the app, because it needs the service-role key:
+
+```powershell
+$env:SUPABASE_URL = "https://<project>.supabase.co"
+$env:SUPABASE_SERVICE_ROLE_KEY = "<service-role key>"   # environment only, never a command-line argument
+$env:EXPORT_PSEUDONYM_SALT = "<a secret string; keep it the same for every release>"
+python tools/lab/export_release.py --version 0.2.0
+```
+
+It exports only approved records that have two or more independent annotators and a clear right to redistribute
+them. It builds the release in a `.partial` folder, runs `deduplicate`, `build_splits`, `validate_dataset` and
+`report_dataset`, and only renames the folder if all of them pass. Skipped submissions are listed with a reason in
+`export-report.json`. Annotators appear only as pseudonyms. See the docstring in the script for the full rules.
 
 ## Keys
 Only the project URL and the public (anon or publishable) key ever go in the app (`.env.local`, which git ignores).

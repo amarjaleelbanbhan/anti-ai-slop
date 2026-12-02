@@ -66,7 +66,7 @@ export function VoteForm({ submissionId, content }: { submissionId: string; cont
       <Err text={errors.evidence_quote} />
 
       <details>
-        <summary>Problem tags (optional)</summary>
+        <summary>Problem tags (required for &quot;partly&quot; and &quot;fails its purpose&quot;, otherwise leave empty)</summary>
         <fieldset>
           <legend>Pick any that apply</legend>
           {Object.entries(TAGS).map(([tag, t]) => (

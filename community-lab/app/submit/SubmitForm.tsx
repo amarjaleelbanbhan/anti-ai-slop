@@ -27,7 +27,7 @@ export function SubmitForm() {
     <form action={action} noValidate>
       <div className="notice">
         <strong>Before you submit:</strong> do not paste personal data, passwords, keys, confidential business
-        information or private conversations. Obvious secrets are blocked. Only text you may legally share belongs here.
+        information or private conversations. Obvious secrets are blocked. Only text you may legally share belongs here. English texts only for now.
       </div>
       {state?.formError ? <p className="error" role="alert">{state.formError}</p> : null}
 
