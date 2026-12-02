@@ -1,0 +1,2 @@
+$ pytest tests/test_dates.py
+14 passed, 2 failed (test_leap_day, test_week_53)

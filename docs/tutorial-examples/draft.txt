@@ -1,0 +1,1 @@
+Spaced practice improves long-term retention (https://doi.org/10.1016/S0140-6736(20)30183-5). A later review reported larger gains (doi 10.9999/spacing.2026.001), and detector bias is well documented (arXiv:2304.02819).
