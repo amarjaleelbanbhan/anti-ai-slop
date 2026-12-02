@@ -6,6 +6,9 @@ Entries are in the order the work happened. Counts inside an entry describe the 
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
 
+### Added (2026-12-02)
+- `docs/TUTORIAL.md` with real, run output; a hand-drawn logo and two diagrams in `docs/assets/`.
+
 ### Added (2026-12-01, branch `phase-1/core-completion`)
 - `tools/checks/evidence.py`: checks structured verification records. A "verified" claim needs a command, exit code 0,
   and output found in a saved file. It does not judge natural-language truth.

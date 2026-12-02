@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.svg" alt="Anti-AI-Slop logo: a hand-drawn person holding a magnifying glass with a check mark in it" width="160"></p>
+
 # Anti-AI-Slop
 
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
@@ -74,6 +76,7 @@ link elsewhere is official.
 
 ## Project documents
 
+- [docs/TUTORIAL.md](docs/TUTORIAL.md): how to use the skill, the two checkers and the pattern list, with real output.
 - [docs/EVALUATION-REPORT.md](docs/EVALUATION-REPORT.md): skill evaluation status and results.
 - [knowledge-base/COVERAGE.md](knowledge-base/COVERAGE.md): what exists for each slop category (guidance, patterns, data, detection).
 - [docs/MISSING-CATEGORY-ANALYSIS.md](docs/MISSING-CATEGORY-ANALYSIS.md) and [docs/DATASET-TRACKS.md](docs/DATASET-TRACKS.md): scope gaps, and the multi-track data plan.
