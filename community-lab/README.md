@@ -10,7 +10,7 @@ independently. Approved records go into the dataset through the existing Python 
 |---|---|
 | Database schema, constraints, Row Level Security, staff functions (`supabase/migrations/`) | Written and tested in PGlite, an in-process Postgres. **Not yet applied to a real Supabase project** |
 | Consensus policy (`lib/consensus.ts`) | Written and tested on the design's worked cases |
-| Sign-in, sign-up, sign-out; Submit page; Case desk (review page with ranks, streak and badges) | Built. Forms, validation and the game layer are unit-tested. **Never run against a real Supabase project** |
+| Sign-in, sign-up, sign-out; Submit page; My submissions (a submitter can withdraw a text); Case desk (review page with ranks, streak and badges) | Built. Forms, validation and the game layer are unit-tested. **Never run against a real Supabase project** |
 | Explorer (`/explore`, public, approved records only, via the `explorer()` database function) | Built. Tested in PGlite; the page itself has only been build-checked |
 | Staff pages (`/staff`: queue ordered by consensus state, case view with all votes, adjudication form, reports) and a report form on the Case desk | Built. Form parsing and queue ordering are unit-tested, and the database functions are tested in PGlite. The pages are build-checked only |
 | Python export to `data/releases/` (`tools/lab/export_release.py`) | Built. Tested end to end through the existing dataset tools with fake rows; **never run against a real Supabase project** |
@@ -38,12 +38,12 @@ npm ci
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-`npm test` includes 52 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
+`npm test` includes 57 database tests: they run the migration in PGlite against a stub of Supabase's `auth` schema
 (`supabase/test-stub.sql`) and act as signed-in users, so RLS policies are exercised. The first start of PGlite is slow
 on a busy machine, so the test timeouts are generous (`vitest.config.ts`).
 
 ## What has and has not been checked
-- **Checked:** lint, types, 120 unit and database tests (plus 22 Python tests for the export), a clean production build, and a smoke test of a built copy
+- **Checked:** lint, types, 134 unit and database tests (plus 22 Python tests for the export), a clean production build, and a smoke test of a built copy
   with a deliberately unreachable Supabase URL. The home, sign-in and sign-up pages rendered, and the Case desk and
   Submit pages redirected to `/login`, so they fail closed when the backend is unavailable.
 - **Not checked:** anything against a real Supabase project (sign-up emails, real sessions, RLS as Supabase applies it,

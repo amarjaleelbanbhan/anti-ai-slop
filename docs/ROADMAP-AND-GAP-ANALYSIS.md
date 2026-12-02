@@ -1,8 +1,8 @@
 # Roadmap and gap analysis
 
-Current as of 2026-12-01 (branch `phase-1/core-completion`). The status of Phase 1 as a whole is in
-`docs/PHASE-1-COMPLETION-REPORT.md`. Older status documents (`PROJECT-REALITY-AUDIT.md`,
-`INDEPENDENT-TECHNICAL-AUDIT.md`) are historical snapshots.
+Current as of 2026-12-03. The Phase 1 report of 2026-12-01 (`docs/PHASE-1-COMPLETION-REPORT.md`) is a historical
+snapshot; its evidence logs are in `docs/evidence/phase-1/`. Older status documents (`PROJECT-REALITY-AUDIT.md`,
+`INDEPENDENT-TECHNICAL-AUDIT.md`) are historical snapshots too.
 
 ## 1. Critical correctness and security
 | Gap | Status |
@@ -79,9 +79,14 @@ is not planned for Phase 1.
   sessions, not by human annotators. Its rule-accuracy figures are measured against those labels, so they are not
   independently verified ground truth.
 
-## Phase 2 (deferred)
-- **Community Lab** (submit, label, dataset explorer, consensus engine): designed in
-  `docs/COMMUNITY-LAB-ARCHITECTURE.md`; not to be built until the core milestones above are complete and released.
+## Phase 2: Community Lab (written, not deployed)
+- All seven stages in `docs/COMMUNITY-LAB-ARCHITECTURE.md` section 10 are written and tested in an emulated
+  database (merged 2026-12-02).
+- **Open:** deploy it (the maintainer's Supabase and Vercel accounts), test the pages in a real browser, and run a
+  keyboard and screen-reader pass. The steps are in `community-lab/DEPLOY.md`.
+- **Known gaps:** a password-reset page, per-IP limits, and tooling to take down a record from a published release.
+- It is the planned second route to real data. Milestone 1 above does not wait for it, because the spreadsheet route
+  works now.
 
 ## Deliberately not planned
 - AI-authorship detection as a product feature.

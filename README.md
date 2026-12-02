@@ -5,11 +5,11 @@
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
 uses it, relies on it, and maintains it.
 
-**Status: early, pre-release (v0.2.0-dev).** The data tooling and the two deterministic checkers are tested. The
+**Status: early, pre-release (plugin and skill 0.3.3).** The data tooling and the two deterministic checkers are tested. The
 Agent Skill is format-valid and has been smoke-tested, but there is no proof that it improves agent output. The
 dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been trained. Read
-[docs/limitations.md](docs/limitations.md) before relying on anything here; the current status is in
-[docs/PHASE-1-COMPLETION-REPORT.md](docs/PHASE-1-COMPLETION-REPORT.md).
+[docs/limitations.md](docs/limitations.md) before relying on anything here; the evaluation results are in
+[docs/EVALUATION-REPORT.md](docs/EVALUATION-REPORT.md).
 
 ## What "slop" means here
 
@@ -35,6 +35,7 @@ Every finding must state the standard, what failed, why it matters, and the evid
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
 | Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
 | Training notebook | [`notebooks/colab_train_text_baseline.ipynb`](notebooks/colab_train_text_baseline.ipynb) | Prepared. Its data gate stops it on the pilot data (confirmed on Colab). The training cells have run only on a fake test fixture |
+| Community Lab | [`community-lab/`](community-lab/README.md) | A web app for submitting texts and reviewing them independently (Next.js and Supabase). All 7 planned stages are written and tested in an emulated database. **Not deployed, and never run against a real Supabase project** |
 | Academic-writing plugin (separate, Apache-2.0, by the same author) | [`academic-writing-plugin/`](academic-writing-plugin/README.md) | Published with an added `LICENSE` and a one-line README path fix; `claude plugin validate` passes |
 | Detection design and output contract | [`docs/DETECTION-ENGINE.md`](docs/DETECTION-ENGINE.md), `tools/model/validate_prediction.py` | Design plus contract validator; no engine yet |
 
@@ -81,7 +82,7 @@ link elsewhere is official.
 - [knowledge-base/COVERAGE.md](knowledge-base/COVERAGE.md): what exists for each slop category (guidance, patterns, data, detection).
 - [docs/MISSING-CATEGORY-ANALYSIS.md](docs/MISSING-CATEGORY-ANALYSIS.md) and [docs/DATASET-TRACKS.md](docs/DATASET-TRACKS.md): scope gaps, and the multi-track data plan.
 
-- [docs/PHASE-1-COMPLETION-REPORT.md](docs/PHASE-1-COMPLETION-REPORT.md): current status, evidence, and what is blocked.
+- [docs/PHASE-1-COMPLETION-REPORT.md](docs/PHASE-1-COMPLETION-REPORT.md): the Phase 1 report of 2026-12-01, a historical snapshot, with its evidence logs.
 - [docs/PROJECT-REALITY-AUDIT.md](docs/PROJECT-REALITY-AUDIT.md) and [docs/INDEPENDENT-TECHNICAL-AUDIT.md](docs/INDEPENDENT-TECHNICAL-AUDIT.md): historical audits (2026-11-30).
 - [docs/ROADMAP-AND-GAP-ANALYSIS.md](docs/ROADMAP-AND-GAP-ANALYSIS.md): prioritised gaps and the next milestone.
 - [docs/INTEGRATION-ARCHITECTURE.md](docs/INTEGRATION-ARCHITECTURE.md): how the components fit, including the separate academic-writing plugin.

@@ -1,8 +1,8 @@
 # Building the first human-reviewed dataset (Milestone 1)
 
 This is how the project gets from a synthetic pilot to data the training notebook will accept. It costs nothing: a
-spreadsheet program (LibreOffice Calc, Google Sheets, or Excel), Python, and this repository. No web app is involved;
-the Community Lab is Phase 2.
+spreadsheet program (LibreOffice Calc, Google Sheets, or Excel), Python, and this repository. No web app is involved.
+The Community Lab (`community-lab/`) is written but not deployed; once it is, it will be a second route to the same result.
 
 Target, from the notebook's data gate (`docs/colab-training.md` §6):
 
