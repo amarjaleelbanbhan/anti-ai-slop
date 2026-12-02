@@ -4,7 +4,7 @@ description: Use when the user asks whether something is slop, generic, AI-sound
 license: Apache-2.0
 metadata:
   version: "0.3.3"
-  status: "draft; format-validated; no general improvement shown. Official eval 2026-12-01 (clean baseline) - loads in 5 of 15 cases; abstention rule (0.3.3) passed 2/3 vs 0/3 without on one case. See docs/EVALUATION-REPORT.md"
+  status: "draft; format-validated; no general improvement shown. Official eval (clean baseline): loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
 ---
 
 # Anti-AI-slop

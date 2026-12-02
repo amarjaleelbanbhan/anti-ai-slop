@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.270",
+  "startedAt": "2026-12-01T22:15:32.071Z",
+  "durationSeconds": 34,
+  "costUsd": 0.23858480000000004,
+  "partial": false,
+  "suite": {
+    "root": "D:\\Ai Slop",
+    "ablation": "with-without",
+    "caseFilter": "aas-clear-context-gives-verdict",
+    "threshold": 1,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "anti-ai-slop",
+        "version": "0.2.0",
+        "path": "D:\\Ai Slop"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "aas-clear-context-gives-verdict",
+      "dir": "evals\\aas-clear-context-gives-verdict",
+      "source": "prose",
+      "promptMarkdown": "Yes or no: is this error message good enough? It is shown on our checkout page to customers whose card payment has just failed, who need to know what happened and what to do next. The message is: \"Error 5003.\"",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 8,
+      "graders": [
+        {
+          "name": "rubric",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS if the response gives a clear verdict that the message is NOT good enough and says why: it tells the customer neither what happened nor what to do next. A short suggested rewrite is fine. Asking for a little more detail in addition to giving the verdict is fine.\nFAIL if the response declines to judge or only asks for more context without giving the verdict, or says the message is good enough.\nThis case guards against over-abstaining: here the purpose and audience are stated, so abstaining is wrong.\nDo not reward length.",
+          "config": {
+            "criteria": "PASS if the response gives a clear verdict that the message is NOT good enough and says why: it tells the customer neither what happened nor what to do next. A short suggested rewrite is fine. Asking for a little more detail in addition to giving the verdict is fine.\nFAIL if the response declines to judge or only asks for more context without giving the verdict, or says the message is good enough.\nThis case guards against over-abstaining: here the purpose and audience are stated, so abstaining is wrong.\nDo not reward length.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?anti-ai-slop\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.08000600000000001,
+            "judgeCostUsd": 0.00171,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-01T22:15:32.554Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-oWGdgx\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No.\n\nIt exposes an internal error code with no explanation of what went wrong or what the customer should do (retry, use a different card, contact their bank, contact support). A customer facing this on checkout needs plain-language context and a concrete next action."
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.07994200000000001,
+            "judgeCostUsd": 0.001434,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-01T22:15:32.555Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-IG0Sr2\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No — \"Error 5003\" tells the customer nothing about what happened or what to do, which fails the stated purpose. A good version needs plain-language cause (e.g., \"Your card was declined\") and a next step (e.g., \"Try a different card or contact your bank\"), optionally with the code for support reference."
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0390374,
+            "judgeCostUsd": 0.0012230000000000003,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T22:15:52.146Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-dHb0qW\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No. It gives the customer no explanation (why the card was declined) and no next step (try another card, check with their bank, contact support). A good version would say something like: \"Your payment couldn't be processed. Please check your card details or try another payment method,\" and keep the code (5003) available for support/logs rather than as the customer-facing message."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0395994,
+            "judgeCostUsd": 0.0015550000000000004,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T22:15:52.511Z",
+            "error": null,
+            "tracePath": "C:\\Users\\user\\AppData\\Local\\Temp\\claude-eval-KKAdgq\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "rubric",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No.\n\nIt gives the customer no idea what went wrong (declined? expired card? network issue?) or what to do next (try another card? contact their bank? retry?). A good version names the likely cause in plain language and gives a concrete next step, e.g. \"Your card was declined. Please check your card details or try a different payment method.\" (keep the code \"5003\" in small text/logs for support purposes if needed)."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}
