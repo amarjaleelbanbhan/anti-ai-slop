@@ -9,7 +9,7 @@ What the project's position rests on. Each claim below names its source ID from
 - **[Secondary]:** an unverified lead;
 - **[Project]:** a project recommendation.
 
-Research snapshot: 2026-11-30.
+Research snapshot: 2026-11-30; fingerprint and detector evidence updated 2026-12-08.
 
 ## 1. What slop is
 - **[Opinion, S01]** A 2026 Comment in *Nature Human Behaviour* argues that "slop" is partly a social judgement:
@@ -29,9 +29,9 @@ Research snapshot: 2026-11-30.
   framework, not a settled definition.
 
 ## 2. Why authorship is not the target
-- **[Research, S16]** Liang et al. (2023) report that GPT detectors consistently misclassify non-native English
-  writing as AI-generated. This was verified from the arXiv abstract. The often-quoted 61.3% TOEFL figure was not
-  on that page and is unverified here.
+- **[Research, S16]** Liang et al. (2023) found that seven tested GPT detectors averaged a 61.3% false-positive
+  rate on 91 human-written TOEFL essays. This is a result for that sample and those tools, not a current or
+  universal detector error rate.
 - **[Research, S17]** Weber-Wulff et al. (2023) tested 14 detection tools and found all below 80% accuracy and
   weak on edited or paraphrased AI text. This is from search results quoting the publisher page.
 - **[Research, S09]** Pew's 2026 analysis of about 490,000 pages used a detector to estimate population-level AI
@@ -40,6 +40,9 @@ Research snapshot: 2026-11-30.
   the page was not opened.
 - **[Project]** Consequence: the dataset keeps `origin` separate from the quality label. Training never uses
   origin. Word, punctuation, and design-trend lists are review prompts, never labels or features.
+
+- **[Research, S35–S40; Project]** See [AI fingerprints](docs/AI-FINGERPRINTS.md) for evidence on style,
+  provenance and code-origin detection, with practical review checks and false-positive controls.
 
 ## 3. Communities differ
 - **[Research, S14]** Lloyd et al. (CHI 2025) analysed rules in more than 300,000 subreddits. AI rules are most
@@ -79,7 +82,7 @@ These are **[Secondary]** and were not used as evidence:
   sources are unnamed, so redistribution rights cannot be established.
 
 ## Open research tasks
-1. Open S01, S04, S05, and S06 at the publisher and confirm their metadata and claims.
+1. Open S01, S04, and S05 at the publisher and confirm their metadata and claims.
 2. Read the S08 taxonomy and map it to the `COD-`/`TST-` patterns.
 3. Verify the prevalence and incident leads in S19 and S20 that the project wants to cite.
 4. Find licensed, human-written and human-labelled text with quality annotations, for the dataset.
