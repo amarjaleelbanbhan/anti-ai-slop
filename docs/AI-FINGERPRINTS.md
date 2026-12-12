@@ -183,6 +183,13 @@ See [the evidence policy](../RESEARCH.md#2-why-authorship-is-not-the-target) and
 
 ## How to use this in Anti-AI-Slop
 
+The [writing checklist](../skills/anti-ai-slop/references/writing.md#review-checklist) adapts the
+reusable-review idea from [Max | AI Everyday's reel](https://www.instagram.com/reel/Dg07Tf7uoBH/)
+(reviewed 2026-12-12). The reel's source, [Wikipedia's editor guide](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing),
+describes observations from one editing community. It can suggest where to look, but cannot validate
+a finding or establish who wrote the text. The bundled checklist needs neither link to run.
+
+
 1. Record the artifact and intended standard. Point to the exact passage, source, failing case, or diff.
 2. Separate the observation from the inference. A pattern can prompt review; record a quality finding only when there is a material failure and evidence. If evidence is missing, mark it unverified.
 3. Suggest the smallest correction that restores the artifact's purpose. Do not rewrite merely to sound less like a model.
