@@ -45,8 +45,21 @@ Copy-Item -Recurse anti-ai-slop\skills\anti-ai-slop $HOME\.claude\skills\
 Copy the folder to `<your-project>/.claude/skills/anti-ai-slop/` and commit it.
 
 ## Claude Code: as a plugin
-This repository is a plugin (`.claude-plugin/plugin.json`). From a clone, run `claude plugin install <path-to-clone>`.
-This is untested here; see Anthropic's plugin docs for marketplace installs.
+
+Install from this project's GitHub-hosted marketplace (Claude Code 2.1.292 or newer for the single command):
+
+```sh
+claude plugin install anti-ai-slop --marketplace amarjaleelbanbhan/anti-ai-slop
+```
+
+Alternatively:
+
+```sh
+claude plugin marketplace add amarjaleelbanbhan/anti-ai-slop
+claude plugin install anti-ai-slop@amarjaleelbanbhan-tools
+```
+
+This is the project's own marketplace, not a listing in Anthropic's curated directory. See the [Claude Code publishing guide](https://code.claude.com/docs/en/plugins/create-marketplace) for how marketplace updates work.
 
 ## claude.ai (unverified)
 Anthropic's docs say custom skills are uploaded as a zip in settings on paid plans with code execution enabled.

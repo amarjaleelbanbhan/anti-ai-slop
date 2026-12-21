@@ -5,7 +5,7 @@
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
 uses it, relies on it, and maintains it.
 
-**Status: early, pre-release (plugin and skill 0.3.3).** The data tooling and the two deterministic checkers are tested. The
+**Status: early, pre-release (plugin and skill 0.3.4).** The data tooling and the two deterministic checkers are tested. The
 Agent Skill is format-valid and has been smoke-tested, but there is no proof that it improves agent output. The
 dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been trained. Read
 [docs/limitations.md](docs/limitations.md) before relying on anything here; the evaluation results are in
@@ -58,6 +58,14 @@ Install the skill: see [docs/installation.md](docs/installation.md). Claude Code
 Claude Code plugin (`.claude-plugin/plugin.json`).
 
 For PDFs, slides, and educational visuals, see the [document design standards](skills/anti-ai-slop/references/document-design.md) and [reported design failures](docs/DOCUMENT-DESIGN-EVIDENCE.md). The [install guide](docs/installation.md#install-with-the-skills-cli) covers the skills CLI and Claude Code.
+
+Install from the project's Claude Code marketplace (not Anthropic’s curated listing):
+
+```sh
+claude plugin install anti-ai-slop --marketplace amarjaleelbanbhan/anti-ai-slop
+```
+
+See [maintainer reports on review burden](docs/REVIEW-BURDEN-EVIDENCE.md) for a separate community example.
 
 ## Contributing
 
