@@ -1,0 +1,14 @@
+{
+  "name": "amarjaleelbanbhan-tools",
+  "owner": {
+    "name": "Amar Jaleel Banbhan"
+  },
+  "plugins": [
+    {
+      "name": "anti-ai-slop",
+      "source": "./",
+      "description": "Review artifacts against their purpose, with evidence-backed document and visual design checks."
+    }
+  ],
+  "description": "Evidence-led review skills maintained by Amar Jaleel."
+}
