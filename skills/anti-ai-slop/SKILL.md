@@ -1,6 +1,6 @@
 ---
 name: anti-ai-slop
-description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, research summary, citations); asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
+description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
   version: "0.3.3"
@@ -127,6 +127,7 @@ Rules:
 - Images, video, audio, music: [references/multimodal-content.md](references/multimodal-content.md)
 - Business, marketing, proposals, financial content: [references/business-and-marketing.md](references/business-and-marketing.md)
 - Lessons, quizzes, student work: [references/education.md](references/education.md)
+- PDFs, slides, revision sheets, reports, infographics and diagrams: [references/document-design.md](references/document-design.md)
 - Social posts, SEO, publishing, wikis: [references/publishing-and-social.md](references/publishing-and-social.md)
 - Your own actions as an agent (tools, delegation, reporting): [references/agents-and-automation.md](references/agents-and-automation.md)
 - Datasets, labels, ML evaluation: [references/data-and-ml.md](references/data-and-ml.md)
