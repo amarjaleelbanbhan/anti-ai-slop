@@ -57,6 +57,8 @@ Install the skill: see [docs/installation.md](docs/installation.md). Claude Code
 `~/.claude/skills/<name>/` (personal) or `.claude/skills/<name>/` (project). This repository is also a
 Claude Code plugin (`.claude-plugin/plugin.json`).
 
+For PDFs, slides, and educational visuals, see the [document design standards](skills/anti-ai-slop/references/document-design.md) and [reported design failures](docs/DOCUMENT-DESIGN-EVIDENCE.md). The [install guide](docs/installation.md#install-with-the-skills-cli) covers the skills CLI and Claude Code.
+
 ## Contributing
 
 Patterns, counterexamples, research, annotated examples, and domain checks are all welcome. Start with

@@ -13,6 +13,22 @@ dependencies.
 | `claude plugin eval . --case "aas-*"` | **Not run**: the CLI was not logged in (`claude auth status`: `loggedIn: false`, checked again 2026-12-01). A different, agent-arm method was used for smoke tests; see `docs/EVALUATION-REPORT.md` |
 | claude.ai upload, Skills API, other agents | **Not tested** |
 
+## Install with the skills CLI
+
+The [skills CLI](https://www.skills.sh/docs/cli) can discover the skill from this public repository. To preview the available skills without installing them:
+
+```sh
+npx skills add amarjaleelbanbhan/anti-ai-slop --list
+```
+
+To install this skill only, run:
+
+```sh
+npx skills add amarjaleelbanbhan/anti-ai-slop --skill anti-ai-slop
+```
+
+Choose the agent and install scope in the CLI prompts. The [skills.sh leaderboard](https://www.skills.sh/docs/faq) discovers skills through aggregate install telemetry; a working install command does not guarantee a listing. These are distribution instructions, not evidence that this skill improves an agent's output.
+
 ## Claude Code: personal (all projects)
 
 ```bash
