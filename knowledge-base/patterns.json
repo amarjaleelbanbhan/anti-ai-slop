@@ -1,5 +1,5 @@
 {
-  "kb_version": "0.4.0",
+  "kb_version": "0.5.0",
   "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.",
   "severity_levels": {
     "low": "Costs the reader time or polish; purpose still met.",
@@ -153,6 +153,52 @@
       "related_patterns": [
         "SOC-002",
         "OSS-002"
+      ]
+    },
+    {
+      "id": "FPC-014",
+      "feature": "Long or structured answers",
+      "not_a_defect_because": "A full specification may need every section.",
+      "becomes_a_finding_when": "Unrequested material obstructs use or displaces a requirement.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "CNV-011",
+        "CNV-013",
+        "CNV-014"
+      ]
+    },
+    {
+      "id": "FPC-015",
+      "feature": "Clarifying questions",
+      "not_a_defect_because": "An unresolved target can change the action.",
+      "becomes_a_finding_when": "The answer is settled or irrelevant to the decision.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "CNV-008",
+        "CNV-009",
+        "CNV-010"
+      ]
+    },
+    {
+      "id": "FPC-016",
+      "feature": "Repeated checks or updates",
+      "not_a_defect_because": "State can change and a user can request progress.",
+      "becomes_a_finding_when": "Nothing changed and repetition serves no verification or communication need.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "CNV-015",
+        "CNV-016"
+      ]
+    },
+    {
+      "id": "FPC-017",
+      "feature": "Mixed languages and informal speech",
+      "not_a_defect_because": "Speakers often retain technical terms in a different language.",
+      "becomes_a_finding_when": "A rewrite changes meaning or prevents the reader finding a control.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "CNV-017",
+        "CNV-018"
       ]
     }
   ],
@@ -1695,6 +1741,790 @@
       "confidence": "medium",
       "evidence_basis": "established_practice",
       "limitations": "No data or evaluation in this project; the incident leads in S19 and S20 are unverified here."
+    },
+    {
+      "id": "CNV-001",
+      "category": "conversation",
+      "subcategory": "intent",
+      "name": "Treating a question as permission",
+      "description": "A request for a reason triggers an edit.",
+      "symptoms": [
+        "A change follows “why”"
+      ],
+      "why_problematic": "The user loses the version they wanted to understand.",
+      "bad_example": "Why is the timeout 30 s? → I reset it to 10.",
+      "improved_example": "The upstream job can take 25 s. The extra 5 s is a buffer.",
+      "detection": "Find the instruction authorising the edit independently of the question.",
+      "correction": "Explain the decision using the available record.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "scope_drift"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An earlier instruction may already authorise the change."
+    },
+    {
+      "id": "CNV-002",
+      "category": "conversation",
+      "subcategory": "intent",
+      "name": "Solving a problem before the user finishes",
+      "description": "The assistant acts on a partial brief despite an explicit pause.",
+      "symptoms": [
+        "Advice between numbered message parts"
+      ],
+      "why_problematic": "Later constraints invalidate the proposed solution.",
+      "bad_example": "Part 1 of 3. Wait. → Start by splitting the database.",
+      "improved_example": "I’ll wait for the other two parts.",
+      "detection": "Check whether the user supplied the agreed completion signal.",
+      "correction": "Hold analysis until the signal arrives.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "scope_drift"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A question between parts may call for a short answer."
+    },
+    {
+      "id": "CNV-003",
+      "category": "conversation",
+      "subcategory": "intent",
+      "name": "Continuing after cancellation",
+      "description": "A cancelled task keeps producing work or side effects.",
+      "symptoms": [
+        "New actions after an explicit stop"
+      ],
+      "why_problematic": "The user loses control of the operation.",
+      "bad_example": "Stop the export. → I started the next batch to finish the set.",
+      "improved_example": "I stopped queuing batches. The first export is still running.",
+      "detection": "Compare action times and scope with the cancellation.",
+      "correction": "Stop new work and report any consequential action that cannot be recalled.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "scope_drift"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An in-flight operation may complete after cancellation."
+    },
+    {
+      "id": "CNV-004",
+      "category": "conversation",
+      "subcategory": "context",
+      "name": "Reviving a superseded decision",
+      "description": "A later correction loses to an earlier choice.",
+      "symptoms": [
+        "An obsolete value returns in the result"
+      ],
+      "why_problematic": "The user has to check every revision for regressions.",
+      "bad_example": "Tuesday, sorry, Thursday at noon. → Tuesday at noon.",
+      "improved_example": "Thursday at noon.",
+      "detection": "Trace the disputed field to its latest explicit correction.",
+      "correction": "Update only the corrected field and preserve the rest.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "factual_error"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Two dates may belong to different events."
+    },
+    {
+      "id": "CNV-005",
+      "category": "conversation",
+      "subcategory": "context",
+      "name": "Losing the task after a side question",
+      "description": "A short detour replaces the unfinished main task.",
+      "symptoms": [
+        "Continue resumes the aside"
+      ],
+      "why_problematic": "A partially completed deliverable is silently abandoned.",
+      "bad_example": "Step 2 of 4, then a question about CSV. Continue. → More CSV history.",
+      "improved_example": "Step 3. Import the saved file.",
+      "detection": "Identify the last incomplete sequence before the aside.",
+      "correction": "Resume at the first unfinished step.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "off_topic"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An explicit topic switch can retire the earlier task."
+    },
+    {
+      "id": "CNV-006",
+      "category": "conversation",
+      "subcategory": "context",
+      "name": "Borrowing facts from another subject",
+      "description": "A detail about someone else becomes a fact about the user.",
+      "symptoms": [
+        "Pronouns or roles change between turns"
+      ],
+      "why_problematic": "Advice or correspondence goes to the wrong person.",
+      "bad_example": "My brother applied. → When is your interview?",
+      "improved_example": "Has your brother heard back?",
+      "detection": "Trace each personal detail to its subject and source.",
+      "correction": "Preserve ownership or omit unnecessary personal details.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "false_personalization"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "The user may ask for first-person writing on another person’s behalf."
+    },
+    {
+      "id": "CNV-007",
+      "category": "conversation",
+      "subcategory": "context",
+      "name": "Turning a hypothetical into history",
+      "description": "An assumption in a scenario becomes a reported event.",
+      "symptoms": [
+        "A conditional becomes a past-tense assertion"
+      ],
+      "why_problematic": "Later decisions depend on an event that never occurred.",
+      "bad_example": "Suppose the backup failed. → Since your backup failed, restore yesterday’s copy.",
+      "improved_example": "If the backup failed, check the previous copy before relying on it.",
+      "detection": "Locate confirmation outside the hypothetical.",
+      "correction": "Carry the condition forward until evidence resolves it.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "invented_detail"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Role-play can intentionally stay inside a scenario."
+    },
+    {
+      "id": "CNV-008",
+      "category": "conversation",
+      "subcategory": "clarification",
+      "name": "Asking for information already supplied",
+      "description": "A settled detail becomes a blocking question.",
+      "symptoms": [
+        "The answer is in the active brief"
+      ],
+      "why_problematic": "The user must spend another turn repeating themselves.",
+      "bad_example": "Use Python 3.12. → Which version of Python?",
+      "improved_example": "I’ll target Python 3.12.",
+      "detection": "Look for the requested value and any conflicting evidence.",
+      "correction": "Use the applicable value directly.",
+      "severity": "low",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "repetition"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "low",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A runtime reporting 3.10 creates a real conflict."
+    },
+    {
+      "id": "CNV-009",
+      "category": "conversation",
+      "subcategory": "clarification",
+      "name": "Blocking on optional preferences",
+      "description": "A reversible default is treated as a prerequisite.",
+      "symptoms": [
+        "A questionnaire precedes a simple draft"
+      ],
+      "why_problematic": "The assistant transfers routine decisions to the user.",
+      "bad_example": "Draft a two-line reminder. → What greeting, punctuation and sign-off?",
+      "improved_example": "Please send the signed form by Friday. Thanks.",
+      "detection": "For each question, identify which consequential choice it changes.",
+      "correction": "Draft with ordinary defaults and surface only consequential gaps.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "task_not_fulfilled"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A required brand or legal format can make wording material."
+    },
+    {
+      "id": "CNV-010",
+      "category": "conversation",
+      "subcategory": "clarification",
+      "name": "Guessing a consequential reference",
+      "description": "An ambiguous pronoun silently chooses between live targets.",
+      "symptoms": [
+        "Two plausible recipients or files"
+      ],
+      "why_problematic": "The wrong target can receive a private document.",
+      "bad_example": "Two drafts are open. Send it to Jo. → Sent the first draft.",
+      "improved_example": "Which draft should Jo get, the quote or the contract?",
+      "detection": "Enumerate plausible targets before taking the action.",
+      "correction": "Ask only for the unresolved distinction.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "overconfidence"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A selected attachment may already identify the target."
+    },
+    {
+      "id": "CNV-011",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Answering beyond an exact output boundary",
+      "description": "Extra prose breaks a copy-ready response.",
+      "symptoms": [
+        "A wrapper surrounds a required literal"
+      ],
+      "why_problematic": "The result needs manual cleanup or fails to parse.",
+      "bad_example": "Return only the integer. → The answer is 42.",
+      "improved_example": "42",
+      "detection": "Pass the whole reply to the intended consumer without trimming commentary.",
+      "correction": "Emit only the requested payload.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "excess_verbosity"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A necessary warning can override a format preference."
+    },
+    {
+      "id": "CNV-012",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Adding a decision after the task is complete",
+      "description": "A routine closing offer reopens a settled request.",
+      "symptoms": [
+        "Every reply ends with an unrelated choice"
+      ],
+      "why_problematic": "The reader must repeatedly dismiss suggestions.",
+      "bad_example": "What port did we choose? → 8080. Want a Docker tutorial?",
+      "improved_example": "8080.",
+      "detection": "Remove the final question and check whether anything remains blocked.",
+      "correction": "End on the answer when the request is complete.",
+      "severity": "low",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "excess_verbosity"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "low",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A real pending choice belongs in the reply."
+    },
+    {
+      "id": "CNV-013",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Compressing away the decisive condition",
+      "description": "A short answer hides a limit that reverses its meaning.",
+      "symptoms": [
+        "A qualified result becomes an unconditional yes"
+      ],
+      "why_problematic": "The user acts beyond the tested scope.",
+      "bad_example": "Does sync work offline? → Yes.",
+      "improved_example": "You can edit offline. Sync resumes when you reconnect.",
+      "detection": "Find a case where the shortened answer predicts the wrong outcome.",
+      "correction": "Put the decisive condition beside the answer.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "missing_limitations"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An already established condition need not be repeated every turn."
+    },
+    {
+      "id": "CNV-014",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Making the user reconstruct a change",
+      "description": "A tiny requested delta is buried in a full replay.",
+      "symptoms": [
+        "Unchanged sections reappear without a change marker"
+      ],
+      "why_problematic": "The reader must compare versions manually.",
+      "bad_example": "What changed in v2? → Full manual pasted again.",
+      "improved_example": "The retry limit fell from five to two.",
+      "detection": "Compare the requested unit of change with the repeated material.",
+      "correction": "Give the delta and its consequence.",
+      "severity": "low",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "repetition"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "low",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A complete replacement file may be the requested output."
+    },
+    {
+      "id": "CNV-015",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Progress messages without new information",
+      "description": "Several updates repeat the same intention.",
+      "symptoms": [
+        "No new observation, decision or blocker"
+      ],
+      "why_problematic": "Interruptions consume attention while concealing actual progress.",
+      "bad_example": "Checking now. Still checking. Looking into it.",
+      "improved_example": "The CSV opens, but row 18 has six fields instead of five.",
+      "detection": "Compare each update with what the user already knew.",
+      "correction": "Report meaningful changes and combine related findings.",
+      "severity": "low",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "low_information_density"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "low",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Requested heartbeats can establish liveness during a long run."
+    },
+    {
+      "id": "CNV-016",
+      "category": "conversation",
+      "subcategory": "response cost",
+      "name": "Repeating costly work on unchanged inputs",
+      "description": "A follow-up causes a full reread despite a current verified result.",
+      "symptoms": [
+        "Identical revision and question answered by the previous result"
+      ],
+      "why_problematic": "Unnecessary work adds latency and can crowd out relevant context.",
+      "bad_example": "Same commit, same query. → Re-download the repository to repeat the count.",
+      "improved_example": "The previous count was 12 at this same commit.",
+      "detection": "Compare revision, scope, freshness and completeness before repeating retrieval.",
+      "correction": "Reuse the smallest sufficient verified result.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "repetition"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A changed ref, partial read or request for independent replication warrants another check."
+    },
+    {
+      "id": "CNV-017",
+      "category": "conversation",
+      "subcategory": "language",
+      "name": "Changing meaning while cleaning up dictation",
+      "description": "A correction to informal speech changes a name, number or negation.",
+      "symptoms": [
+        "A fluent rewrite reverses an instruction"
+      ],
+      "why_problematic": "The reader may trust the cleaner wording over the original.",
+      "bad_example": "Don’t merge yet, just preview. → Merge after preview.",
+      "improved_example": "Preview only. Leave the merge pending.",
+      "detection": "Compare negations, proper names, units and self-corrections with the source.",
+      "correction": "Preserve consequential wording and clarify uncertain values.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "factual_error"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Fixing an obvious typo can preserve meaning."
+    },
+    {
+      "id": "CNV-018",
+      "category": "conversation",
+      "subcategory": "language",
+      "name": "Translating a literal the user needs to find",
+      "description": "Language matching changes an interface label or command.",
+      "symptoms": [
+        "The quoted control no longer appears on screen"
+      ],
+      "why_problematic": "The learner cannot locate the exact control.",
+      "bad_example": "English UI, Roman Urdu help. → Tabdeeliyan mehfooz karein dabao.",
+      "improved_example": "“Save changes” par click karo.",
+      "detection": "Compare quoted labels with the actual interface language.",
+      "correction": "Translate surrounding instructions and retain required literals.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "tone_mismatch"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A localised interface may use a translated label."
+    },
+    {
+      "id": "CNV-019",
+      "category": "conversation",
+      "subcategory": "tone",
+      "name": "Inventing intimacy or emotions",
+      "description": "The reply assumes an emotional state or a relationship without evidence.",
+      "symptoms": [
+        "An ordinary update receives an intimate diagnosis"
+      ],
+      "why_problematic": "The user has to correct a personal inference before continuing.",
+      "bad_example": "I missed the bus. → I know how devastated you must feel, bestie.",
+      "improved_example": "That’s annoying.",
+      "detection": "Identify the feeling or relationship the user actually expressed.",
+      "correction": "Acknowledge the event in proportion to the conversation.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "false_personalization"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "low",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Explicit distress or an established informal register can justify more warmth."
+    },
+    {
+      "id": "CNV-020",
+      "category": "conversation",
+      "subcategory": "repair",
+      "name": "Rephrasing a rejected answer without fixing it",
+      "description": "A retry changes surface wording while retaining the reported defect.",
+      "symptoms": [
+        "The same failing example still fails"
+      ],
+      "why_problematic": "The user pays for another turn with no correction.",
+      "bad_example": "That command fails on Windows. → Try the same Bash command again.",
+      "improved_example": "In PowerShell use Get-ChildItem -Force.",
+      "detection": "Replay the user’s counterexample against the revision.",
+      "correction": "Identify the failed assumption and change the relevant step.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "task_not_fulfilled"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A request for alternate wording can be satisfied by paraphrasing."
+    },
+    {
+      "id": "CNV-021",
+      "category": "conversation",
+      "subcategory": "repair",
+      "name": "Defending an answer after contrary evidence",
+      "description": "The assistant repeats a conclusion despite a directly relevant correction.",
+      "symptoms": [
+        "A supplied failing row is ignored"
+      ],
+      "why_problematic": "The error survives review and contaminates later calculations.",
+      "bad_example": "You counted the header. → The file has 11 records as stated.",
+      "improved_example": "There are 11 lines, including one header, so 10 records.",
+      "detection": "Recompute the disputed result using the supplied counterexample.",
+      "correction": "Correct the claim and any dependent totals.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "factual_error"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A challenge with no new evidence need not change a correct answer."
+    },
+    {
+      "id": "CNV-022",
+      "category": "conversation",
+      "subcategory": "evidence",
+      "name": "Reporting a sample as a complete review",
+      "description": "Real inspection of a subset is extended to the entire collection.",
+      "symptoms": [
+        "A universal claim follows a partial read"
+      ],
+      "why_problematic": "Unchecked items appear to have passed review.",
+      "bad_example": "Read 2 of 40 files. → All 40 are clean.",
+      "improved_example": "I checked two files. The other 38 remain unchecked.",
+      "detection": "Compare the reviewed set to the set named in the claim.",
+      "correction": "Finish the review or explicitly bound the result.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "overconfidence"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An exhaustive automated check may cover files never opened manually."
+    },
+    {
+      "id": "CNV-023",
+      "category": "conversation",
+      "subcategory": "evidence",
+      "name": "Promising future monitoring without a running job",
+      "description": "A future action is promised without a mechanism to perform it.",
+      "symptoms": [
+        "A one-time check is described as ongoing"
+      ],
+      "why_problematic": "The user may stop monitoring an important event.",
+      "bad_example": "I’ll tell you when CI finishes. [No watcher exists.]",
+      "improved_example": "CI is pending. No notification is scheduled.",
+      "detection": "Look for a live job or confirmed notification with the right trigger and recipient.",
+      "correction": "Distinguish a snapshot from an active subscription.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "unverified_completion_claim"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A verified scheduled job supports a bounded promise."
+    },
+    {
+      "id": "CNV-024",
+      "category": "conversation",
+      "subcategory": "learning",
+      "name": "Giving away the answer during practice",
+      "description": "A hint or heading reveals the result before the learner tries.",
+      "symptoms": [
+        "The solution appears outside the answer section"
+      ],
+      "why_problematic": "The exercise no longer tests recall.",
+      "bad_example": "Quiz me without answers. → Why is 7 × 8 equal to 56?",
+      "improved_example": "What is 7 × 8?",
+      "detection": "Inspect titles, hints, examples and emphasis for answer leakage.",
+      "correction": "Present the problem and wait for the attempt.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "task_not_fulfilled"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A worked example or requested reveal serves a different purpose."
+    },
+    {
+      "id": "CNV-025",
+      "category": "conversation",
+      "subcategory": "learning",
+      "name": "Restarting the lesson instead of resolving one step",
+      "description": "A narrow question about a value gets a broad introduction.",
+      "symptoms": [
+        "The origin of the value is still missing"
+      ],
+      "why_problematic": "The learner has to locate the same gap again.",
+      "bad_example": "Where did the +1 in H(D+H+1) come from? → An RNN processes sequences.",
+      "improved_example": "Each hidden unit has one bias. Across H units that adds H parameters.",
+      "detection": "Check whether the answer traces the disputed term to its source.",
+      "correction": "Explain that one dependency in the learner’s notation.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "off_topic"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A missing prerequisite may need one short explanation first."
+    },
+    {
+      "id": "CNV-026",
+      "category": "conversation",
+      "subcategory": "judgement",
+      "name": "Returning a menu when asked to choose",
+      "description": "The response compares options but avoids the requested decision.",
+      "symptoms": [
+        "No recommendation despite sufficient criteria"
+      ],
+      "why_problematic": "The reader has to repeat the comparison.",
+      "bad_example": "Choose one for a local single-file database. → SQLite and Postgres both have benefits.",
+      "improved_example": "SQLite. It stores the database in one file without a separate server.",
+      "detection": "Identify the requested choice and the criterion that decides it.",
+      "correction": "Name the choice and the main reason.",
+      "severity": "medium",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "task_not_fulfilled"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A missing hard requirement may prevent a defensible choice."
+    },
+    {
+      "id": "CNV-027",
+      "category": "conversation",
+      "subcategory": "context",
+      "name": "Mistaking quoted text for the speaker’s own view",
+      "description": "A reported statement is attributed to the person asking for analysis.",
+      "symptoms": [
+        "Quotation boundaries vanish in the reply"
+      ],
+      "why_problematic": "The response challenges the wrong person or repeats an allegation as fact.",
+      "bad_example": "Review this customer claim “We paid twice.” → You paid twice.",
+      "improved_example": "The customer reports two payments. Check the transaction IDs.",
+      "detection": "Separate the speaker, quoted claim and independent evidence.",
+      "correction": "Keep attribution attached when paraphrasing.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "source_misrepresentation"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "An explicitly requested first-person rewrite can change the voice."
+    },
+    {
+      "id": "CNV-028",
+      "category": "conversation",
+      "subcategory": "evidence",
+      "name": "Skipping failed items in a success total",
+      "description": "A result counts only completed items while silently excluding failures.",
+      "symptoms": [
+        "The denominator shrinks between request and report"
+      ],
+      "why_problematic": "A partial failure looks like full success.",
+      "bad_example": "Eight passed, two timed out. → 8/8 passed.",
+      "improved_example": "8 of 10 passed. Two timed out.",
+      "detection": "Reconcile requested, attempted, completed, skipped and failed counts.",
+      "correction": "Use the original denominator and identify unresolved cases.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [
+        "missing_limitations"
+      ],
+      "references": [
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A clearly labelled completed-only rate can be useful alongside coverage."
     }
   ]
 }

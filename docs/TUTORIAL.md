@@ -119,7 +119,7 @@ status `failed`. A claim you did not run is recorded as `not_run`.
 who writes `exit_code: 0` for a failing run gets past it. It checks the record is consistent; a person still reads it.
 
 ## 5. Review a text yourself with the pattern list
-[knowledge-base/PATTERNS.md](../knowledge-base/PATTERNS.md) has 50 patterns. Start at the table near the top of that
+[knowledge-base/PATTERNS.md](../knowledge-base/PATTERNS.md) includes [conversation failures](../knowledge-base/PATTERNS.md#cnv-001). Start at the table near the top of that
 file titled "Not defects on their own", then look up a pattern.
 
 Worked example. A README says: *"csvtidy handles multi-gigabyte files with seamless scalability."* That matches
