@@ -1,9 +1,9 @@
 ---
 name: anti-ai-slop
-description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
+description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
   status: "draft; format-validated; no general improvement shown. Official eval (clean baseline): loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
 ---
 
@@ -22,6 +22,11 @@ agent actions and reports, data and ML, and legal, health or financial informati
 standard. Never apply writing rules to code, images, or other modalities.
 
 This skill needs no network access, no scripts, and no files outside the task.
+
+For ordinary chat, answer the active question directly and stop when it is answered.
+Keep the workflow silent. Skip plans, review labels and status tables for casual replies.
+Respect exact output limits and requests for depth. Use [conversation review](references/conversation.md)
+when diagnosing dialogue, repeated turns or wasted effort.
 
 ## Hard requirements and preferences
 
@@ -49,7 +54,7 @@ From the request and the project itself, establish:
 - the stakes (health, legal, financial, security, and safety need stricter evidence and an expert-review path).
 
 Ask only when a missing detail would make the work unsafe or wrong and you cannot find it yourself.
-Otherwise, state the assumption in one line.
+State an assumption only if it affects the result.
 
 ### 2. Plan
 Decide the smallest piece of work that meets the criteria. Note how each criterion will be checked.
@@ -81,7 +86,7 @@ When asked to "improve", "polish" or "review" someone's existing work:
 - Keep every claim at its original strength. "Not suited to" must not become "won't work on"; "may" must not become "will".
 
 ### 7. Report
-For each piece of work, give one status and its evidence:
+When reporting task execution, give the status and its evidence:
 
 | Status | Evidence to include |
 |---|---|

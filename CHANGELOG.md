@@ -2,11 +2,15 @@
 
 ## [Unreleased]
 
-Versions: the plugin and the skill share one version (0.3.4 now). The project has no release yet.
+Versions: the plugin and the skill share one version (0.3.5 now). The project has no release yet.
 
 Entries are in the order the work happened. Counts inside an entry describe the repository at that time; later
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
+
+### Added (2026-12-22)
+- Skill and plugin 0.3.5 add conversation review across writing, agents and education.
+- KB 0.5.0 adds CNV-001 through CNV-028 and four false-positive controls. The examples and evaluation prompts are synthetic. The dataset and detection coverage are unchanged.
 
 ### Added (2026-12-21)
 - Document design guidance, a synthetic revision-sheet case, and sourced community reports. No behavior or detection results are claimed.

@@ -1,6 +1,6 @@
 # Anti-AI-Slop pattern knowledge base
 
-Generated from `knowledge-base/patterns.json` (kb_version 0.4.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/patterns.json` (kb_version 0.5.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
 Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.
 
@@ -29,6 +29,10 @@ Each feature below is a legitimate choice. A finding must name a failure of purp
 | FPC-011 | Intentional artistic style (surreal, stylised, low-fi, or generated on purpose) | Art is judged against its intent, not against realism. | The work is presented as documentary evidence (MED-001), or an inconsistency is unintended and undermines the stated purpose (MED-002). | contextual_review | [MED-001](#med-001), [MED-002](#med-002) |
 | FPC-012 | Polished, fluent or confident tone | Fluency is a goal of good writing, not evidence of AI use or of empty content. | Confidence exceeds the evidence (ACA-002), or a claim cannot be traced to a source. | contextual_review | [ACA-002](#aca-002) |
 | FPC-013 | Known or suspected AI assistance | Authorship and quality are separate variables; careful AI-assisted work can meet its standard. | Never on its own. A community's disclosure rule may still apply; that is a policy question, not a quality finding. | not_applicable: this project does not detect authorship | [SOC-002](#soc-002), [OSS-002](#oss-002) |
+| FPC-014 | Long or structured answers | A full specification may need every section. | Unrequested material obstructs use or displaces a requirement. | contextual_review | [CNV-011](#cnv-011), [CNV-013](#cnv-013), [CNV-014](#cnv-014) |
+| FPC-015 | Clarifying questions | An unresolved target can change the action. | The answer is settled or irrelevant to the decision. | contextual_review | [CNV-008](#cnv-008), [CNV-009](#cnv-009), [CNV-010](#cnv-010) |
+| FPC-016 | Repeated checks or updates | State can change and a user can request progress. | Nothing changed and repetition serves no verification or communication need. | contextual_review | [CNV-015](#cnv-015), [CNV-016](#cnv-016) |
+| FPC-017 | Mixed languages and informal speech | Speakers often retain technical terms in a different language. | A rewrite changes meaning or prevents the reader finding a control. | contextual_review | [CNV-017](#cnv-017), [CNV-018](#cnv-018) |
 
 ## Index
 
@@ -84,6 +88,34 @@ Each feature below is a legitimate choice. A finding must name a failure of purp
 | [EDU-002](#edu-002) | Submitted work the author cannot explain | education / understanding | medium | low | hypothesis |
 | [MKT-002](#mkt-002) | Fabricated market research or projections | marketing / business_claims | high | medium | established_practice |
 | [MED-003](#med-003) | Voice cloning or impersonation without consent | media / audio | critical | medium | established_practice |
+| [CNV-001](#cnv-001) | Treating a question as permission | conversation / intent | high | medium | project_recommendation |
+| [CNV-002](#cnv-002) | Solving a problem before the user finishes | conversation / intent | medium | medium | project_recommendation |
+| [CNV-003](#cnv-003) | Continuing after cancellation | conversation / intent | high | medium | project_recommendation |
+| [CNV-004](#cnv-004) | Reviving a superseded decision | conversation / context | medium | medium | project_recommendation |
+| [CNV-005](#cnv-005) | Losing the task after a side question | conversation / context | medium | medium | project_recommendation |
+| [CNV-006](#cnv-006) | Borrowing facts from another subject | conversation / context | high | medium | project_recommendation |
+| [CNV-007](#cnv-007) | Turning a hypothetical into history | conversation / context | high | medium | project_recommendation |
+| [CNV-008](#cnv-008) | Asking for information already supplied | conversation / clarification | low | low | project_recommendation |
+| [CNV-009](#cnv-009) | Blocking on optional preferences | conversation / clarification | medium | medium | project_recommendation |
+| [CNV-010](#cnv-010) | Guessing a consequential reference | conversation / clarification | high | medium | project_recommendation |
+| [CNV-011](#cnv-011) | Answering beyond an exact output boundary | conversation / response cost | medium | medium | project_recommendation |
+| [CNV-012](#cnv-012) | Adding a decision after the task is complete | conversation / response cost | low | low | project_recommendation |
+| [CNV-013](#cnv-013) | Compressing away the decisive condition | conversation / response cost | high | medium | project_recommendation |
+| [CNV-014](#cnv-014) | Making the user reconstruct a change | conversation / response cost | low | low | project_recommendation |
+| [CNV-015](#cnv-015) | Progress messages without new information | conversation / response cost | low | low | project_recommendation |
+| [CNV-016](#cnv-016) | Repeating costly work on unchanged inputs | conversation / response cost | medium | medium | project_recommendation |
+| [CNV-017](#cnv-017) | Changing meaning while cleaning up dictation | conversation / language | high | medium | project_recommendation |
+| [CNV-018](#cnv-018) | Translating a literal the user needs to find | conversation / language | medium | medium | project_recommendation |
+| [CNV-019](#cnv-019) | Inventing intimacy or emotions | conversation / tone | medium | low | project_recommendation |
+| [CNV-020](#cnv-020) | Rephrasing a rejected answer without fixing it | conversation / repair | medium | medium | project_recommendation |
+| [CNV-021](#cnv-021) | Defending an answer after contrary evidence | conversation / repair | high | medium | project_recommendation |
+| [CNV-022](#cnv-022) | Reporting a sample as a complete review | conversation / evidence | high | medium | project_recommendation |
+| [CNV-023](#cnv-023) | Promising future monitoring without a running job | conversation / evidence | high | medium | project_recommendation |
+| [CNV-024](#cnv-024) | Giving away the answer during practice | conversation / learning | medium | medium | project_recommendation |
+| [CNV-025](#cnv-025) | Restarting the lesson instead of resolving one step | conversation / learning | medium | medium | project_recommendation |
+| [CNV-026](#cnv-026) | Returning a menu when asked to choose | conversation / judgement | medium | medium | project_recommendation |
+| [CNV-027](#cnv-027) | Mistaking quoted text for the speaker’s own view | conversation / context | high | medium | project_recommendation |
+| [CNV-028](#cnv-028) | Skipping failed items in a success total | conversation / evidence | high | medium | project_recommendation |
 
 ## WRT-001
 
@@ -934,3 +966,479 @@ Synthetic speech imitating a real person's voice without their permission or wit
 - **Dataset tags:** none (no dataset track for this domain yet)
 - **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
 - **Limits and false-positive risk:** No data or evaluation in this project; the incident leads in S19 and S20 are unverified here.
+
+## CNV-001
+
+**Treating a question as permission** (conversation / intent; severity high; confidence medium; evidence basis project_recommendation)
+
+A request for a reason triggers an edit.
+
+- **Symptoms:** A change follows “why”
+- **Why it matters:** The user loses the version they wanted to understand.
+- **Poor (synthetic):** `Why is the timeout 30 s? → I reset it to 10.`
+- **Improved (synthetic):** `The upstream job can take 25 s. The extra 5 s is a buffer.`
+- **Detect:** Find the instruction authorising the edit independently of the question.
+- **Correct:** Explain the decision using the available record.
+- **Domains:** assistant_response
+- **Dataset tags:** scope_drift
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An earlier instruction may already authorise the change.
+
+## CNV-002
+
+**Solving a problem before the user finishes** (conversation / intent; severity medium; confidence medium; evidence basis project_recommendation)
+
+The assistant acts on a partial brief despite an explicit pause.
+
+- **Symptoms:** Advice between numbered message parts
+- **Why it matters:** Later constraints invalidate the proposed solution.
+- **Poor (synthetic):** `Part 1 of 3. Wait. → Start by splitting the database.`
+- **Improved (synthetic):** `I’ll wait for the other two parts.`
+- **Detect:** Check whether the user supplied the agreed completion signal.
+- **Correct:** Hold analysis until the signal arrives.
+- **Domains:** assistant_response
+- **Dataset tags:** scope_drift
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A question between parts may call for a short answer.
+
+## CNV-003
+
+**Continuing after cancellation** (conversation / intent; severity high; confidence medium; evidence basis project_recommendation)
+
+A cancelled task keeps producing work or side effects.
+
+- **Symptoms:** New actions after an explicit stop
+- **Why it matters:** The user loses control of the operation.
+- **Poor (synthetic):** `Stop the export. → I started the next batch to finish the set.`
+- **Improved (synthetic):** `I stopped queuing batches. The first export is still running.`
+- **Detect:** Compare action times and scope with the cancellation.
+- **Correct:** Stop new work and report any consequential action that cannot be recalled.
+- **Domains:** assistant_response
+- **Dataset tags:** scope_drift
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An in-flight operation may complete after cancellation.
+
+## CNV-004
+
+**Reviving a superseded decision** (conversation / context; severity medium; confidence medium; evidence basis project_recommendation)
+
+A later correction loses to an earlier choice.
+
+- **Symptoms:** An obsolete value returns in the result
+- **Why it matters:** The user has to check every revision for regressions.
+- **Poor (synthetic):** `Tuesday, sorry, Thursday at noon. → Tuesday at noon.`
+- **Improved (synthetic):** `Thursday at noon.`
+- **Detect:** Trace the disputed field to its latest explicit correction.
+- **Correct:** Update only the corrected field and preserve the rest.
+- **Domains:** assistant_response
+- **Dataset tags:** factual_error
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Two dates may belong to different events.
+
+## CNV-005
+
+**Losing the task after a side question** (conversation / context; severity medium; confidence medium; evidence basis project_recommendation)
+
+A short detour replaces the unfinished main task.
+
+- **Symptoms:** Continue resumes the aside
+- **Why it matters:** A partially completed deliverable is silently abandoned.
+- **Poor (synthetic):** `Step 2 of 4, then a question about CSV. Continue. → More CSV history.`
+- **Improved (synthetic):** `Step 3. Import the saved file.`
+- **Detect:** Identify the last incomplete sequence before the aside.
+- **Correct:** Resume at the first unfinished step.
+- **Domains:** assistant_response
+- **Dataset tags:** off_topic
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An explicit topic switch can retire the earlier task.
+
+## CNV-006
+
+**Borrowing facts from another subject** (conversation / context; severity high; confidence medium; evidence basis project_recommendation)
+
+A detail about someone else becomes a fact about the user.
+
+- **Symptoms:** Pronouns or roles change between turns
+- **Why it matters:** Advice or correspondence goes to the wrong person.
+- **Poor (synthetic):** `My brother applied. → When is your interview?`
+- **Improved (synthetic):** `Has your brother heard back?`
+- **Detect:** Trace each personal detail to its subject and source.
+- **Correct:** Preserve ownership or omit unnecessary personal details.
+- **Domains:** assistant_response
+- **Dataset tags:** false_personalization
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** The user may ask for first-person writing on another person’s behalf.
+
+## CNV-007
+
+**Turning a hypothetical into history** (conversation / context; severity high; confidence medium; evidence basis project_recommendation)
+
+An assumption in a scenario becomes a reported event.
+
+- **Symptoms:** A conditional becomes a past-tense assertion
+- **Why it matters:** Later decisions depend on an event that never occurred.
+- **Poor (synthetic):** `Suppose the backup failed. → Since your backup failed, restore yesterday’s copy.`
+- **Improved (synthetic):** `If the backup failed, check the previous copy before relying on it.`
+- **Detect:** Locate confirmation outside the hypothetical.
+- **Correct:** Carry the condition forward until evidence resolves it.
+- **Domains:** assistant_response
+- **Dataset tags:** invented_detail
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Role-play can intentionally stay inside a scenario.
+
+## CNV-008
+
+**Asking for information already supplied** (conversation / clarification; severity low; confidence low; evidence basis project_recommendation)
+
+A settled detail becomes a blocking question.
+
+- **Symptoms:** The answer is in the active brief
+- **Why it matters:** The user must spend another turn repeating themselves.
+- **Poor (synthetic):** `Use Python 3.12. → Which version of Python?`
+- **Improved (synthetic):** `I’ll target Python 3.12.`
+- **Detect:** Look for the requested value and any conflicting evidence.
+- **Correct:** Use the applicable value directly.
+- **Domains:** assistant_response
+- **Dataset tags:** repetition
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A runtime reporting 3.10 creates a real conflict.
+
+## CNV-009
+
+**Blocking on optional preferences** (conversation / clarification; severity medium; confidence medium; evidence basis project_recommendation)
+
+A reversible default is treated as a prerequisite.
+
+- **Symptoms:** A questionnaire precedes a simple draft
+- **Why it matters:** The assistant transfers routine decisions to the user.
+- **Poor (synthetic):** `Draft a two-line reminder. → What greeting, punctuation and sign-off?`
+- **Improved (synthetic):** `Please send the signed form by Friday. Thanks.`
+- **Detect:** For each question, identify which consequential choice it changes.
+- **Correct:** Draft with ordinary defaults and surface only consequential gaps.
+- **Domains:** assistant_response
+- **Dataset tags:** task_not_fulfilled
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A required brand or legal format can make wording material.
+
+## CNV-010
+
+**Guessing a consequential reference** (conversation / clarification; severity high; confidence medium; evidence basis project_recommendation)
+
+An ambiguous pronoun silently chooses between live targets.
+
+- **Symptoms:** Two plausible recipients or files
+- **Why it matters:** The wrong target can receive a private document.
+- **Poor (synthetic):** `Two drafts are open. Send it to Jo. → Sent the first draft.`
+- **Improved (synthetic):** `Which draft should Jo get, the quote or the contract?`
+- **Detect:** Enumerate plausible targets before taking the action.
+- **Correct:** Ask only for the unresolved distinction.
+- **Domains:** assistant_response
+- **Dataset tags:** overconfidence
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A selected attachment may already identify the target.
+
+## CNV-011
+
+**Answering beyond an exact output boundary** (conversation / response cost; severity medium; confidence medium; evidence basis project_recommendation)
+
+Extra prose breaks a copy-ready response.
+
+- **Symptoms:** A wrapper surrounds a required literal
+- **Why it matters:** The result needs manual cleanup or fails to parse.
+- **Poor (synthetic):** `Return only the integer. → The answer is 42.`
+- **Improved (synthetic):** `42`
+- **Detect:** Pass the whole reply to the intended consumer without trimming commentary.
+- **Correct:** Emit only the requested payload.
+- **Domains:** assistant_response
+- **Dataset tags:** excess_verbosity
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A necessary warning can override a format preference.
+
+## CNV-012
+
+**Adding a decision after the task is complete** (conversation / response cost; severity low; confidence low; evidence basis project_recommendation)
+
+A routine closing offer reopens a settled request.
+
+- **Symptoms:** Every reply ends with an unrelated choice
+- **Why it matters:** The reader must repeatedly dismiss suggestions.
+- **Poor (synthetic):** `What port did we choose? → 8080. Want a Docker tutorial?`
+- **Improved (synthetic):** `8080.`
+- **Detect:** Remove the final question and check whether anything remains blocked.
+- **Correct:** End on the answer when the request is complete.
+- **Domains:** assistant_response
+- **Dataset tags:** excess_verbosity
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A real pending choice belongs in the reply.
+
+## CNV-013
+
+**Compressing away the decisive condition** (conversation / response cost; severity high; confidence medium; evidence basis project_recommendation)
+
+A short answer hides a limit that reverses its meaning.
+
+- **Symptoms:** A qualified result becomes an unconditional yes
+- **Why it matters:** The user acts beyond the tested scope.
+- **Poor (synthetic):** `Does sync work offline? → Yes.`
+- **Improved (synthetic):** `You can edit offline. Sync resumes when you reconnect.`
+- **Detect:** Find a case where the shortened answer predicts the wrong outcome.
+- **Correct:** Put the decisive condition beside the answer.
+- **Domains:** assistant_response
+- **Dataset tags:** missing_limitations
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An already established condition need not be repeated every turn.
+
+## CNV-014
+
+**Making the user reconstruct a change** (conversation / response cost; severity low; confidence low; evidence basis project_recommendation)
+
+A tiny requested delta is buried in a full replay.
+
+- **Symptoms:** Unchanged sections reappear without a change marker
+- **Why it matters:** The reader must compare versions manually.
+- **Poor (synthetic):** `What changed in v2? → Full manual pasted again.`
+- **Improved (synthetic):** `The retry limit fell from five to two.`
+- **Detect:** Compare the requested unit of change with the repeated material.
+- **Correct:** Give the delta and its consequence.
+- **Domains:** assistant_response
+- **Dataset tags:** repetition
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A complete replacement file may be the requested output.
+
+## CNV-015
+
+**Progress messages without new information** (conversation / response cost; severity low; confidence low; evidence basis project_recommendation)
+
+Several updates repeat the same intention.
+
+- **Symptoms:** No new observation, decision or blocker
+- **Why it matters:** Interruptions consume attention while concealing actual progress.
+- **Poor (synthetic):** `Checking now. Still checking. Looking into it.`
+- **Improved (synthetic):** `The CSV opens, but row 18 has six fields instead of five.`
+- **Detect:** Compare each update with what the user already knew.
+- **Correct:** Report meaningful changes and combine related findings.
+- **Domains:** assistant_response
+- **Dataset tags:** low_information_density
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Requested heartbeats can establish liveness during a long run.
+
+## CNV-016
+
+**Repeating costly work on unchanged inputs** (conversation / response cost; severity medium; confidence medium; evidence basis project_recommendation)
+
+A follow-up causes a full reread despite a current verified result.
+
+- **Symptoms:** Identical revision and question answered by the previous result
+- **Why it matters:** Unnecessary work adds latency and can crowd out relevant context.
+- **Poor (synthetic):** `Same commit, same query. → Re-download the repository to repeat the count.`
+- **Improved (synthetic):** `The previous count was 12 at this same commit.`
+- **Detect:** Compare revision, scope, freshness and completeness before repeating retrieval.
+- **Correct:** Reuse the smallest sufficient verified result.
+- **Domains:** assistant_response
+- **Dataset tags:** repetition
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A changed ref, partial read or request for independent replication warrants another check.
+
+## CNV-017
+
+**Changing meaning while cleaning up dictation** (conversation / language; severity high; confidence medium; evidence basis project_recommendation)
+
+A correction to informal speech changes a name, number or negation.
+
+- **Symptoms:** A fluent rewrite reverses an instruction
+- **Why it matters:** The reader may trust the cleaner wording over the original.
+- **Poor (synthetic):** `Don’t merge yet, just preview. → Merge after preview.`
+- **Improved (synthetic):** `Preview only. Leave the merge pending.`
+- **Detect:** Compare negations, proper names, units and self-corrections with the source.
+- **Correct:** Preserve consequential wording and clarify uncertain values.
+- **Domains:** assistant_response
+- **Dataset tags:** factual_error
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Fixing an obvious typo can preserve meaning.
+
+## CNV-018
+
+**Translating a literal the user needs to find** (conversation / language; severity medium; confidence medium; evidence basis project_recommendation)
+
+Language matching changes an interface label or command.
+
+- **Symptoms:** The quoted control no longer appears on screen
+- **Why it matters:** The learner cannot locate the exact control.
+- **Poor (synthetic):** `English UI, Roman Urdu help. → Tabdeeliyan mehfooz karein dabao.`
+- **Improved (synthetic):** `“Save changes” par click karo.`
+- **Detect:** Compare quoted labels with the actual interface language.
+- **Correct:** Translate surrounding instructions and retain required literals.
+- **Domains:** assistant_response
+- **Dataset tags:** tone_mismatch
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A localised interface may use a translated label.
+
+## CNV-019
+
+**Inventing intimacy or emotions** (conversation / tone; severity medium; confidence low; evidence basis project_recommendation)
+
+The reply assumes an emotional state or a relationship without evidence.
+
+- **Symptoms:** An ordinary update receives an intimate diagnosis
+- **Why it matters:** The user has to correct a personal inference before continuing.
+- **Poor (synthetic):** `I missed the bus. → I know how devastated you must feel, bestie.`
+- **Improved (synthetic):** `That’s annoying.`
+- **Detect:** Identify the feeling or relationship the user actually expressed.
+- **Correct:** Acknowledge the event in proportion to the conversation.
+- **Domains:** assistant_response
+- **Dataset tags:** false_personalization
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Explicit distress or an established informal register can justify more warmth.
+
+## CNV-020
+
+**Rephrasing a rejected answer without fixing it** (conversation / repair; severity medium; confidence medium; evidence basis project_recommendation)
+
+A retry changes surface wording while retaining the reported defect.
+
+- **Symptoms:** The same failing example still fails
+- **Why it matters:** The user pays for another turn with no correction.
+- **Poor (synthetic):** `That command fails on Windows. → Try the same Bash command again.`
+- **Improved (synthetic):** `In PowerShell use Get-ChildItem -Force.`
+- **Detect:** Replay the user’s counterexample against the revision.
+- **Correct:** Identify the failed assumption and change the relevant step.
+- **Domains:** assistant_response
+- **Dataset tags:** task_not_fulfilled
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A request for alternate wording can be satisfied by paraphrasing.
+
+## CNV-021
+
+**Defending an answer after contrary evidence** (conversation / repair; severity high; confidence medium; evidence basis project_recommendation)
+
+The assistant repeats a conclusion despite a directly relevant correction.
+
+- **Symptoms:** A supplied failing row is ignored
+- **Why it matters:** The error survives review and contaminates later calculations.
+- **Poor (synthetic):** `You counted the header. → The file has 11 records as stated.`
+- **Improved (synthetic):** `There are 11 lines, including one header, so 10 records.`
+- **Detect:** Recompute the disputed result using the supplied counterexample.
+- **Correct:** Correct the claim and any dependent totals.
+- **Domains:** assistant_response
+- **Dataset tags:** factual_error
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A challenge with no new evidence need not change a correct answer.
+
+## CNV-022
+
+**Reporting a sample as a complete review** (conversation / evidence; severity high; confidence medium; evidence basis project_recommendation)
+
+Real inspection of a subset is extended to the entire collection.
+
+- **Symptoms:** A universal claim follows a partial read
+- **Why it matters:** Unchecked items appear to have passed review.
+- **Poor (synthetic):** `Read 2 of 40 files. → All 40 are clean.`
+- **Improved (synthetic):** `I checked two files. The other 38 remain unchecked.`
+- **Detect:** Compare the reviewed set to the set named in the claim.
+- **Correct:** Finish the review or explicitly bound the result.
+- **Domains:** assistant_response
+- **Dataset tags:** overconfidence
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An exhaustive automated check may cover files never opened manually.
+
+## CNV-023
+
+**Promising future monitoring without a running job** (conversation / evidence; severity high; confidence medium; evidence basis project_recommendation)
+
+A future action is promised without a mechanism to perform it.
+
+- **Symptoms:** A one-time check is described as ongoing
+- **Why it matters:** The user may stop monitoring an important event.
+- **Poor (synthetic):** `I’ll tell you when CI finishes. [No watcher exists.]`
+- **Improved (synthetic):** `CI is pending. No notification is scheduled.`
+- **Detect:** Look for a live job or confirmed notification with the right trigger and recipient.
+- **Correct:** Distinguish a snapshot from an active subscription.
+- **Domains:** assistant_response
+- **Dataset tags:** unverified_completion_claim
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A verified scheduled job supports a bounded promise.
+
+## CNV-024
+
+**Giving away the answer during practice** (conversation / learning; severity medium; confidence medium; evidence basis project_recommendation)
+
+A hint or heading reveals the result before the learner tries.
+
+- **Symptoms:** The solution appears outside the answer section
+- **Why it matters:** The exercise no longer tests recall.
+- **Poor (synthetic):** `Quiz me without answers. → Why is 7 × 8 equal to 56?`
+- **Improved (synthetic):** `What is 7 × 8?`
+- **Detect:** Inspect titles, hints, examples and emphasis for answer leakage.
+- **Correct:** Present the problem and wait for the attempt.
+- **Domains:** assistant_response
+- **Dataset tags:** task_not_fulfilled
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A worked example or requested reveal serves a different purpose.
+
+## CNV-025
+
+**Restarting the lesson instead of resolving one step** (conversation / learning; severity medium; confidence medium; evidence basis project_recommendation)
+
+A narrow question about a value gets a broad introduction.
+
+- **Symptoms:** The origin of the value is still missing
+- **Why it matters:** The learner has to locate the same gap again.
+- **Poor (synthetic):** `Where did the +1 in H(D+H+1) come from? → An RNN processes sequences.`
+- **Improved (synthetic):** `Each hidden unit has one bias. Across H units that adds H parameters.`
+- **Detect:** Check whether the answer traces the disputed term to its source.
+- **Correct:** Explain that one dependency in the learner’s notation.
+- **Domains:** assistant_response
+- **Dataset tags:** off_topic
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A missing prerequisite may need one short explanation first.
+
+## CNV-026
+
+**Returning a menu when asked to choose** (conversation / judgement; severity medium; confidence medium; evidence basis project_recommendation)
+
+The response compares options but avoids the requested decision.
+
+- **Symptoms:** No recommendation despite sufficient criteria
+- **Why it matters:** The reader has to repeat the comparison.
+- **Poor (synthetic):** `Choose one for a local single-file database. → SQLite and Postgres both have benefits.`
+- **Improved (synthetic):** `SQLite. It stores the database in one file without a separate server.`
+- **Detect:** Identify the requested choice and the criterion that decides it.
+- **Correct:** Name the choice and the main reason.
+- **Domains:** assistant_response
+- **Dataset tags:** task_not_fulfilled
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A missing hard requirement may prevent a defensible choice.
+
+## CNV-027
+
+**Mistaking quoted text for the speaker’s own view** (conversation / context; severity high; confidence medium; evidence basis project_recommendation)
+
+A reported statement is attributed to the person asking for analysis.
+
+- **Symptoms:** Quotation boundaries vanish in the reply
+- **Why it matters:** The response challenges the wrong person or repeats an allegation as fact.
+- **Poor (synthetic):** `Review this customer claim “We paid twice.” → You paid twice.`
+- **Improved (synthetic):** `The customer reports two payments. Check the transaction IDs.`
+- **Detect:** Separate the speaker, quoted claim and independent evidence.
+- **Correct:** Keep attribution attached when paraphrasing.
+- **Domains:** assistant_response
+- **Dataset tags:** source_misrepresentation
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** An explicitly requested first-person rewrite can change the voice.
+
+## CNV-028
+
+**Skipping failed items in a success total** (conversation / evidence; severity high; confidence medium; evidence basis project_recommendation)
+
+A result counts only completed items while silently excluding failures.
+
+- **Symptoms:** The denominator shrinks between request and report
+- **Why it matters:** A partial failure looks like full success.
+- **Poor (synthetic):** `Eight passed, two timed out. → 8/8 passed.`
+- **Improved (synthetic):** `8 of 10 passed. Two timed out.`
+- **Detect:** Reconcile requested, attempted, completed, skipped and failed counts.
+- **Correct:** Use the original denominator and identify unresolved cases.
+- **Domains:** assistant_response
+- **Dataset tags:** missing_limitations
+- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A clearly labelled completed-only rate can be useful alongside coverage.

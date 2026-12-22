@@ -1,5 +1,5 @@
 {
-  "categories_version": "0.2.0",
+  "categories_version": "0.3.0",
   "note": "Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.",
   "dataset_statuses": {
     "pilot_synthetic": "Records exist only in the 42-record synthetic, unreviewed text pilot. Not usable for training.",
@@ -14,16 +14,24 @@
       "id": "A",
       "name": "Writing and language",
       "origin": "initial_scope",
-      "scope": "Generic, padded, repetitive or tone-mismatched prose; fake personalisation; content that does not answer the question; translation and terminology problems.",
+      "scope": "Generic, padded, repetitive or tone-mismatched prose; fake personalisation; content that does not answer the question; translation and terminology problems. Conversational length, literal output, language and tone.",
       "kb_patterns": [
         "WRT-001",
         "WRT-002",
         "WRT-003",
         "WRT-004",
-        "ACA-005"
+        "ACA-005",
+        "CNV-011",
+        "CNV-012",
+        "CNV-013",
+        "CNV-014",
+        "CNV-017",
+        "CNV-018",
+        "CNV-019"
       ],
       "skill_references": [
-        "writing.md"
+        "writing.md",
+        "conversation.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",
@@ -181,13 +189,16 @@
       "id": "J",
       "name": "Education and learning",
       "origin": "initial_scope",
-      "scope": "Wrong answer keys, explanations without worked examples, submitted work the author cannot explain.",
+      "scope": "Wrong answer keys, explanations without worked examples, submitted work the author cannot explain. Practice boundaries and targeted explanations.",
       "kb_patterns": [
         "EDU-001",
-        "EDU-002"
+        "EDU-002",
+        "CNV-024",
+        "CNV-025"
       ],
       "skill_references": [
-        "education.md"
+        "education.md",
+        "conversation.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",
@@ -214,15 +225,35 @@
       "id": "L",
       "name": "AI agents and automation",
       "origin": "initial_scope",
-      "scope": "Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation.",
+      "scope": "Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting.",
       "kb_patterns": [
         "AGT-001",
         "AGT-002",
         "AGT-003",
-        "AGT-004"
+        "AGT-004",
+        "CNV-001",
+        "CNV-002",
+        "CNV-003",
+        "CNV-004",
+        "CNV-005",
+        "CNV-006",
+        "CNV-007",
+        "CNV-008",
+        "CNV-009",
+        "CNV-010",
+        "CNV-015",
+        "CNV-016",
+        "CNV-020",
+        "CNV-021",
+        "CNV-022",
+        "CNV-023",
+        "CNV-026",
+        "CNV-027",
+        "CNV-028"
       ],
       "skill_references": [
-        "agents-and-automation.md"
+        "agents-and-automation.md",
+        "conversation.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",

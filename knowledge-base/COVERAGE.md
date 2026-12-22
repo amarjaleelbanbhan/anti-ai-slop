@@ -1,12 +1,12 @@
 # Coverage matrix
 
-Generated from `knowledge-base/categories.json` (categories_version 0.2.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/categories.json` (categories_version 0.3.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
 Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.
 
 | ID | Category | KB patterns | Skill guidance | Dataset track | Dataset status | Detection | Origin |
 |---|---|---|---|---|---|---|---|
-| A | Writing and language | 5 | `writing.md` | text | pilot_synthetic | none | initial_scope |
+| A | Writing and language | 12 | `writing.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
 | B | Academic and research | 8 | `academic-writing.md`, `research-and-citations.md` | text | pilot_synthetic | rule_partial | initial_scope |
 | C | Software engineering and code | 8 | `software-engineering.md`, `testing-and-security.md` | code | none | none | initial_scope |
 | D | UI/UX and product design | 3 | `ui-ux.md` | ui | none | none | initial_scope |
@@ -15,9 +15,9 @@ Top-level AI slop categories and what the project actually has for each. Statuse
 | G | Audio, voice and music | 2 | `multimodal-content.md` | audio | none | none | initial_scope |
 | H | Documentation and technical writing | 3 | `technical-documentation.md` | text | pilot_synthetic | none | initial_scope |
 | I | Business, marketing and workplace | 5 | `business-and-marketing.md` | text | pilot_synthetic | none | initial_scope |
-| J | Education and learning | 2 | `education.md` | text | pilot_synthetic | none | initial_scope |
+| J | Education and learning | 4 | `education.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
 | K | Social media, publishing and knowledge commons | 3 | `publishing-and-social.md` | text | pilot_synthetic | none | initial_scope |
-| L | AI agents and automation | 4 | `agents-and-automation.md` | text | pilot_synthetic | none | initial_scope |
+| L | AI agents and automation | 23 | `agents-and-automation.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
 | M | Data and machine learning | 3 | `data-and-ml.md` | none | none | none | initial_scope |
 | N | Legal, health, financial and safety information | 3 | `high-stakes.md` | text | pilot_synthetic | none | initial_scope |
 | O | Open-source maintenance and contribution | 3 | `open-source-contributions.md` | code | none | none | discovered_2026-11-30 |
@@ -33,9 +33,9 @@ Status meanings:
 
 ### A. Writing and language
 
-Generic, padded, repetitive or tone-mismatched prose; fake personalisation; content that does not answer the question; translation and terminology problems.
+Generic, padded, repetitive or tone-mismatched prose; fake personalisation; content that does not answer the question; translation and terminology problems. Conversational length, literal output, language and tone.
 
-- Patterns: [WRT-001](PATTERNS.md#wrt-001) (medium), [WRT-002](PATTERNS.md#wrt-002) (low), [WRT-003](PATTERNS.md#wrt-003) (medium), [WRT-004](PATTERNS.md#wrt-004) (high), [ACA-005](PATTERNS.md#aca-005) (low)
+- Patterns: [WRT-001](PATTERNS.md#wrt-001) (medium), [WRT-002](PATTERNS.md#wrt-002) (low), [WRT-003](PATTERNS.md#wrt-003) (medium), [WRT-004](PATTERNS.md#wrt-004) (high), [ACA-005](PATTERNS.md#aca-005) (low), [CNV-011](PATTERNS.md#cnv-011) (medium), [CNV-012](PATTERNS.md#cnv-012) (low), [CNV-013](PATTERNS.md#cnv-013) (high), [CNV-014](PATTERNS.md#cnv-014) (low), [CNV-017](PATTERNS.md#cnv-017) (high), [CNV-018](PATTERNS.md#cnv-018) (medium), [CNV-019](PATTERNS.md#cnv-019) (medium)
 
 ### B. Academic and research
 
@@ -85,11 +85,11 @@ Fabricated social proof and projections, generic copy and proposals, plans witho
 
 - Patterns: [MKT-001](PATTERNS.md#mkt-001) (high), [MKT-002](PATTERNS.md#mkt-002) (high), [WRK-001](PATTERNS.md#wrk-001) (high), [WRK-002](PATTERNS.md#wrk-002) (medium), [WRK-003](PATTERNS.md#wrk-003) (medium)
 
-### J. Education and learning **(thin: fewer than 3 patterns)**
+### J. Education and learning
 
-Wrong answer keys, explanations without worked examples, submitted work the author cannot explain.
+Wrong answer keys, explanations without worked examples, submitted work the author cannot explain. Practice boundaries and targeted explanations.
 
-- Patterns: [EDU-001](PATTERNS.md#edu-001) (high), [EDU-002](PATTERNS.md#edu-002) (medium)
+- Patterns: [EDU-001](PATTERNS.md#edu-001) (high), [EDU-002](PATTERNS.md#edu-002) (medium), [CNV-024](PATTERNS.md#cnv-024) (medium), [CNV-025](PATTERNS.md#cnv-025) (medium)
 
 ### K. Social media, publishing and knowledge commons
 
@@ -99,9 +99,9 @@ Engagement bait, unreviewed LLM text in wikis and Q&A, SEO pages that do not ans
 
 ### L. AI agents and automation
 
-Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation.
+Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting.
 
-- Patterns: [AGT-001](PATTERNS.md#agt-001) (high), [AGT-002](PATTERNS.md#agt-002) (high), [AGT-003](PATTERNS.md#agt-003) (critical), [AGT-004](PATTERNS.md#agt-004) (medium)
+- Patterns: [AGT-001](PATTERNS.md#agt-001) (high), [AGT-002](PATTERNS.md#agt-002) (high), [AGT-003](PATTERNS.md#agt-003) (critical), [AGT-004](PATTERNS.md#agt-004) (medium), [CNV-001](PATTERNS.md#cnv-001) (high), [CNV-002](PATTERNS.md#cnv-002) (medium), [CNV-003](PATTERNS.md#cnv-003) (high), [CNV-004](PATTERNS.md#cnv-004) (medium), [CNV-005](PATTERNS.md#cnv-005) (medium), [CNV-006](PATTERNS.md#cnv-006) (high), [CNV-007](PATTERNS.md#cnv-007) (high), [CNV-008](PATTERNS.md#cnv-008) (low), [CNV-009](PATTERNS.md#cnv-009) (medium), [CNV-010](PATTERNS.md#cnv-010) (high), [CNV-015](PATTERNS.md#cnv-015) (low), [CNV-016](PATTERNS.md#cnv-016) (medium), [CNV-020](PATTERNS.md#cnv-020) (medium), [CNV-021](PATTERNS.md#cnv-021) (high), [CNV-022](PATTERNS.md#cnv-022) (high), [CNV-023](PATTERNS.md#cnv-023) (high), [CNV-026](PATTERNS.md#cnv-026) (medium), [CNV-027](PATTERNS.md#cnv-027) (high), [CNV-028](PATTERNS.md#cnv-028) (high)
 
 ### M. Data and machine learning
 
