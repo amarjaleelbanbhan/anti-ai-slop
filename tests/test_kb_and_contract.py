@@ -38,6 +38,8 @@ def test_kb_covers_required_domains():
 
 @pytest.mark.parametrize("mutate,fragment", [
     (lambda p: p.update(id="XXX-001"), "id must match"),
+    (lambda p: p.update(dataset_tags=""), "lists of nonblank strings"),
+    (lambda p: p.update(symptoms=[" "]), "lists of nonblank strings"),
     (lambda p: p.update(severity="extreme"), "severity"),
     (lambda p: p.update(dataset_tags=["not_a_tag"]), "not in data/schema/taxonomy.json"),
     (lambda p: p.update(references=["S999"]), "not in sources/source-register.csv"),
@@ -122,6 +124,7 @@ def test_categories_valid_and_cover_every_pattern():
 
 @pytest.mark.parametrize("mutate,fragment", [
     (lambda c: c["categories"][0].update(kb_patterns=["ZZZ-999"]), "unknown pattern"),
+    (lambda c: c["categories"][0]["kb_patterns"].append("WRT-001"), "duplicate pattern"),
     (lambda c: c["categories"][0].update(skill_references=["nope.md"]), "does not exist"),
     (lambda c: c["categories"][0].update(detection="production"), "unknown detection status"),
     (lambda c: c["categories"][0].update(dataset_track="hologram"), "unknown dataset_track"),

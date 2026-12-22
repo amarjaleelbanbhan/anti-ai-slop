@@ -3,3 +3,5 @@
 data/splits/MANIFEST.json -text
 # Keep the separate plugin byte-identical to its hash baseline
 academic-writing-plugin/** -text
+evals/reports/2026-12-0*/*.json -text
+*.pdf binary

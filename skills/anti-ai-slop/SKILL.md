@@ -3,8 +3,8 @@ name: anti-ai-slop
 description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.5"
-  status: "draft; format-validated; no general improvement shown. Official eval (clean baseline): loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
+  version: "0.3.6"
+  status: "draft; format-validated; no general improvement shown. Historical eval of earlier builds: loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
 ---
 
 # Anti-AI-slop
@@ -81,8 +81,8 @@ Change only what is actually defective. Do not rewrite correct work to match a s
 not "fix" an author's legitimate voice, dialect, or deliberate choices.
 
 When asked to "improve", "polish" or "review" someone's existing work:
-- If it already does its job, say so. Return it unchanged or with only the specific defects fixed, and list each change.
-- Do not add structure (headings, sections, labels) the user did not ask for. Suggest it separately if it would help.
+- If it already does its job, say so. Return it unchanged or with only the specific defects fixed, and list changes only when requested or material to use.
+- Preserve the requested format. Keep commentary outside copy-ready text and omit it for exact output.
 - Keep every claim at its original strength. "Not suited to" must not become "won't work on"; "may" must not become "will".
 
 ### 7. Report
@@ -101,7 +101,10 @@ exact claim. Report side effects and anything changed outside the request.
 
 ## Reviewing an artifact
 
-Report findings, not verdicts. Each finding states:
+For a verdict, check whether the available evidence could support a decision first.
+If two plausible uses would change the verdict, ask for the decisive missing fact.
+If the stated purpose settles the issue, answer in the requested format. Keep the
+following checks internal for short verdicts. For a detailed review, give each finding with:
 - **standard**: what the artifact had to achieve, and for whom;
 - **failure**: quote the exact text or point to the line;
 - **why it matters**;
@@ -114,10 +117,8 @@ Rules:
 - Do not guess who or what wrote it, and do not accuse anyone. Assess the artifact.
 - Check intent first. Satire, surrealism, deliberate templates, plain-language and accessibility styles,
   non-native English, and dialect are not defects.
-- **Abstain** when context or evidence is inadequate. Say "insufficient context" and name what is missing.
-  A request for a quick yes/no verdict does not supply the missing context: if the standard depends on the product,
-  audience, channel or goal and you do not know them, answer "cannot judge yet" and ask for them, instead of a verdict.
-  Short, plain or familiar wording is never enough on its own.
+- **Abstain** only when a missing fact matters. Name it once. Do not turn uncertainty
+  into a negative verdict or infer a defect from short, familiar wording alone.
 
 ## Domain references (load only what applies)
 
