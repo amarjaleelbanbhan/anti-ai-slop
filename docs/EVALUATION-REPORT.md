@@ -1,8 +1,10 @@
 # Skill evaluation report
 
-## Current result: official runner, 2026-12-01 (16 cases, clean baseline)
+See [the paired audit](PAIRED-AUDIT.md) for reproducibility limits. The historical results below do not evaluate the current skill.
 
-**The skill does not yet improve agent output, and it usually does not load.**
+## Historical result: official runner, 2026-12-01 (16 cases, clean baseline)
+
+**These runs did not establish an improvement. Most eligible runs recorded no skill invocation.**
 
 These are the first runs with `claude plugin eval` (Claude Code 2.1.270, the maintainer's Pro login, judge model
 haiku). According to the runner's documentation, each run gets a temporary home and configuration, so no global

@@ -1,0 +1,162 @@
+{
+  "refs": [
+    [
+      "2608.11888",
+      "Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents",
+      "https://arxiv.org/html/2608.11888v1"
+    ],
+    [
+      "2607.22520",
+      "The Regression Tax: Decomposing Why Skills Help — and Hurt — LLM Agents",
+      "https://arxiv.org/html/2607.22520v1"
+    ],
+    [
+      "2604.04323",
+      "How Well Do Agentic Skills Work in the Wild: Benchmarking LLM Skill Usage in Realistic Settings",
+      "https://arxiv.org/html/2604.04323v1"
+    ],
+    [
+      "2602.11988",
+      "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+      "https://arxiv.org/html/2602.11988v1"
+    ],
+    [
+      "2608.01347",
+      "Prompt-Induced Waste in Coding Agents: Reasoning, Effort, Harness Design, and End-to-End Cost",
+      "https://arxiv.org/pdf/2608.01347"
+    ],
+    [
+      "2510.15061",
+      "Antislop: A Comprehensive Framework for Identifying and Eliminating Repetitive Patterns in Language Models",
+      "https://arxiv.org/pdf/2510.15061"
+    ],
+    [
+      "2609.33905",
+      "SlopBench: How Well Can We Rank Language Models by Slop? A Multi-Domain Benchmark of Repetitive AI Writing",
+      "https://arxiv.org/html/2609.33905v1"
+    ],
+    [
+      "2601.00624",
+      "Do Chatbot LLMs Talk Too Much? The YapBench Benchmark",
+      "https://arxiv.org/html/2601.00624v1"
+    ],
+    [
+      "2511.16846",
+      "ConCISE: A Reference-Free Conciseness Evaluation Metric for LLM-Generated Answers",
+      "https://arxiv.org/html/2511.16846v1"
+    ],
+    [
+      "2610.24411",
+      "Ask Less, Ask Better: Allocating User Attention in Proactive LLM Agents with Interruption Budgets",
+      "https://arxiv.org/html/2610.24411v1"
+    ],
+    [
+      "2505.06120",
+      "LLMs Get Lost In Multi-Turn Conversation",
+      "https://arxiv.org/html/2505.06120v1"
+    ],
+    [
+      "2501.17399",
+      "MultiChallenge: A Realistic Multi-Turn Conversation Evaluation Benchmark Challenging to Frontier LLMs",
+      "https://arxiv.org/html/2501.17399v1"
+    ],
+    [
+      "2507.11538",
+      "How Many Instructions Can LLMs Follow at Once?",
+      "https://arxiv.org/html/2507.11538v1"
+    ],
+    [
+      "2404.04475",
+      "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+      "https://arxiv.org/html/2404.04475v1"
+    ],
+    [
+      "2306.05685",
+      "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "https://arxiv.org/pdf/2306.05685"
+    ],
+    [
+      "2611.09113",
+      "Authorization Drift in LLM Agents: Evaluating Boundary Compliance in Multi-Step Tool Use",
+      "https://arxiv.org/pdf/2611.09113"
+    ],
+    [
+      "2601.22047",
+      "On the Paradoxical Interference between Instruction-Following and Task Solving",
+      "https://arxiv.org/html/2601.22047v1"
+    ],
+    [
+      "2606.29957",
+      "SWE-Together: Evaluating Coding Agents in Interactive User Sessions",
+      "https://arxiv.org/html/2606.29957v1"
+    ],
+    [
+      "2506.09038",
+      "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+      "https://arxiv.org/html/2506.09038v1"
+    ],
+    [
+      "2602.11199",
+      "When and What to Ask: AskBench and Rubric-Guided RLVR for LLM Clarification",
+      "https://arxiv.org/html/2602.11199v1"
+    ],
+    [
+      "N18-1074",
+      "FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+      "https://aclanthology.org/N18-1074/"
+    ],
+    [
+      "2020.acl-main.442",
+      "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+      "https://aclanthology.org/2020.acl-main.442/"
+    ],
+    [
+      "N18-2017",
+      "Annotation Artifacts in Natural Language Inference Data",
+      "https://aclanthology.org/N18-2017/"
+    ]
+  ],
+  "queries": [
+    "LLM instruction side effects unintended behaviors collateral damage system prompt regression site:arxiv.org",
+    "LLM prompt constraints overrefusal instruction following tradeoff excessive alignment site:arxiv.org",
+    "LLM brevity prompt conciseness accuracy response length YapBench site:arxiv.org",
+    "LLM skill selection invocation failure agent skills benchmark skill negative transfer site:arxiv.org",
+    "LLM task success interaction cost clarification interruption budget user attention site:arxiv.org",
+    "LLM multi turn instruction correction conversational benchmark context update site:arxiv.org",
+    "LLM slop repetitive writing evaluation slopbench site:arxiv.org",
+    "LLM short prompt agents.md context files cost task success coding agents site:arxiv.org",
+    "LLM multi constraint instructions benchmark instruction interference IFScale site:arxiv.org",
+    "LLM sycophancy anti sycophancy prompts contrarian tradeoff site:arxiv.org",
+    "LLM agent overreach authorization overshoot scope benchmark site:arxiv.org",
+    "LLM judge length bias controlled verbosity AlpacaEval site:arxiv.org",
+    "LLM conditional abstention paired answerable unanswerable minimal pairs overabstention context sufficient selective QA",
+    "LLM when to clarify paired ambiguous clear prompts unnecessary clarification human request benchmark askbench",
+    "LLM evaluation context sufficiency identical response contrasting contexts judge contrastive paired minimal prompts over refusal"
+  ],
+  "first_author": [
+    "Dong",
+    "Tank",
+    "Liu",
+    "Gloaguen",
+    "Weinberger",
+    "Paech",
+    "Roongta",
+    "Borisov",
+    "Ghafari",
+    "Zhang",
+    "Laban",
+    "Sirdeshmukh",
+    "Jaroslawicz",
+    "Dubois",
+    "Zheng",
+    "Cao",
+    "Qi",
+    "Wu",
+    "Kirichenko",
+    "Zhao",
+    "Thorne",
+    "Ribeiro",
+    "Gururangan"
+  ],
+  "scope": "First 20 are selected arXiv records. The audit added 3 ACL Anthology proceedings papers via direct lookup. Names are first authors only."
+}

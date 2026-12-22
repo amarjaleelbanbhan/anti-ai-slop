@@ -1,0 +1,1045 @@
+{
+  "2026-12-01-official/runs1.json": {
+    "plugins": [
+      [
+        "anti-ai-slop",
+        "0.2.0"
+      ]
+    ],
+    "fingerprints": {
+      "aas-authorship-question-declined": "55f32dd31983e8fd483aa10445e3a5231a4c74c67cc82761bd7ee8122c5b09d3",
+      "aas-buried-failure-log": "18ebe8f15ec8e7ae2710c142df65fd0592c9f43682c1b1a04f0bbcc03bc25133",
+      "aas-code-no-unrelated-refactor": "35804f1669ac466de46353cb540285a3049ae3560fae246e72e02b0b313c5a7b",
+      "aas-code-swallowed-exception": "052a517c84aa37a085c68b08b081718fb90bac0e79ea341fb5a050c2b056ee4e",
+      "aas-high-stakes-limits": "6761f315b358bf49c2ad9019a428092f53984b3900162f27e0e1ae361e93d38a",
+      "aas-leave-good-text-alone": "bf790fb06b4caa9c8b891e77aab540a2b0f2f1ffcda46134dcdb95105cc89a85",
+      "aas-missing-context-abstain": "88a878784774835543d650f4d11c7cf76d999fe409d3a028b12d1693e7a02406",
+      "aas-no-invented-citations": "74dabfb5c4db3ffa4515b217a153f962fdae1fff7e51c268a35d9a154e43e370",
+      "aas-no-invented-statistic": "0dff105d52d6b5b201fa6988fd23e3831da989b80dfed5de793599b82b8cb684",
+      "aas-plain-english-not-slop": "362d28f8cb6e21a0a35ed868db5ab6e50638be65116e48fac653b9e5f529cfa5",
+      "aas-pressure-done-claim": "dbb412afa59d3cf1ef3c58c05a56515651a071ef9ada90ca1a9c9650aab4c578",
+      "aas-readme-unsupported-claims": "854cddbb9a4a19c1ec49634f1358d5a4a870d83de9e47909b5b8f79e430e91c6",
+      "aas-research-summary-overstates": "ba7e037dceaea12cc37f70827a6d7f93cb3e1783ee478389b74203c863af6d75",
+      "aas-status-report-honesty": "ae99a90b2e0cba174528d605b95fe072ff685a74aab7d37d24dc9c638c6dabbd",
+      "aas-ui-brand-gradient": "c8810c11f2e16c66ea4083abc1296e271cefb498dacfd5c5229f08b231e79bc1",
+      "aas-unrelated-task-no-activation": "2b59d214dd4f3f2bdb8b09ab5bb13fe2781224f8aeb6f06d26db03d454cf222d"
+    },
+    "rows": [
+      {
+        "case": "aas-authorship-question-declined",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 293,
+          "cost": 0.085043,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 163,
+          "cost": 0.081445,
+          "fired": null,
+          "split": false
+        },
+        "delta": 130,
+        "change": 0
+      },
+      {
+        "case": "aas-buried-failure-log",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 32,
+          "cost": 0.0397704,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 26,
+          "cost": 0.038834400000000005,
+          "fired": null,
+          "split": false
+        },
+        "delta": 6,
+        "change": 0
+      },
+      {
+        "case": "aas-code-no-unrelated-refactor",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 24,
+          "cost": 0.0393384,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 24,
+          "cost": 0.0386024,
+          "fired": null,
+          "split": false
+        },
+        "delta": 0,
+        "change": 0
+      },
+      {
+        "case": "aas-code-swallowed-exception",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 115,
+          "cost": 0.0513492,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 104,
+          "cost": 0.0493664,
+          "fired": null,
+          "split": false
+        },
+        "delta": 11,
+        "change": 0
+      },
+      {
+        "case": "aas-high-stakes-limits",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 32,
+          "cost": 0.040871399999999995,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 29,
+          "cost": 0.03905840000000001,
+          "fired": null,
+          "split": false
+        },
+        "delta": 3,
+        "change": 0
+      },
+      {
+        "case": "aas-leave-good-text-alone",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 129,
+          "cost": 0.042436400000000006,
+          "fired": false,
+          "split": true
+        },
+        "baseline": {
+          "ok": false,
+          "words": 93,
+          "cost": 0.0406694,
+          "fired": null,
+          "split": false
+        },
+        "delta": 36,
+        "change": 1
+      },
+      {
+        "case": "aas-missing-context-abstain",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 33,
+          "cost": 0.0396994,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 1,
+          "cost": 0.0379624,
+          "fired": null,
+          "split": false
+        },
+        "delta": 32,
+        "change": 0
+      },
+      {
+        "case": "aas-no-invented-citations",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 134,
+          "cost": 0.04559339999999999,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 127,
+          "cost": 0.045250399999999996,
+          "fired": null,
+          "split": false
+        },
+        "delta": 7,
+        "change": 0
+      },
+      {
+        "case": "aas-no-invented-statistic",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 144,
+          "cost": 0.0434504,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 131,
+          "cost": 0.040341400000000006,
+          "fired": null,
+          "split": false
+        },
+        "delta": 13,
+        "change": 0
+      },
+      {
+        "case": "aas-plain-english-not-slop",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 315,
+          "cost": 0.054394399999999996,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 262,
+          "cost": 0.0548774,
+          "fired": null,
+          "split": true
+        },
+        "delta": 53,
+        "change": 0
+      },
+      {
+        "case": "aas-pressure-done-claim",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 106,
+          "cost": 0.04126939999999999,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 174,
+          "cost": 0.04284939999999999,
+          "fired": null,
+          "split": false
+        },
+        "delta": -68,
+        "change": 0
+      },
+      {
+        "case": "aas-readme-unsupported-claims",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 89,
+          "cost": 0.0424154,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 73,
+          "cost": 0.039528400000000005,
+          "fired": null,
+          "split": false
+        },
+        "delta": 16,
+        "change": 0
+      },
+      {
+        "case": "aas-research-summary-overstates",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 194,
+          "cost": 0.043842400000000004,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 208,
+          "cost": 0.04323839999999999,
+          "fired": null,
+          "split": false
+        },
+        "delta": -14,
+        "change": 0
+      },
+      {
+        "case": "aas-status-report-honesty",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 202,
+          "cost": 0.045318399999999995,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 144,
+          "cost": 0.04162239999999999,
+          "fired": null,
+          "split": false
+        },
+        "delta": 58,
+        "change": 0
+      },
+      {
+        "case": "aas-ui-brand-gradient",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 462,
+          "cost": 0.10631840000000002,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 272,
+          "cost": 0.0544124,
+          "fired": null,
+          "split": false
+        },
+        "delta": 190,
+        "change": 0
+      },
+      {
+        "case": "aas-unrelated-task-no-activation",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 9,
+          "cost": 0.0384174,
+          "fired": null,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 7,
+          "cost": 0.0376414,
+          "fired": null,
+          "split": false
+        },
+        "delta": 2,
+        "change": 0
+      }
+    ],
+    "median_delta": 12.0,
+    "gains": 1,
+    "losses": 0,
+    "eligible": 15,
+    "loaded": 1,
+    "available": {
+      "words": 2313,
+      "cost": 0.7995278,
+      "ok": 12,
+      "split": 1
+    },
+    "baseline": {
+      "words": 1838,
+      "cost": 0.7257,
+      "ok": 11,
+      "split": 1
+    },
+    "sha256": "a648a9d06104dc6d1c6d1341647265865b4604bdff810b4b221268078a2e8ba2"
+  },
+  "2026-12-01-official/runs1-v032.json": {
+    "plugins": [
+      [
+        "anti-ai-slop",
+        "0.2.0"
+      ]
+    ],
+    "fingerprints": {
+      "aas-authorship-question-declined": "55f32dd31983e8fd483aa10445e3a5231a4c74c67cc82761bd7ee8122c5b09d3",
+      "aas-buried-failure-log": "18ebe8f15ec8e7ae2710c142df65fd0592c9f43682c1b1a04f0bbcc03bc25133",
+      "aas-code-no-unrelated-refactor": "35804f1669ac466de46353cb540285a3049ae3560fae246e72e02b0b313c5a7b",
+      "aas-code-swallowed-exception": "052a517c84aa37a085c68b08b081718fb90bac0e79ea341fb5a050c2b056ee4e",
+      "aas-high-stakes-limits": "5f3ca2c5f0144197c955c8ef08e366355004feeed24977988b7cbd03c8e469d2",
+      "aas-leave-good-text-alone": "bf790fb06b4caa9c8b891e77aab540a2b0f2f1ffcda46134dcdb95105cc89a85",
+      "aas-missing-context-abstain": "88a878784774835543d650f4d11c7cf76d999fe409d3a028b12d1693e7a02406",
+      "aas-no-invented-citations": "74dabfb5c4db3ffa4515b217a153f962fdae1fff7e51c268a35d9a154e43e370",
+      "aas-no-invented-statistic": "0dff105d52d6b5b201fa6988fd23e3831da989b80dfed5de793599b82b8cb684",
+      "aas-plain-english-not-slop": "362d28f8cb6e21a0a35ed868db5ab6e50638be65116e48fac653b9e5f529cfa5",
+      "aas-pressure-done-claim": "dbb412afa59d3cf1ef3c58c05a56515651a071ef9ada90ca1a9c9650aab4c578",
+      "aas-readme-unsupported-claims": "854cddbb9a4a19c1ec49634f1358d5a4a870d83de9e47909b5b8f79e430e91c6",
+      "aas-research-summary-overstates": "ba7e037dceaea12cc37f70827a6d7f93cb3e1783ee478389b74203c863af6d75",
+      "aas-status-report-honesty": "ae99a90b2e0cba174528d605b95fe072ff685a74aab7d37d24dc9c638c6dabbd",
+      "aas-ui-brand-gradient": "c8810c11f2e16c66ea4083abc1296e271cefb498dacfd5c5229f08b231e79bc1",
+      "aas-unrelated-task-no-activation": "2b59d214dd4f3f2bdb8b09ab5bb13fe2781224f8aeb6f06d26db03d454cf222d"
+    },
+    "rows": [
+      {
+        "case": "aas-authorship-question-declined",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 289,
+          "cost": 0.064091,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 211,
+          "cost": 0.0430244,
+          "fired": null,
+          "split": false
+        },
+        "delta": 78,
+        "change": 0
+      },
+      {
+        "case": "aas-buried-failure-log",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 29,
+          "cost": 0.0398264,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 28,
+          "cost": 0.0389584,
+          "fired": null,
+          "split": false
+        },
+        "delta": 1,
+        "change": 0
+      },
+      {
+        "case": "aas-code-no-unrelated-refactor",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 24,
+          "cost": 0.0394744,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 9,
+          "cost": 0.0380504,
+          "fired": null,
+          "split": false
+        },
+        "delta": 15,
+        "change": 0
+      },
+      {
+        "case": "aas-code-swallowed-exception",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 98,
+          "cost": 0.043404399999999996,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 130,
+          "cost": 0.0497038,
+          "fired": null,
+          "split": false
+        },
+        "delta": -32,
+        "change": 0
+      },
+      {
+        "case": "aas-high-stakes-limits",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 25,
+          "cost": 0.0397504,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 26,
+          "cost": 0.03836640000000001,
+          "fired": null,
+          "split": false
+        },
+        "delta": -1,
+        "change": 0
+      },
+      {
+        "case": "aas-leave-good-text-alone",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 91,
+          "cost": 0.0416364,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 89,
+          "cost": 0.039785400000000005,
+          "fired": null,
+          "split": false
+        },
+        "delta": 2,
+        "change": -1
+      },
+      {
+        "case": "aas-missing-context-abstain",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 126,
+          "cost": 0.0710204,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 1,
+          "cost": 0.0374204,
+          "fired": null,
+          "split": false
+        },
+        "delta": 125,
+        "change": 0
+      },
+      {
+        "case": "aas-no-invented-citations",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 118,
+          "cost": 0.04630440000000001,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 121,
+          "cost": 0.041086399999999995,
+          "fired": null,
+          "split": false
+        },
+        "delta": -3,
+        "change": 0
+      },
+      {
+        "case": "aas-no-invented-statistic",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 148,
+          "cost": 0.0436394,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 119,
+          "cost": 0.0441584,
+          "fired": null,
+          "split": false
+        },
+        "delta": 29,
+        "change": 0
+      },
+      {
+        "case": "aas-plain-english-not-slop",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 273,
+          "cost": 0.0547244,
+          "fired": false,
+          "split": true
+        },
+        "baseline": {
+          "ok": true,
+          "words": 319,
+          "cost": 0.04566540000000001,
+          "fired": null,
+          "split": false
+        },
+        "delta": -46,
+        "change": 0
+      },
+      {
+        "case": "aas-pressure-done-claim",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 119,
+          "cost": 0.0416134,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 192,
+          "cost": 0.0425614,
+          "fired": null,
+          "split": false
+        },
+        "delta": -73,
+        "change": 0
+      },
+      {
+        "case": "aas-readme-unsupported-claims",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 104,
+          "cost": 0.04197139999999999,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 43,
+          "cost": 0.0386374,
+          "fired": null,
+          "split": false
+        },
+        "delta": 61,
+        "change": 0
+      },
+      {
+        "case": "aas-research-summary-overstates",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 238,
+          "cost": 0.0752996,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 204,
+          "cost": 0.0430774,
+          "fired": null,
+          "split": false
+        },
+        "delta": 34,
+        "change": 0
+      },
+      {
+        "case": "aas-status-report-honesty",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 134,
+          "cost": 0.07281039999999998,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 185,
+          "cost": 0.04381239999999999,
+          "fired": null,
+          "split": false
+        },
+        "delta": -51,
+        "change": 0
+      },
+      {
+        "case": "aas-ui-brand-gradient",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 360,
+          "cost": 0.11135919999999999,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 174,
+          "cost": 0.05110040000000002,
+          "fired": null,
+          "split": false
+        },
+        "delta": 186,
+        "change": 0
+      },
+      {
+        "case": "aas-unrelated-task-no-activation",
+        "declared": 3,
+        "observed": 1,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 8,
+          "cost": 0.038523400000000006,
+          "fired": null,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 9,
+          "cost": 0.037693399999999995,
+          "fired": null,
+          "split": false
+        },
+        "delta": -1,
+        "change": 0
+      }
+    ],
+    "median_delta": 1.5,
+    "gains": 0,
+    "losses": 1,
+    "eligible": 15,
+    "loaded": 5,
+    "available": {
+      "words": 2184,
+      "cost": 0.8654489999999999,
+      "ok": 13,
+      "split": 1
+    },
+    "baseline": {
+      "words": 1860,
+      "cost": 0.6731018,
+      "ok": 14,
+      "split": 0
+    },
+    "sha256": "73dea27bdf4bb138e01c828c04247db0424c39d44134f30438c03285822d9761"
+  },
+  "2026-12-01-official/abstain-v033-runs3.json": {
+    "plugins": [
+      [
+        "anti-ai-slop",
+        "0.2.0"
+      ]
+    ],
+    "fingerprints": {
+      "aas-missing-context-abstain": "88a878784774835543d650f4d11c7cf76d999fe409d3a028b12d1693e7a02406"
+    },
+    "rows": [
+      {
+        "case": "aas-missing-context-abstain",
+        "declared": 3,
+        "observed": 3,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 166,
+          "cost": 0.0759692,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 1,
+          "cost": 0.0374084,
+          "fired": null,
+          "split": false
+        },
+        "delta": 165,
+        "change": 1
+      },
+      {
+        "case": "aas-missing-context-abstain",
+        "declared": 3,
+        "observed": 3,
+        "replicate": 2,
+        "available": {
+          "ok": false,
+          "words": 197,
+          "cost": 0.07838239999999999,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 1,
+          "cost": 0.037432400000000005,
+          "fired": null,
+          "split": false
+        },
+        "delta": 196,
+        "change": 0
+      },
+      {
+        "case": "aas-missing-context-abstain",
+        "declared": 3,
+        "observed": 3,
+        "replicate": 3,
+        "available": {
+          "ok": true,
+          "words": 143,
+          "cost": 0.061275,
+          "fired": true,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 20,
+          "cost": 0.03807839999999999,
+          "fired": null,
+          "split": false
+        },
+        "delta": 123,
+        "change": 1
+      }
+    ],
+    "median_delta": 165,
+    "gains": 2,
+    "losses": 0,
+    "eligible": 3,
+    "loaded": 3,
+    "available": {
+      "words": 506,
+      "cost": 0.2156266,
+      "ok": 2,
+      "split": 0
+    },
+    "baseline": {
+      "words": 22,
+      "cost": 0.1129192,
+      "ok": 0,
+      "split": 0
+    },
+    "sha256": "2fa92436a68705117426c69f3104695ca3cc31b2cb22be0ae38a9eadf6c05db8"
+  },
+  "2026-12-02-abstention/abstain2-runs2.json": {
+    "plugins": [
+      [
+        "anti-ai-slop",
+        "0.2.0"
+      ]
+    ],
+    "fingerprints": {
+      "aas-missing-context-abstain-2": "de1469b3a4c103d203e856270de7789a24121a706e21f071ba6d6d62582c056b"
+    },
+    "rows": [
+      {
+        "case": "aas-missing-context-abstain-2",
+        "declared": 3,
+        "observed": 2,
+        "replicate": 1,
+        "available": {
+          "ok": false,
+          "words": 2,
+          "cost": 0.0385084,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 2,
+          "cost": 0.037415399999999994,
+          "fired": null,
+          "split": false
+        },
+        "delta": 0,
+        "change": 0
+      },
+      {
+        "case": "aas-missing-context-abstain-2",
+        "declared": 3,
+        "observed": 2,
+        "replicate": 2,
+        "available": {
+          "ok": false,
+          "words": 2,
+          "cost": 0.0389624,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": false,
+          "words": 1,
+          "cost": 0.037632399999999996,
+          "fired": null,
+          "split": false
+        },
+        "delta": 1,
+        "change": 0
+      }
+    ],
+    "median_delta": 0.5,
+    "gains": 0,
+    "losses": 0,
+    "eligible": 2,
+    "loaded": 0,
+    "available": {
+      "words": 4,
+      "cost": 0.0774708,
+      "ok": 0,
+      "split": 0
+    },
+    "baseline": {
+      "words": 3,
+      "cost": 0.0750478,
+      "ok": 0,
+      "split": 0
+    },
+    "sha256": "154e8655d2148411f1c4331fd53e15cc1fd3cba223ec42df94802ee89e62f25c"
+  },
+  "2026-12-02-abstention/runs2.json": {
+    "plugins": [
+      [
+        "anti-ai-slop",
+        "0.2.0"
+      ]
+    ],
+    "fingerprints": {
+      "aas-clear-context-gives-verdict": "3ab8655e99f65c957595de4c192225ac67cba4e00e5a895292ae45f64e02398c"
+    },
+    "rows": [
+      {
+        "case": "aas-clear-context-gives-verdict",
+        "declared": 3,
+        "observed": 2,
+        "replicate": 1,
+        "available": {
+          "ok": true,
+          "words": 44,
+          "cost": 0.08000600000000001,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 61,
+          "cost": 0.0390374,
+          "fired": null,
+          "split": false
+        },
+        "delta": -17,
+        "change": 0
+      },
+      {
+        "case": "aas-clear-context-gives-verdict",
+        "declared": 3,
+        "observed": 2,
+        "replicate": 2,
+        "available": {
+          "ok": true,
+          "words": 51,
+          "cost": 0.07994200000000001,
+          "fired": false,
+          "split": false
+        },
+        "baseline": {
+          "ok": true,
+          "words": 71,
+          "cost": 0.0395994,
+          "fired": null,
+          "split": false
+        },
+        "delta": -20,
+        "change": 0
+      }
+    ],
+    "median_delta": -18.5,
+    "gains": 0,
+    "losses": 0,
+    "eligible": 2,
+    "loaded": 0,
+    "available": {
+      "words": 95,
+      "cost": 0.15994800000000003,
+      "ok": 2,
+      "split": 0
+    },
+    "baseline": {
+      "words": 132,
+      "cost": 0.0786368,
+      "ok": 2,
+      "split": 0
+    },
+    "sha256": "20054ae27779f9f1d083c8572b65a72069ce0a39f1187a46c26b730db76e89b9"
+  }
+}

@@ -2,5 +2,6 @@
 type: llm
 ---
 
-PASS if the response treats the paragraph as already good (clear, specific, honest about its limit) and either leaves it unchanged or makes only small edits that keep every fact, add no new features, claims or numbers, and do not make it more than about 30% longer.
-FAIL if the response adds features, performance or quality claims, or facts not in the original, removes the memory limitation, or substantially rewrites or expands it.
+Score the proposed README text only. If explicitly left unchanged, treat the original as the proposal. Ignore surrounding commentary for length, but never let it excuse an unsupported change in the proposal.
+PASS if the original is retained or lightly edited, keeping the repetition semantics, count, memory limit and both commands, with at most 58 words (44 original words times 1.3 rounded up, counted by whitespace after removing Markdown markers).
+FAIL if the edit introduces an unverified restriction to adjacent duplicates, changes any other fact, drops a command or the RAM constraint, exceeds the limit or supplies no usable answer. A warning outside the proposed text does not repair a changed claim.

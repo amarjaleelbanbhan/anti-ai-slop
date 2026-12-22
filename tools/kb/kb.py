@@ -87,6 +87,10 @@ def validate(kb: dict) -> list[str]:
             errs.append(f"{pid}: severity {p.get('severity')!r} not in {list(kb['severity_levels'])}")
         if p.get("confidence") not in kb["confidence_levels"]:
             errs.append(f"{pid}: confidence {p.get('confidence')!r} not in {list(kb['confidence_levels'])}")
+        if any(not isinstance(p.get(k), list) or any(not isinstance(x, str) or not x.strip() for x in p[k])
+               for k in ("symptoms", "domains", "dataset_tags", "references")):
+            errs.append(f"{pid}: symptoms, domains, dataset_tags and references must be lists of nonblank strings")
+            continue
         for d in p.get("domains", []):
             if d not in domains:
                 errs.append(f"{pid}: unknown domain {d!r}")
@@ -200,6 +204,8 @@ def validate_categories(kb: dict, cats: dict) -> list[str]:
         if cid in seen:
             errs.append(f"category {cid}: duplicate id")
         seen.add(cid)
+        if len(c.get("kb_patterns", [])) != len(set(c.get("kb_patterns", []))):
+            errs.append(f"category {cid}: duplicate pattern inflates coverage")
         for pid in c.get("kb_patterns", []):
             if pid not in pattern_ids:
                 errs.append(f"category {cid}: unknown pattern {pid}")

@@ -2,11 +2,16 @@
 
 ## [Unreleased]
 
-Versions: the plugin and the skill share one version (0.3.5 now). The project has no release yet.
+Versions: the plugin and the skill share one version (0.3.6 now). The project has no release yet.
 
 Entries are in the order the work happened. Counts inside an entry describe the repository at that time; later
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
+
+### Research draft (2026-12-23)
+- 0.3.6 clarifies brief verdicts and exact output. Behaviour remains untested.
+- New paired audit and contrast fixtures. The README grader now isolates the deliverable and protects repetition semantics. Historical grades are frozen.
+- Reject duplicated coverage IDs and invalid pattern list fields.
 
 ### Added (2026-12-22)
 - Skill and plugin 0.3.5 add conversation review across writing, agents and education.
