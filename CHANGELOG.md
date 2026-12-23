@@ -8,6 +8,11 @@ Entries are in the order the work happened. Counts inside an entry describe the 
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
 
+### Independent review (2026-12-23)
+- Skill and plugin 0.3.7 add checks for consequential premises, prior work and reuse.
+- KB 0.6.0 revises AGT-002 and adds AGT-005, RES-005, COD-005 and two controls.
+  Sources S35–S40 and synthetic evaluations accompany the guidance. No dataset or detector changes.
+
 ### Research draft (2026-12-23)
 - 0.3.6 clarifies brief verdicts and exact output. Behaviour remains untested.
 - New paired audit and contrast fixtures. The README grader now isolates the deliverable and protects repetition semantics. Historical grades are frozen.

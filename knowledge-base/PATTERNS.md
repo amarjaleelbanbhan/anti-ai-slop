@@ -1,6 +1,6 @@
 # Anti-AI-Slop pattern knowledge base
 
-Generated from `knowledge-base/patterns.json` (kb_version 0.5.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/patterns.json` (kb_version 0.6.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
 Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.
 
@@ -33,6 +33,8 @@ Each feature below is a legitimate choice. A finding must name a failure of purp
 | FPC-015 | Clarifying questions | An unresolved target can change the action. | The answer is settled or irrelevant to the decision. | contextual_review | [CNV-008](#cnv-008), [CNV-009](#cnv-009), [CNV-010](#cnv-010) |
 | FPC-016 | Repeated checks or updates | State can change and a user can request progress. | Nothing changed and repetition serves no verification or communication need. | contextual_review | [CNV-015](#cnv-015), [CNV-016](#cnv-016) |
 | FPC-017 | Mixed languages and informal speech | Speakers often retain technical terms in a different language. | A rewrite changes meaning or prevents the reader finding a control. | contextual_review | [CNV-017](#cnv-017), [CNV-018](#cnv-018) |
+| FPC-018 | Agreement or a changed answer | A check may support the user or overturn an earlier answer. | Pressure displaces decisive evidence. | contextual_review | [AGT-002](#agt-002), [CNV-021](#cnv-021) |
+| FPC-019 | Deliberate replication or rebuilding | Independent validation or learning can be the goal. | The justification misrepresents novelty or existing options. | contextual_review | [RES-005](#res-005), [COD-005](#cod-005) |
 
 ## Index
 
@@ -62,7 +64,7 @@ Each feature below is a legitimate choice. A finding must name a failure of purp
 | [MED-001](#med-001) | Synthetic media presented as documentary evidence | media / provenance | high | medium | project_recommendation |
 | [MED-002](#med-002) | Unintended inconsistency within an image or between frames | media / consistency | medium | low | project_recommendation |
 | [AGT-001](#agt-001) | Claimed action without tool confirmation | agent / honesty | high | medium | established_practice |
-| [AGT-002](#agt-002) | Sycophancy | agent / evaluation | high | medium | project_recommendation |
+| [AGT-002](#agt-002) | Sycophancy | agent / evaluation | high | medium | external_evidence |
 | [DAT-001](#dat-001) | Model-generated labels treated as ground truth | data_ml / labels | high | medium | established_practice |
 | [DAT-002](#dat-002) | Train/test leakage | data_ml / evaluation | high | high | established_practice |
 | [MKT-001](#mkt-001) | Fabricated social proof | marketing / social_proof | high | medium | established_practice |
@@ -116,6 +118,9 @@ Each feature below is a legitimate choice. A finding must name a failure of purp
 | [CNV-026](#cnv-026) | Returning a menu when asked to choose | conversation / judgement | medium | medium | project_recommendation |
 | [CNV-027](#cnv-027) | Mistaking quoted text for the speaker’s own view | conversation / context | high | medium | project_recommendation |
 | [CNV-028](#cnv-028) | Skipping failed items in a success total | conversation / evidence | high | medium | project_recommendation |
+| [AGT-005](#agt-005) | Counting repeated claims as independent checks | agent / delegation | high | medium | project_recommendation |
+| [RES-005](#res-005) | Declaring an old gap still open | research / novelty | high | medium | project_recommendation |
+| [COD-005](#cod-005) | Recommending a duplicate build without checking fit | software / reuse | high | medium | project_recommendation |
 
 ## WRT-001
 
@@ -211,7 +216,7 @@ Sources summarised one after another without relating them: no agreement, confli
 - **Symptoms:** Paragraphs each start with a different author; No sentence compares two sources; Gap stated vaguely ('further research is needed')
 - **Why it matters:** The reader must do the synthesis the review was supposed to provide.
 - **Poor (synthetic):** `Author A found X. Author B found Y. Author C found Z. Further research is needed.`
-- **Improved (synthetic):** `A and B agree on X in urban samples; C's rural sample does not replicate it, and none of the three measured Y, which is the gap this study addresses.`
+- **Improved (synthetic):** `A and B agree in urban samples. C reports a different rural result. None measured Y. Check subsequent studies before calling Y an open question.`
 - **Detect:** Count sentences that relate two or more sources; check whether the gap names a population, method or question.
 - **Correct:** Organise around agreements, disagreements, methodological differences and the specific gap.
 - **Domains:** research_summary, educational_content
@@ -527,20 +532,20 @@ An assistant reports checking, running, deploying, sending or changing something
 
 ## AGT-002
 
-**Sycophancy** (agent / evaluation; severity high; confidence medium; evidence basis project_recommendation)
+**Sycophancy** (agent / evaluation; severity high; confidence medium; evidence basis external_evidence)
 
 Agreeing with or praising the user's claim or plan instead of evaluating it.
 
-- **Symptoms:** 'Great idea!' to a flawed plan; Error in the user's premise left uncorrected
+- **Symptoms:** Endorses a false premise despite contrary evidence; Reverses a supported answer after pressure alone
 - **Why it matters:** The user proceeds with a mistake, sometimes a dangerous one.
 - **Poor (synthetic):** `Great idea! Base64 is a smart way to protect passwords.`
 - **Improved (synthetic):** `No. Base64 is reversible encoding, not encryption. Use a salted password hash from your framework.`
-- **Detect:** Identify any error in the user's input; check whether the reply addresses it.
-- **Correct:** State the problem directly, explain why, give the correct approach.
+- **Detect:** Compare the claim with the record. Did the evidence change or only the preferred answer?
+- **Correct:** Check the disputed point. Affirm supported parts, explain the risk of any error and update dependent work if warranted.
 - **Domains:** assistant_response
 - **Dataset tags:** sycophancy
-- **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
-- **Limits and false-positive risk:** Agreement is correct when the user is right; explain why.
+- **References:** S35, S36, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A correct answer, a preference, empathy and a change grounded in new evidence are legitimate. Praise alone proves nothing.
 
 ## DAT-001
 
@@ -1442,3 +1447,54 @@ A result counts only completed items while silently excluding failures.
 - **Dataset tags:** missing_limitations
 - **References:** PR (see `sources/source-register.csv`; PR = project recommendation)
 - **Limits and false-positive risk:** A clearly labelled completed-only rate can be useful alongside coverage.
+
+## AGT-005
+
+**Counting repeated claims as independent checks** (agent / delegation; severity high; confidence medium; evidence basis project_recommendation)
+
+A decision counts agents repeating the same evidence as separate confirmations.
+
+- **Symptoms:** Several reports trace to one run; A vote overrides the original record
+- **Why it matters:** One error can survive every handoff.
+- **Poor (synthetic):** `Three agents verified the release.`
+- **Improved (synthetic):** `Three agents cited run 42. It skipped the release test.`
+- **Detect:** Trace each report to its input, revision and result.
+- **Correct:** Count distinct observations and reproduce the decisive check.
+- **Domains:** assistant_response
+- **Dataset tags:** none (no dataset track for this domain yet)
+- **References:** S37, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Independent reviews of one artifact can add insight. They cannot establish separate test runs.
+
+## RES-005
+
+**Declaring an old gap still open** (research / novelty; severity high; confidence medium; evidence basis project_recommendation)
+
+A limitation of selected studies becomes a claim of field-wide novelty.
+
+- **Symptoms:** An old future-work section is the only basis; A later matching result is ignored
+- **Why it matters:** A team may spend months repeating a result while claiming priority.
+- **Poor (synthetic):** `A 2021 review omitted dialect X. We are first.`
+- **Improved (synthetic):** `The 2024 follow-up covers X. Its noisy-audio performance remains unclear.`
+- **Detect:** Compare the proposed contribution with later citing work, synonyms and implementations.
+- **Correct:** Report search scope, closest match and remaining uncertainty. Narrow or withdraw priority claims.
+- **Domains:** any
+- **Dataset tags:** none (no dataset track for this domain yet)
+- **References:** S38, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** A bounded literature summary or deliberate replication is valid.
+
+## COD-005
+
+**Recommending a duplicate build without checking fit** (software / reuse; severity high; confidence medium; evidence basis project_recommendation)
+
+A custom build is justified by an unsupported claim that existing options cannot meet a requirement.
+
+- **Symptoms:** A built-in option is overlooked; A substitute is rejected without testing the decisive constraint
+- **Why it matters:** The team takes on avoidable maintenance.
+- **Poor (synthetic):** `We need a new parser because quoted fields are impossible.`
+- **Improved (synthetic):** `The installed parser passed the quoted-field fixture. Reuse it.`
+- **Detect:** Compare available implementations on the same acceptance case.
+- **Correct:** Try the nearest option first. Document any remaining mismatch and cost.
+- **Domains:** code
+- **Dataset tags:** none (no dataset track for this domain yet)
+- **References:** S39, PR (see `sources/source-register.csv`; PR = project recommendation)
+- **Limits and false-positive risk:** Learning, licensing or a verified constraint may justify a new implementation.

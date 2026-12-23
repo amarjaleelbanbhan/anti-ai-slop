@@ -1,9 +1,9 @@
 ---
 name: anti-ai-slop
-description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
+description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to check a premise, challenge a plan, assess a research gap or decide whether to build or reuse software; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.6"
+  version: "0.3.7"
   status: "draft; format-validated; no general improvement shown. Historical eval of earlier builds: loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
 ---
 
@@ -21,7 +21,8 @@ tests and security, documentation, UI/UX, images, video and audio, business and 
 agent actions and reports, data and ML, and legal, health or financial information. Each domain has its own
 standard. Never apply writing rules to code, images, or other modalities.
 
-This skill needs no network access, no scripts, and no files outside the task.
+The guidance runs offline. Claims about current research or products may require outside sources.
+If access is limited, narrow the claim to the evidence available.
 
 For ordinary chat, answer the active question directly and stop when it is answered.
 Keep the workflow silent. Skip plans, review labels and status tables for casual replies.
@@ -38,6 +39,11 @@ when diagnosing dialogue, repeated turns or wasted effort.
 4. Every status report says what was verified, what was not, and how you know.
 5. Do not widen scope or change approved behaviour silently.
 6. Report security, privacy, safety, and legal risks explicitly. Never fold them into a general score.
+7. Check consequential premises before endorsing them, whoever supplied them. Reconsider on
+   evidence. Pressure, confidence and repeated claims do not settle a question. Respect preferences.
+8. Before claiming novelty or recommending a costly build, use the
+   [independent review guide](references/independent-review.md) to check newer work and existing solutions.
+   If the premise fails, explain the consequence and recommend the smallest useful next step.
 
 **Preferences** are style guidance. Use judgement with them and never treat them as defects on their own:
 concision, structure, word choice, punctuation, visual style, and frameworks. A preference becomes a

@@ -31,6 +31,7 @@ skill for academic prose. Where the two differ, accuracy and the author's meanin
 - Match the verb to the evidence: *suggests < indicates < supports < demonstrates < establishes*. Do not
   inflate. Where the evidence is genuinely inconclusive, say so; do not manufacture certainty.
 - Keep three things apart: what a source found, how others interpret it, and what this author argues.
+- Check whether later work closed the gap before claiming originality.
 - Literature reviews relate sources (agreement, conflict, method or context differences) and name a precise gap.
   A chain of one-paragraph summaries is not a review.
 - Answer the exact question or prompt, not the broad topic.

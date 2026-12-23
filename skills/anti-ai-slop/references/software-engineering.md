@@ -8,6 +8,8 @@ Applies to writing, changing, and reviewing code, repositories, and documentatio
 - Scope and architecture
 - Do not flag these
 
+For substantial new functionality, check reuse and fit before designing it.
+
 ## Working rules
 - Read the existing code and conventions before editing. Follow the architecture unless you can name a concrete reason not to.
 - Prefer the smallest change that meets the requirement. No speculative layers, factories, managers, or wrappers.

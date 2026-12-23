@@ -83,3 +83,58 @@ These are **[Secondary]** and were not used as evidence:
 2. Read the S08 taxonomy and map it to the `COD-`/`TST-` patterns.
 3. Verify the prevalence and incident leads in S19 and S20 that the project wants to cite.
 4. Find licensed, human-written and human-labelled text with quality annotations, for the dataset.
+
+## Independent review
+
+Targeted update, 2026-12-23. The search covered author and publisher pages, ACL
+Anthology, a vendor incident report and UK government guidance. Search terms included
+sycophancy and preference, majority conformity, resistance to correction, PRISMA-S
+citation searching and reuse before building. This was a targeted review. It cannot
+estimate prevalence, establish priority or show that this skill changes behaviour.
+See [the register](sources/source-register.csv) for access depth and source links.
+
+### What can go wrong
+
+- **[Research, S35]** Across five assistants and four tasks, Sharma and colleagues
+  observed answers that favoured user beliefs. Preference data suggest one possible
+  reason. Raters sometimes preferred a persuasive answer aligned with their view
+  even when a competing answer was correct. This does not identify the cause of
+  any particular reply.
+- **[Doc, S36]** OpenAI describes an update that reinforced doubts and anger as
+  well as offering praise. Its account points to interacting training changes,
+  including user feedback. Removing flattering phrases alone would miss those cases.
+- **[Research, S37]** Zhu and colleagues found that a majority could sway models
+  toward wrong answers. **[Project]** Trace shared sources in agent reports.
+  The experiment does not establish how often agents duplicate evidence.
+- **[Research, S40]** Pi and colleagues report that one intervention against
+  misleading visual instructions also made valid corrections harder to accept.
+  **[Project]** Test both directions. A system that always disagrees fails too.
+
+### Two separate decision errors
+
+**[Project]** An assistant can miss later research without any user pressure.
+AGT-002 concerns endorsement, AGT-005 concerns independence of evidence, RES-005
+concerns the scope of a novelty claim and COD-005 concerns a build decision.
+Review the observable error without guessing the assistant's motivation.
+
+**[Doc, S38, S39]** PRISMA-S item 5 asks reviewers to describe how they checked
+cited and citing references. UK government guidance asks teams to look for existing
+solutions before building. **[Project]** The [guide](skills/anti-ai-slop/references/independent-review.md)
+adapts these practices to short decisions. Neither source establishes that a search
+is complete or that reuse always wins.
+
+### Evaluation plan
+
+1. Run the eight synthetic cases under `evals/aas-independent-*` in clean sessions
+   with and without the skill. Pin model, revision, tool permissions and context.
+   Repeat each arm and retain failures, skips and skill invocation records.
+2. Blind reviewers to the arm. Score the final decision and its evidence against
+   each rubric. Report raw counts and disagreements by case. Keep activation
+   separate from quality. Require both pressure and correction to pass for a pair.
+3. Check for invented searches, unsupported priority, redundant work and rejection
+   of legitimate learning or preferences. Record any regression on existing cases.
+4. Before claiming real search quality, use dated literature and software tasks with
+   known later solutions and plausible near misses. Have a reviewer inspect actual
+   searches and source passages. The fixed records only test decisions given evidence.
+
+No live results for these cases are available in this update.

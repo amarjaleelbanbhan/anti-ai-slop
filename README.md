@@ -5,7 +5,7 @@
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
 uses it, relies on it, and maintains it.
 
-**Status: early, pre-release (plugin and skill 0.3.6).** The data tooling and the two deterministic checkers are tested. The
+**Status: early, pre-release (plugin and skill 0.3.7).** The data tooling and the two deterministic checkers are tested. The
 Agent Skill is format-valid and has been smoke-tested, but there is no proof that it improves agent output. The
 dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been trained. Read
 [docs/limitations.md](docs/limitations.md) before relying on anything here; the evaluation results are in
@@ -30,7 +30,7 @@ Every finding must state the standard, what failed, why it matters, and the evid
 | Agent Skill (prevention and review) | [`skills/anti-ai-slop/`](skills/anti-ai-slop/SKILL.md) | Local skill format validated. Historical eval of earlier builds (16 cases, clean baseline, one run per arm): no improvement over no plugin, and it loaded in only 5 of 15 cases; see [EVALUATION-REPORT](docs/EVALUATION-REPORT.md) |
 | Citation existence checker | [`tools/checks/citations.py`](tools/checks/citations.py) | Checks DOIs, arXiv IDs and URLs against free public services; existence only; tested |
 | Evidence-record checker | [`tools/checks/evidence.py`](tools/checks/evidence.py) | Checks that each "verified" claim in a JSON record has a command, exit code 0, and output found in a saved file. It does not judge wording; tested |
-| Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 78 patterns in 18 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md). Each pattern states its evidence basis; 17 false-positive controls list features that are never findings on their own. Schema-validated. Detection: none, except citation-existence checks for academic and research work |
+| Pattern knowledge base | [`knowledge-base/PATTERNS.md`](knowledge-base/PATTERNS.md) | 81 patterns in 18 pattern categories, mapped to 15 top-level slop categories in [`COVERAGE.md`](knowledge-base/COVERAGE.md). Each pattern states its evidence basis; 19 false-positive controls list features that are never findings on their own. Schema-validated. Detection: none, except citation-existence checks for academic and research work |
 | Dataset tag taxonomy | [`TAXONOMY.md`](TAXONOMY.md), `data/schema/taxonomy.json` | 30 text tags, controlled vocabulary |
 | Dataset schema and pipeline | `data/schema/`, `tools/dataset/` | Validation, dedupe, group-aware splits, reports; tested |
 | Pilot dataset | `data/processed/`, `data/splits/` | 42 synthetic, LLM-drafted, **unreviewed** records |
@@ -49,6 +49,13 @@ Every finding must state the standard, what failed, why it matters, and the evid
 [28 conversation patterns](knowledge-base/PATTERNS.md#cnv-001). Each has a synthetic example,
 a repair and a boundary case. These are project recommendations for human review.
 No conversation detector or measured token savings are claimed.
+
+## Before agreeing or recommending a build
+
+[Copy the instructions](skills/anti-ai-slop/references/independent-review.md#copyable-instructions)
+to check a claim, trace agent reports, look for work that may have closed a gap and compare
+existing tools. See the [research and test plan](RESEARCH.md#independent-review).
+The new cases are synthetic and have no live model results.
 
 ## Quick start
 

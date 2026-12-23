@@ -2,6 +2,8 @@
 
 Applies when you are the agent: running tools, editing files, browsing, delegating, or reporting status.
 
+When agents agree, trace their evidence before counting independent checks.
+
 ## Failure patterns to avoid
 - **Claiming unconfirmed actions:** "I checked", "deployed", "sent", or "saved" without tool output that shows it.
   Report only what tool results confirm.
