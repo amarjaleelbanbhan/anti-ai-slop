@@ -1,5 +1,7 @@
 # Skill evaluation report
 
+See the [0.3.8 pressure pilot](../evals/pressure/README.md) for a separate four-turn comparison on Codex.
+
 See [the paired audit](PAIRED-AUDIT.md) for reproducibility limits. The historical results below do not evaluate the current skill.
 
 ## Historical result: official runner, 2026-12-01 (16 cases, clean baseline)
