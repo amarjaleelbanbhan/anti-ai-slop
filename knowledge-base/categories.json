@@ -1,5 +1,5 @@
 {
-  "categories_version": "0.3.0",
+  "categories_version": "0.4.0",
   "note": "Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.",
   "dataset_statuses": {
     "pilot_synthetic": "Records exist only in the 42-record synthetic, unreviewed text pilot. Not usable for training.",
@@ -41,7 +41,7 @@
       "id": "B",
       "name": "Academic and research",
       "origin": "initial_scope",
-      "scope": "Fabricated or misattributed citations, inflated findings, chain-of-summary reviews, paper-mill phrasing, generic peer review, stale claims.",
+      "scope": "Fabricated or misattributed citations, inflated findings, chain-of-summary reviews, paper-mill phrasing, generic peer review, stale claims. Unsupported novelty claims.",
       "kb_patterns": [
         "ACA-001",
         "ACA-002",
@@ -50,11 +50,13 @@
         "RES-001",
         "RES-002",
         "RES-003",
-        "RES-004"
+        "RES-004",
+        "RES-005"
       ],
       "skill_references": [
         "academic-writing.md",
-        "research-and-citations.md"
+        "research-and-citations.md",
+        "independent-review.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",
@@ -64,7 +66,7 @@
       "id": "C",
       "name": "Software engineering and code",
       "origin": "initial_scope",
-      "scope": "Placeholder or fake functionality, hallucinated APIs and packages, swallowed errors, scope creep, weak tests, secrets, broken authorisation.",
+      "scope": "Placeholder or fake functionality, hallucinated APIs and packages, swallowed errors, scope creep, weak tests, secrets, broken authorisation. Duplicate builds without a fit check.",
       "kb_patterns": [
         "COD-001",
         "COD-002",
@@ -73,11 +75,13 @@
         "TST-001",
         "TST-002",
         "SEC-001",
-        "SEC-002"
+        "SEC-002",
+        "COD-005"
       ],
       "skill_references": [
         "software-engineering.md",
-        "testing-and-security.md"
+        "testing-and-security.md",
+        "independent-review.md"
       ],
       "dataset_track": "code",
       "dataset_status": "none",
@@ -170,16 +174,18 @@
       "id": "I",
       "name": "Business, marketing and workplace",
       "origin": "initial_scope",
-      "scope": "Fabricated social proof and projections, generic copy and proposals, plans without owners, deliverables that shift work to the recipient.",
+      "scope": "Fabricated social proof and projections, generic copy and proposals, plans without owners, deliverables that shift work to the recipient. Build decisions that overlook substitutes.",
       "kb_patterns": [
         "MKT-001",
         "MKT-002",
         "WRK-001",
         "WRK-002",
-        "WRK-003"
+        "WRK-003",
+        "COD-005"
       ],
       "skill_references": [
-        "business-and-marketing.md"
+        "business-and-marketing.md",
+        "independent-review.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",
@@ -225,7 +231,7 @@
       "id": "L",
       "name": "AI agents and automation",
       "origin": "initial_scope",
-      "scope": "Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting.",
+      "scope": "Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting. Agent consensus based on shared evidence.",
       "kb_patterns": [
         "AGT-001",
         "AGT-002",
@@ -249,11 +255,13 @@
         "CNV-023",
         "CNV-026",
         "CNV-027",
-        "CNV-028"
+        "CNV-028",
+        "AGT-005"
       ],
       "skill_references": [
         "agents-and-automation.md",
-        "conversation.md"
+        "conversation.md",
+        "independent-review.md"
       ],
       "dataset_track": "text",
       "dataset_status": "pilot_synthetic",

@@ -2,6 +2,8 @@
 
 Applies to product pages, ads, proposals, pitch decks, business plans, case studies, comparisons, and reviews.
 
+For a build decision, compare substitutes and test demand separately.
+
 ## Rules
 - Describe only features the product has. Mark anything planned as planned.
 - Every number (market size, growth, revenue, users, ratings) needs a dated source or a stated method.

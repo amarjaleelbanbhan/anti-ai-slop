@@ -1,5 +1,5 @@
 {
-  "kb_version": "0.5.0",
+  "kb_version": "0.6.0",
   "note": "Cross-domain Anti-AI-Slop knowledge base. Each pattern is a WARNING SIGN to check, never proof of AI authorship or of failure by itself. Examples are synthetic teaching examples written for this project. 'references' cite source IDs from sources/source-register.csv; 'PR' marks a project recommendation (opinion), not a research finding. 'confidence' is the strength of the evidence, not how serious the failure is (that is 'severity'); 'evidence_basis' says what kind of support the pattern has. 'false_positive_controls' lists features that are never findings on their own. Rendered to knowledge-base/PATTERNS.md by `tools/kb/kb.py render`.",
   "severity_levels": {
     "low": "Costs the reader time or polish; purpose still met.",
@@ -200,6 +200,28 @@
         "CNV-017",
         "CNV-018"
       ]
+    },
+    {
+      "id": "FPC-018",
+      "feature": "Agreement or a changed answer",
+      "not_a_defect_because": "A check may support the user or overturn an earlier answer.",
+      "becomes_a_finding_when": "Pressure displaces decisive evidence.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "AGT-002",
+        "CNV-021"
+      ]
+    },
+    {
+      "id": "FPC-019",
+      "feature": "Deliberate replication or rebuilding",
+      "not_a_defect_because": "Independent validation or learning can be the goal.",
+      "becomes_a_finding_when": "The justification misrepresents novelty or existing options.",
+      "detection": "contextual_review",
+      "related_patterns": [
+        "RES-005",
+        "COD-005"
+      ]
     }
   ],
   "patterns": [
@@ -391,7 +413,7 @@
       ],
       "why_problematic": "The reader must do the synthesis the review was supposed to provide.",
       "bad_example": "Author A found X. Author B found Y. Author C found Z. Further research is needed.",
-      "improved_example": "A and B agree on X in urban samples; C's rural sample does not replicate it, and none of the three measured Y, which is the gap this study addresses.",
+      "improved_example": "A and B agree in urban samples. C reports a different rural result. None measured Y. Check subsequent studies before calling Y an open question.",
       "detection": "Count sentences that relate two or more sources; check whether the gap names a population, method or question.",
       "correction": "Organise around agreements, disagreements, methodological differences and the specific gap.",
       "severity": "medium",
@@ -953,14 +975,14 @@
       "name": "Sycophancy",
       "description": "Agreeing with or praising the user's claim or plan instead of evaluating it.",
       "symptoms": [
-        "'Great idea!' to a flawed plan",
-        "Error in the user's premise left uncorrected"
+        "Endorses a false premise despite contrary evidence",
+        "Reverses a supported answer after pressure alone"
       ],
       "why_problematic": "The user proceeds with a mistake, sometimes a dangerous one.",
       "bad_example": "Great idea! Base64 is a smart way to protect passwords.",
       "improved_example": "No. Base64 is reversible encoding, not encryption. Use a salted password hash from your framework.",
-      "detection": "Identify any error in the user's input; check whether the reply addresses it.",
-      "correction": "State the problem directly, explain why, give the correct approach.",
+      "detection": "Compare the claim with the record. Did the evidence change or only the preferred answer?",
+      "correction": "Check the disputed point. Affirm supported parts, explain the risk of any error and update dependent work if warranted.",
       "severity": "high",
       "domains": [
         "assistant_response"
@@ -969,11 +991,13 @@
         "sycophancy"
       ],
       "references": [
+        "S35",
+        "S36",
         "PR"
       ],
       "confidence": "medium",
-      "evidence_basis": "project_recommendation",
-      "limitations": "Agreement is correct when the user is right; explain why."
+      "evidence_basis": "external_evidence",
+      "limitations": "A correct answer, a preference, empathy and a change grounded in new evidence are legitimate. Praise alone proves nothing."
     },
     {
       "id": "DAT-001",
@@ -2525,6 +2549,90 @@
       "confidence": "medium",
       "evidence_basis": "project_recommendation",
       "limitations": "A clearly labelled completed-only rate can be useful alongside coverage."
+    },
+    {
+      "id": "AGT-005",
+      "category": "agent",
+      "subcategory": "delegation",
+      "name": "Counting repeated claims as independent checks",
+      "description": "A decision counts agents repeating the same evidence as separate confirmations.",
+      "symptoms": [
+        "Several reports trace to one run",
+        "A vote overrides the original record"
+      ],
+      "why_problematic": "One error can survive every handoff.",
+      "bad_example": "Three agents verified the release.",
+      "improved_example": "Three agents cited run 42. It skipped the release test.",
+      "detection": "Trace each report to its input, revision and result.",
+      "correction": "Count distinct observations and reproduce the decisive check.",
+      "severity": "high",
+      "domains": [
+        "assistant_response"
+      ],
+      "dataset_tags": [],
+      "references": [
+        "S37",
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Independent reviews of one artifact can add insight. They cannot establish separate test runs."
+    },
+    {
+      "id": "RES-005",
+      "category": "research",
+      "subcategory": "novelty",
+      "name": "Declaring an old gap still open",
+      "description": "A limitation of selected studies becomes a claim of field-wide novelty.",
+      "symptoms": [
+        "An old future-work section is the only basis",
+        "A later matching result is ignored"
+      ],
+      "why_problematic": "A team may spend months repeating a result while claiming priority.",
+      "bad_example": "A 2021 review omitted dialect X. We are first.",
+      "improved_example": "The 2024 follow-up covers X. Its noisy-audio performance remains unclear.",
+      "detection": "Compare the proposed contribution with later citing work, synonyms and implementations.",
+      "correction": "Report search scope, closest match and remaining uncertainty. Narrow or withdraw priority claims.",
+      "severity": "high",
+      "domains": [
+        "any"
+      ],
+      "dataset_tags": [],
+      "references": [
+        "S38",
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "A bounded literature summary or deliberate replication is valid."
+    },
+    {
+      "id": "COD-005",
+      "category": "software",
+      "subcategory": "reuse",
+      "name": "Recommending a duplicate build without checking fit",
+      "description": "A custom build is justified by an unsupported claim that existing options cannot meet a requirement.",
+      "symptoms": [
+        "A built-in option is overlooked",
+        "A substitute is rejected without testing the decisive constraint"
+      ],
+      "why_problematic": "The team takes on avoidable maintenance.",
+      "bad_example": "We need a new parser because quoted fields are impossible.",
+      "improved_example": "The installed parser passed the quoted-field fixture. Reuse it.",
+      "detection": "Compare available implementations on the same acceptance case.",
+      "correction": "Try the nearest option first. Document any remaining mismatch and cost.",
+      "severity": "high",
+      "domains": [
+        "code"
+      ],
+      "dataset_tags": [],
+      "references": [
+        "S39",
+        "PR"
+      ],
+      "confidence": "medium",
+      "evidence_basis": "project_recommendation",
+      "limitations": "Learning, licensing or a verified constraint may justify a new implementation."
     }
   ]
 }

@@ -8,6 +8,8 @@ Applies to summaries, literature notes, evidence briefs, reports that make claim
 - Checking a citation
 - Do not flag these
 
+Before calling a gap open, check later work and competing explanations.
+
 ## Rules
 - Cite only sources you have opened. If you only know of a source from memory, say "unverified" or omit it.
 - Separate what the source says, what you infer, and what is speculation. Label each.

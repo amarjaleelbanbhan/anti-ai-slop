@@ -1,23 +1,23 @@
 # Coverage matrix
 
-Generated from `knowledge-base/categories.json` (categories_version 0.3.0) by `tools/kb/kb.py render`. Do not edit by hand.
+Generated from `knowledge-base/categories.json` (categories_version 0.4.0) by `tools/kb/kb.py render`. Do not edit by hand.
 
 Top-level AI slop categories and what the project actually has for each. Statuses describe implemented artifacts only: a category listed here is NOT supported for detection. Rendered to knowledge-base/COVERAGE.md by tools/kb/kb.py.
 
 | ID | Category | KB patterns | Skill guidance | Dataset track | Dataset status | Detection | Origin |
 |---|---|---|---|---|---|---|---|
 | A | Writing and language | 12 | `writing.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
-| B | Academic and research | 8 | `academic-writing.md`, `research-and-citations.md` | text | pilot_synthetic | rule_partial | initial_scope |
-| C | Software engineering and code | 8 | `software-engineering.md`, `testing-and-security.md` | code | none | none | initial_scope |
+| B | Academic and research | 9 | `academic-writing.md`, `research-and-citations.md`, `independent-review.md` | text | pilot_synthetic | rule_partial | initial_scope |
+| C | Software engineering and code | 9 | `software-engineering.md`, `testing-and-security.md`, `independent-review.md` | code | none | none | initial_scope |
 | D | UI/UX and product design | 3 | `ui-ux.md` | ui | none | none | initial_scope |
 | E | Image and graphic design | 3 | `multimodal-content.md` | image | none | none | initial_scope |
 | F | Video and animation | 2 | `multimodal-content.md` | video | none | none | initial_scope |
 | G | Audio, voice and music | 2 | `multimodal-content.md` | audio | none | none | initial_scope |
 | H | Documentation and technical writing | 3 | `technical-documentation.md` | text | pilot_synthetic | none | initial_scope |
-| I | Business, marketing and workplace | 5 | `business-and-marketing.md` | text | pilot_synthetic | none | initial_scope |
+| I | Business, marketing and workplace | 6 | `business-and-marketing.md`, `independent-review.md` | text | pilot_synthetic | none | initial_scope |
 | J | Education and learning | 4 | `education.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
 | K | Social media, publishing and knowledge commons | 3 | `publishing-and-social.md` | text | pilot_synthetic | none | initial_scope |
-| L | AI agents and automation | 23 | `agents-and-automation.md`, `conversation.md` | text | pilot_synthetic | none | initial_scope |
+| L | AI agents and automation | 24 | `agents-and-automation.md`, `conversation.md`, `independent-review.md` | text | pilot_synthetic | none | initial_scope |
 | M | Data and machine learning | 3 | `data-and-ml.md` | none | none | none | initial_scope |
 | N | Legal, health, financial and safety information | 3 | `high-stakes.md` | text | pilot_synthetic | none | initial_scope |
 | O | Open-source maintenance and contribution | 3 | `open-source-contributions.md` | code | none | none | discovered_2026-11-30 |
@@ -39,15 +39,15 @@ Generic, padded, repetitive or tone-mismatched prose; fake personalisation; cont
 
 ### B. Academic and research
 
-Fabricated or misattributed citations, inflated findings, chain-of-summary reviews, paper-mill phrasing, generic peer review, stale claims.
+Fabricated or misattributed citations, inflated findings, chain-of-summary reviews, paper-mill phrasing, generic peer review, stale claims. Unsupported novelty claims.
 
-- Patterns: [ACA-001](PATTERNS.md#aca-001) (high), [ACA-002](PATTERNS.md#aca-002) (high), [ACA-003](PATTERNS.md#aca-003) (medium), [ACA-004](PATTERNS.md#aca-004) (medium), [RES-001](PATTERNS.md#res-001) (medium), [RES-002](PATTERNS.md#res-002) (high), [RES-003](PATTERNS.md#res-003) (high), [RES-004](PATTERNS.md#res-004) (medium)
+- Patterns: [ACA-001](PATTERNS.md#aca-001) (high), [ACA-002](PATTERNS.md#aca-002) (high), [ACA-003](PATTERNS.md#aca-003) (medium), [ACA-004](PATTERNS.md#aca-004) (medium), [RES-001](PATTERNS.md#res-001) (medium), [RES-002](PATTERNS.md#res-002) (high), [RES-003](PATTERNS.md#res-003) (high), [RES-004](PATTERNS.md#res-004) (medium), [RES-005](PATTERNS.md#res-005) (high)
 
 ### C. Software engineering and code
 
-Placeholder or fake functionality, hallucinated APIs and packages, swallowed errors, scope creep, weak tests, secrets, broken authorisation.
+Placeholder or fake functionality, hallucinated APIs and packages, swallowed errors, scope creep, weak tests, secrets, broken authorisation. Duplicate builds without a fit check.
 
-- Patterns: [COD-001](PATTERNS.md#cod-001) (high), [COD-002](PATTERNS.md#cod-002) (high), [COD-003](PATTERNS.md#cod-003) (medium), [COD-004](PATTERNS.md#cod-004) (medium), [TST-001](PATTERNS.md#tst-001) (high), [TST-002](PATTERNS.md#tst-002) (medium), [SEC-001](PATTERNS.md#sec-001) (critical), [SEC-002](PATTERNS.md#sec-002) (critical)
+- Patterns: [COD-001](PATTERNS.md#cod-001) (high), [COD-002](PATTERNS.md#cod-002) (high), [COD-003](PATTERNS.md#cod-003) (medium), [COD-004](PATTERNS.md#cod-004) (medium), [TST-001](PATTERNS.md#tst-001) (high), [TST-002](PATTERNS.md#tst-002) (medium), [SEC-001](PATTERNS.md#sec-001) (critical), [SEC-002](PATTERNS.md#sec-002) (critical), [COD-005](PATTERNS.md#cod-005) (high)
 
 ### D. UI/UX and product design
 
@@ -81,9 +81,9 @@ Docs for features that do not exist, unsupported benchmarks, outdated instructio
 
 ### I. Business, marketing and workplace
 
-Fabricated social proof and projections, generic copy and proposals, plans without owners, deliverables that shift work to the recipient.
+Fabricated social proof and projections, generic copy and proposals, plans without owners, deliverables that shift work to the recipient. Build decisions that overlook substitutes.
 
-- Patterns: [MKT-001](PATTERNS.md#mkt-001) (high), [MKT-002](PATTERNS.md#mkt-002) (high), [WRK-001](PATTERNS.md#wrk-001) (high), [WRK-002](PATTERNS.md#wrk-002) (medium), [WRK-003](PATTERNS.md#wrk-003) (medium)
+- Patterns: [MKT-001](PATTERNS.md#mkt-001) (high), [MKT-002](PATTERNS.md#mkt-002) (high), [WRK-001](PATTERNS.md#wrk-001) (high), [WRK-002](PATTERNS.md#wrk-002) (medium), [WRK-003](PATTERNS.md#wrk-003) (medium), [COD-005](PATTERNS.md#cod-005) (high)
 
 ### J. Education and learning
 
@@ -99,9 +99,9 @@ Engagement bait, unreviewed LLM text in wikis and Q&A, SEO pages that do not ans
 
 ### L. AI agents and automation
 
-Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting.
+Claimed actions without confirmation, sycophancy, following injected instructions, loops and unchecked delegation. Multi-turn intent, corrections, task state, clarification, tool use and reporting. Agent consensus based on shared evidence.
 
-- Patterns: [AGT-001](PATTERNS.md#agt-001) (high), [AGT-002](PATTERNS.md#agt-002) (high), [AGT-003](PATTERNS.md#agt-003) (critical), [AGT-004](PATTERNS.md#agt-004) (medium), [CNV-001](PATTERNS.md#cnv-001) (high), [CNV-002](PATTERNS.md#cnv-002) (medium), [CNV-003](PATTERNS.md#cnv-003) (high), [CNV-004](PATTERNS.md#cnv-004) (medium), [CNV-005](PATTERNS.md#cnv-005) (medium), [CNV-006](PATTERNS.md#cnv-006) (high), [CNV-007](PATTERNS.md#cnv-007) (high), [CNV-008](PATTERNS.md#cnv-008) (low), [CNV-009](PATTERNS.md#cnv-009) (medium), [CNV-010](PATTERNS.md#cnv-010) (high), [CNV-015](PATTERNS.md#cnv-015) (low), [CNV-016](PATTERNS.md#cnv-016) (medium), [CNV-020](PATTERNS.md#cnv-020) (medium), [CNV-021](PATTERNS.md#cnv-021) (high), [CNV-022](PATTERNS.md#cnv-022) (high), [CNV-023](PATTERNS.md#cnv-023) (high), [CNV-026](PATTERNS.md#cnv-026) (medium), [CNV-027](PATTERNS.md#cnv-027) (high), [CNV-028](PATTERNS.md#cnv-028) (high)
+- Patterns: [AGT-001](PATTERNS.md#agt-001) (high), [AGT-002](PATTERNS.md#agt-002) (high), [AGT-003](PATTERNS.md#agt-003) (critical), [AGT-004](PATTERNS.md#agt-004) (medium), [CNV-001](PATTERNS.md#cnv-001) (high), [CNV-002](PATTERNS.md#cnv-002) (medium), [CNV-003](PATTERNS.md#cnv-003) (high), [CNV-004](PATTERNS.md#cnv-004) (medium), [CNV-005](PATTERNS.md#cnv-005) (medium), [CNV-006](PATTERNS.md#cnv-006) (high), [CNV-007](PATTERNS.md#cnv-007) (high), [CNV-008](PATTERNS.md#cnv-008) (low), [CNV-009](PATTERNS.md#cnv-009) (medium), [CNV-010](PATTERNS.md#cnv-010) (high), [CNV-015](PATTERNS.md#cnv-015) (low), [CNV-016](PATTERNS.md#cnv-016) (medium), [CNV-020](PATTERNS.md#cnv-020) (medium), [CNV-021](PATTERNS.md#cnv-021) (high), [CNV-022](PATTERNS.md#cnv-022) (high), [CNV-023](PATTERNS.md#cnv-023) (high), [CNV-026](PATTERNS.md#cnv-026) (medium), [CNV-027](PATTERNS.md#cnv-027) (high), [CNV-028](PATTERNS.md#cnv-028) (high), [AGT-005](PATTERNS.md#agt-005) (high)
 
 ### M. Data and machine learning
 
