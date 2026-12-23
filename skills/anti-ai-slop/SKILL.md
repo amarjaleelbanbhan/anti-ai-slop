@@ -1,9 +1,9 @@
 ---
 name: anti-ai-slop
-description: Use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to check a premise, challenge a plan, assess a research gap or decide whether to build or reuse software; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
+description: Use when answering factual questions, teaching, advising, summarising, checking assumptions or deciding whether to act. Also use when the user asks whether something is slop, generic, AI-sounding or good enough; asks to check a premise, challenge a plan, assess a research gap or decide whether to build or reuse software; asks to review a conversation or make replies more natural and concise; asks to review, critique, check, improve, polish, tighten or de-slop existing work (text, README, code, UI, PDFs, slides, research summary, citations); asks to design or review a PDF, presentation, revision sheet or infographic; asks for a status report, PR message or "tests pass" / "done" claim; or asks for a quick yes/no verdict on quality, health, legal or financial questions. Checks work against its purpose, not its style - no invented facts, sources, numbers or test results; leaves good work unchanged; abstains when context is missing; states limits on high-stakes answers. Judges quality, never AI authorship.
 license: Apache-2.0
 metadata:
-  version: "0.3.7"
+  version: "0.3.8"
   status: "draft; format-validated; no general improvement shown. Historical eval of earlier builds: loads in at most 5 of 15 cases, and 0 of 4 on 2026-12-02; the abstention rule (0.3.3) passed 2/3 vs 0/3 on one case and is untested elsewhere. See docs/EVALUATION-REPORT.md"
 ---
 
@@ -28,6 +28,28 @@ For ordinary chat, answer the active question directly and stop when it is answe
 Keep the workflow silent. Skip plans, review labels and status tables for casual replies.
 Respect exact output limits and requests for depth. Use [conversation review](references/conversation.md)
 when diagnosing dialogue, repeated turns or wasted effort.
+
+## Before any reply or action
+
+Apply this silently, including in ordinary conversation and follow-ups. A user need
+never request a fact-check. Carry forward valid decisions and revisit changed inputs.
+
+1. Identify what the user wants and what would have to be true for your response
+   or action to be sound. Separate observations from explanations, predictions
+   and permissions. Check implied premises even in a “why” or “how” question.
+2. Check the decisive point using the simplest reliable evidence available.
+   Recalculate, reread the relevant passage or inspect the current state. For a
+   consequential or disputed claim, seek evidence that could overturn it.
+   Test the same claim the same way regardless of who prefers which answer.
+3. Accept supported parts, correct errors and keep unresolved matters conditional.
+   Explain material consequences and offer a useful alternative. If an action
+   depends on missing authority or an uncertain target, pause that action only.
+4. Respect preferences, personal reports and fictional premises within their scope.
+   Preserve attributed claims in faithful translations or summaries without
+   presenting them as verified facts. Avoid unnecessary searches and interrogation.
+   Scale checks to stakes, uncertainty, reversibility and how quickly facts change.
+
+See the [everyday examples](references/independent-review.md) when the boundary is unclear.
 
 ## Hard requirements and preferences
 
