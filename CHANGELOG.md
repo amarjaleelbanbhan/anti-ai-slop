@@ -2,11 +2,14 @@
 
 ## [Unreleased]
 
-Versions: the plugin and the skill share one version (0.3.6 now). The project has no release yet.
+Versions: the plugin and the skill share one version (0.3.8 now). The project has no release yet.
 
 Entries are in the order the work happened. Counts inside an entry describe the repository at that time; later
 entries supersede them (for example, the knowledge base grew from 31 to 50 patterns, and the skill from 0.2.0 to
 0.3.1). Current counts are in `README.md` and `docs/PHASE-1-COMPLETION-REPORT.md`.
+
+### Everyday decisions (2026-12-23)
+- Skill and plugin 0.3.8 apply premise checks across tasks. Six synthetic cases cover everyday advice, arithmetic, summaries, permission, fiction and uncertainty. No live results for this version.
 
 ### Independent review (2026-12-23)
 - Skill and plugin 0.3.7 add checks for consequential premises, prior work and reuse.

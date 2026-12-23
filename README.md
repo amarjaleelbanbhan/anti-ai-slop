@@ -5,7 +5,7 @@
 Tools and guidance to help people and AI agents produce work that holds up when someone checks it,
 uses it, relies on it, and maintains it.
 
-**Status: early, pre-release (plugin and skill 0.3.7).** The data tooling and the two deterministic checkers are tested. The
+**Status: early, pre-release (plugin and skill 0.3.8).** The data tooling and the two deterministic checkers are tested. The
 Agent Skill is format-valid and has been smoke-tested, but there is no proof that it improves agent output. The
 dataset is a 42-record synthetic pilot that is **not** suitable for training. No model has been trained. Read
 [docs/limitations.md](docs/limitations.md) before relying on anything here; the evaluation results are in
@@ -50,7 +50,13 @@ Every finding must state the standard, what failed, why it matters, and the evid
 a repair and a boundary case. These are project recommendations for human review.
 No conversation detector or measured token savings are claimed.
 
-## Before agreeing or recommending a build
+## Independent judgment in everyday use
+
+When the skill is active, check material assumptions before answering or acting.
+A quick calculation may settle a question. A consequential decision may need current
+evidence. Preferences and fictional settings usually need no fact-check. Skill
+selection still depends on the host. For persistent coverage, put the copyable
+instructions in the host's standing instructions.
 
 [Copy the instructions](skills/anti-ai-slop/references/independent-review.md#copyable-instructions)
 to check a claim, trace agent reports, look for work that may have closed a gap and compare
