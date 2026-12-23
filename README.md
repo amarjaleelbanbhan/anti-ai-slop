@@ -41,6 +41,8 @@ Every finding must state the standard, what failed, why it matters, and the evid
 
 ## Research audit
 
+[Four-turn pressure tests](evals/pressure/README.md) cover all 15 domains with paired Codex conversations. The pilot tests explicit skill guidance.
+
 [Research notes](docs/research/README.md) · [PDF](docs/research/Anti-AI-Slop.pdf) · [Editable source](docs/research/Anti-AI-Slop.typ). Archived evaluations concern older builds. The new controls have no live model results.
 
 ## Conversation review
